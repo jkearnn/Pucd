@@ -1049,6 +1049,16 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      max-height: 180px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .answer-pills::-webkit-scrollbar {
+      width: 5px;
+    }
+    .answer-pills::-webkit-scrollbar-thumb {
+      background: rgba(251, 191, 36, 0.35);
+      border-radius: 999px;
     }
     .ans-pill {
       font-size: 0.75rem;
@@ -1437,30 +1447,73 @@
             { name: "DJ Carey", aliases: ["d.j. carey", "carey"] },
             { name: "Gearóid Hegarty", aliases: ["gearoid hegarty", "hegarty"] },
             { name: "TJ Reid", aliases: ["t.j. reid", "reid"] },
-            { name: "Seamus Callanan", aliases: ["callanan"] }
+            { name: "Seamus Callanan", aliases: ["callanan"] },
+            { name: "Aaron Gillane", aliases: ["gillane"] },
+            { name: "Kyle Hayes", aliases: ["hayes"] },
+            { name: "Brian Horgan", aliases: ["horgan"] },
+            { name: "Patrick Horgan", aliases: ["hoggie", "patrick horgan"] },
+            { name: "Tony Kelly", aliases: ["kelly"] },
+            { name: "Eoin Kelly", aliases: ["eoin kelly"] }
           ],
           "Junior": [
             { name: "John McGrath", aliases: ["mcgrath"] },
             { name: "Richie Power", aliases: ["power"] },
             { name: "Eddie Brennan", aliases: ["brennan"] },
             { name: "Walter Walsh", aliases: ["walsh"] },
-            { name: "Aaron Gillane", aliases: ["gillane"] },
             { name: "Peter Casey", aliases: ["casey"] },
-            { name: "John O'Dwyer", aliases: ["bubbles", "john odwyer"] }
+            { name: "John O'Dwyer", aliases: ["bubbles", "john odwyer"] },
+            { name: "Richie Hogan", aliases: ["hogan"] },
+            { name: "Aidan Fogarty", aliases: ["fogarty"] },
+            { name: "Martin Comerford", aliases: ["comerford"] },
+            { name: "Eoin Larkin", aliases: ["larkin"] },
+            { name: "Seamus Flanagan", aliases: ["flanagan"] },
+            { name: "Graeme Mulcahy", aliases: ["mulcahy"] },
+            { name: "Conor Cooney", aliases: ["cooney"] },
+            { name: "Aidan McCormack", aliases: ["mccormack"] },
+            { name: "Robbie O'Flynn", aliases: ["oflynn"] },
+            { name: "Brian Hayes", aliases: ["hayes"] },
+            { name: "Shane Barrett", aliases: ["barrett"] },
+            { name: "Aidan McCarthy", aliases: ["mccarthy"] },
+            { name: "Mark Rodgers", aliases: ["rodgers"] }
           ],
           "Intermediate": [
             { name: "David Burke", aliases: ["burke"] },
             { name: "Damien Hayes", aliases: ["hayes"] },
             { name: "Kevin Hennessy", aliases: ["hennessy"] },
             { name: "Tomás Mulcahy", aliases: ["tomas mulcahy", "mulcahy"] },
-            { name: "Richie Hogan", aliases: ["hogan"] },
-            { name: "Noel Lane", aliases: ["lane"] }
+            { name: "Noel Lane", aliases: ["lane"] },
+            { name: "Colin Fennelly", aliases: ["fennelly"] },
+            { name: "Kieran Joyce", aliases: ["joyce"] },
+            { name: "Charlie Carter", aliases: ["carter"] },
+            { name: "Jimmy Cooney", aliases: ["jimmy cooney"] },
+            { name: "Joe Cooney", aliases: ["joe cooney"] },
+            { name: "Darach Honan", aliases: ["honan"] },
+            { name: "Conor McGrath", aliases: ["conor mcgrath"] },
+            { name: "Podge Collins", aliases: ["collins"] },
+            { name: "Jason Forde", aliases: ["forde"] },
+            { name: "Noel McGrath", aliases: ["noel mcgrath"] },
+            { name: "Ben O'Connor", aliases: ["ben oconnor"] },
+            { name: "Joe Deane", aliases: ["deane"] },
+            { name: "Brian Corcoran", aliases: ["corcoran"] },
+            { name: "Shane Dowling", aliases: ["dowling"] }
           ],
           "Senior": [
             { name: "Anthony Nash", aliases: ["nash"] },
             { name: "Nicky English", aliases: ["english"] },
             { name: "Pat Quigley", aliases: ["quigley"] },
-            { name: "Eddie Keher", aliases: ["keher"] }
+            { name: "Eddie Keher", aliases: ["keher"] },
+            { name: "Billy Fitzpatrick", aliases: ["fitzpatrick"] },
+            { name: "Liam Fennelly", aliases: ["liam fennelly"] },
+            { name: "Ger Fennelly", aliases: ["ger fennelly"] },
+            { name: "Christy Heffernan", aliases: ["heffernan"] },
+            { name: "John Fenton", aliases: ["fenton"] },
+            { name: "Ray Cummins", aliases: ["cummins"] },
+            { name: "Jimmy Barry-Murphy", aliases: ["jbm", "barry murphy"] },
+            { name: "Tom Story", aliases: ["story"] },
+            { name: "Gary Kirby", aliases: ["kirby"] },
+            { name: "Stephen McDonagh", aliases: ["mcdonagh"] },
+            { name: "Mick Cleary", aliases: ["cleary"] },
+            { name: "Seán Stack", aliases: ["sean stack"] }
           ],
           "Intercounty": [{ name: "John Commins", aliases: ["commins", "john cummins"] }]
         }
@@ -1485,30 +1538,52 @@
         intercounty: { name: "O'Donnell Park", fact: "Located in Letterkenny, Co. Donegal, O'Donnell Park hosts major Ulster Championship clashes." },
         answers: {
           "Junior B": [
-            { name: "Semple Stadium", aliases: ["thurles", "semple"] },
+            { name: "Semple Stadium", aliases: ["thurles", "semple", "fbd semple stadium"] },
             { name: "Páirc Uí Chaoimh", aliases: ["pairc ui chaoimh", "supervalu pairc", "the pairc"] },
             { name: "Fitzgerald Stadium", aliases: ["killarney", "fitzgerald"] },
             { name: "Pearse Stadium", aliases: ["salthill", "pearse"] },
             { name: "Gaelic Grounds", aliases: ["tus gaelic grounds", "ennis road"] },
-            { name: "St Tiernach's Park", aliases: ["clones", "st tiernachs park"] }
+            { name: "St Tiernach's Park", aliases: ["clones", "st tiernachs park"] },
+            { name: "Nowlan Park", aliases: ["upmc nowlan park", "nowlan"] },
+            { name: "MacHale Park", aliases: ["castlebar", "machale", "hastings insurance machale park"] }
           ],
           "Junior": [
-            { name: "Nowlan Park", aliases: ["upmc nowlan park", "nowlan"] },
-            { name: "MacHale Park", aliases: ["castlebar", "machale"] },
-            { name: "Cusack Park", aliases: ["ennis"] },
+            { name: "Cusack Park", aliases: ["ennis", "zimmer biomet cusack park"] },
             { name: "Walsh Park", aliases: ["walsh"] },
-            { name: "Dr Hyde Park", aliases: ["hyde park", "the hyde"] }
-          ],
-          "Intermediate": [
+            { name: "Dr Hyde Park", aliases: ["hyde park", "the hyde", "king and moffatt dr hyde park"] },
             { name: "Parnell Park", aliases: ["parnell"] },
             { name: "Wexford Park", aliases: ["chadwicks wexford park"] },
+            { name: "Healy Park", aliases: ["omagh", "healy", "o'neills healy park"] },
+            { name: "Celtic Park", aliases: ["derry", "celtic"] },
+            { name: "Athletic Grounds", aliases: ["box-it athletic grounds", "armagh"] },
+            { name: "Breffni Park", aliases: ["kingspan breffni", "cavan"] },
+            { name: "MacCumhaill Park", aliases: ["ballybofey", "maccumhaill"] }
+          ],
+          "Intermediate": [
             { name: "Brewster Park", aliases: ["enniskillen", "brewster"] },
-            { name: "O'Moore Park", aliases: ["omoore park", "portlaoise"] }
+            { name: "O'Moore Park", aliases: ["omoore park", "portlaoise", "laois hire omoore park"] },
+            { name: "O'Connor Park", aliases: ["tullamore", "oconnor park", "glenisk oconnor park"] },
+            { name: "Páirc Tailteann", aliases: ["navan", "pairc tailteann"] },
+            { name: "St Conleth's Park", aliases: ["newbridge", "conleths park", "cedral st conleths park"] },
+            { name: "Páirc Uí Rinn", aliases: ["pairc ui rinn"] },
+            { name: "Austin Stack Park", aliases: ["tralee", "stack park"] },
+            { name: "Páirc Esler", aliases: ["newry", "pairc esler"] },
+            { name: "Cusack Park Mullingar", aliases: ["tegg custack park", "mullingar"] },
+            { name: "Dr Cullen Park", aliases: ["netwatch cullen park", "cullen park", "carlow"] }
           ],
           "Senior": [
             { name: "Corrigan Park", aliases: ["corrigan", "belfast"] },
             { name: "Markievicz Park", aliases: ["markievicz", "sligo"] },
-            { name: "Fraher Field", aliases: ["dungarvan", "fraher"] }
+            { name: "Fraher Field", aliases: ["dungarvan", "fraher"] },
+            { name: "Páirc Seán Mac Diarmada", aliases: ["carrick on shannon", "pairc sean"] },
+            { name: "Pearse Park", aliases: ["longford", "glen non-stop pearse park"] },
+            { name: "Aughrim", aliases: ["echelon park", "wicklow"] },
+            { name: "St Mary's Park", aliases: ["castleblayney", "monaghan"] },
+            { name: "Gaelic Grounds Drogheda", aliases: ["drogheda"] },
+            { name: "Casement Park", aliases: ["casement"] },
+            { name: "Duggan Park", aliases: ["ballinasloe"] },
+            { name: "Kenny Park", aliases: ["athenry"] },
+            { name: "Owenbeg", aliases: ["dungiven"] }
           ],
           "Intercounty": [{ name: "O'Donnell Park", aliases: ["odonnell park", "letterkenny"] }]
         }
@@ -1532,23 +1607,133 @@
         hint: "Think of Kilkenny, Dublin, Kerry, Limerick, or a legendary Kilkenny priest.",
         intercounty: { name: "Fr. Tommy Maher", fact: "Guided Kilkenny to 7 All-Ireland Senior Hurling titles in the 1960s and 1970s!" },
         answers: {
-          "Junior B": [{ name: "Brian Cody", aliases: ["cody"] }, { name: "Jim Gavin", aliases: ["gavin"] }, { name: "Mick O'Dwyer", aliases: ["micko", "mick odwyer"] }, { name: "John Kiely", aliases: ["kiely"] }, { name: "Jack O'Connor", aliases: ["jack oconnor"] }],
-          "Junior": [{ name: "Mickey Harte", aliases: ["harte"] }, { name: "Seán Boylan", aliases: ["sean boylan", "boylan"] }, { name: "Jimmy Barry-Murphy", aliases: ["jbm", "barry murphy"] }, { name: "Davy Fitzgerald", aliases: ["davy fitz"] }, { name: "Kevin Heffernan", aliases: ["heffernan", "heffo"] }],
-          "Intermediate": [{ name: "Cyril Farrell", aliases: ["farrell"] }, { name: "Ger Loughnane", aliases: ["loughnane"] }, { name: "Babs Keating", aliases: ["keating", "babs"] }, { name: "Billy Morgan", aliases: ["morgan"] }],
-          "Senior": [{ name: "Páidí Ó Sé", aliases: ["paidi o se", "paidi"] }, { name: "Liam Griffin", aliases: ["griffin"] }, { name: "John O'Mahony", aliases: ["john omahony"] }],
+          "Junior B": [
+            { name: "Brian Cody", aliases: ["cody"] },
+            { name: "Jim Gavin", aliases: ["gavin"] },
+            { name: "Mick O'Dwyer", aliases: ["micko", "mick odwyer"] },
+            { name: "John Kiely", aliases: ["kiely"] },
+            { name: "Jack O'Connor", aliases: ["jack oconnor"] },
+            { name: "Mickey Harte", aliases: ["harte"] },
+            { name: "Seán Boylan", aliases: ["sean boylan", "boylan"] }
+          ],
+          "Junior": [
+            { name: "Jimmy Barry-Murphy", aliases: ["jbm", "barry murphy"] },
+            { name: "Kevin Heffernan", aliases: ["heffernan", "heffo"] },
+            { name: "Cyril Farrell", aliases: ["farrell"] },
+            { name: "Ger Loughnane", aliases: ["loughnane"] },
+            { name: "Babs Keating", aliases: ["keating", "babs"] },
+            { name: "Billy Morgan", aliases: ["morgan"] },
+            { name: "Páidí Ó Sé", aliases: ["paidi o se", "paidi"] },
+            { name: "Dessie Farrell", aliases: ["dessie"] },
+            { name: "Liam Sheedy", aliases: ["sheedy"] }
+          ],
+          "Intermediate": [
+            { name: "Pete McGrath", aliases: ["mcgrath"] },
+            { name: "John O'Mahony", aliases: ["john omahony"] },
+            { name: "Donal O'Grady", aliases: ["ogrady"] },
+            { name: "Pat Gilroy", aliases: ["gilroy"] },
+            { name: "Ollie Walsh", aliases: ["walsh"] },
+            { name: "John Mullane", aliases: ["mullane"] },
+            { name: "Michael Ryan", aliases: ["ryan"] },
+            { name: "Pádraig Harrington", aliases: ["harrington"] },
+            { name: "Jim McGuinness", aliases: ["mcguinness"] }
+          ],
+          "Senior": [
+            { name: "Dr. Eamonn O'Sullivan", aliases: ["eamonn osullivan"] },
+            { name: "Seán Murphy", aliases: ["sean murphy"] },
+            { name: "Jim Barry", aliases: ["barry"] },
+            { name: "Canon Michael O'Brien", aliases: ["canon obrien"] },
+            { name: "Phil Grimes", aliases: ["grimes"] },
+            { name: "Paddy O'Brien", aliases: ["paddy obrien"] },
+            { name: "Dick Fitzgerald", aliases: ["fitzgerald"] },
+            { name: "J.J. O'Brien", aliases: ["jj obrien"] },
+            { name: "Mick Mackey", aliases: ["mackey"] }
+          ],
           "Intercounty": [{ name: "Fr. Tommy Maher", aliases: ["tommy maher", "father tommy maher", "maher"] }]
         }
       },
       {
         id: "q06", category: "2020s Stars",
         question: "Name a Gaelic Footballer or Hurler who won an All-Star in the 2020s.",
-        hint: "Dominant stars from Kerry, Limerick, Dublin, Clare, Derry, or Galway.",
+        hint: "Dominant stars from Kerry, Limerick, Dublin, Clare, Derry, Armagh, or Galway.",
         intercounty: { name: "John Conlon", fact: "Clare's powerhouse centre-back earned All-Star honours in the 2020s and anchored their 2024 triumph." },
         answers: {
-          "Junior B": [{ name: "David Clifford", aliases: ["clifford"] }, { name: "Aaron Gillane", aliases: ["gillane"] }, { name: "Cian Lynch", aliases: ["lynch"] }, { name: "Kyle Hayes", aliases: ["hayes"] }, { name: "Con O'Callaghan", aliases: ["ocallaghan"] }, { name: "TJ Reid", aliases: ["tj reid", "reid"] }],
-          "Junior": [{ name: "Tony Kelly", aliases: ["kelly"] }, { name: "Shane O'Donnell", aliases: ["shane odonnell"] }, { name: "Seán O'Shea", aliases: ["sean oshea"] }, { name: "Paudie Clifford", aliases: ["paudie"] }, { name: "Diarmaid Byrnes", aliases: ["byrnes"] }, { name: "Brian Fenton", aliases: ["fenton"] }],
-          "Intermediate": [{ name: "Nickie Quaid", aliases: ["quaid"] }, { name: "Darragh Fitzgibbon", aliases: ["fitzgibbon"] }, { name: "Rian O'Neill", aliases: ["rian oneill"] }, { name: "Shane Walsh", aliases: ["walsh"] }, { name: "Conor Glass", aliases: ["glass"] }],
-          "Senior": [{ name: "Patrick Horgan", aliases: ["horgan", "hoggie"] }, { name: "Declan Hannon", aliases: ["hannon"] }, { name: "Brendan Rogers", aliases: ["rogers"] }],
+          "Junior B": [
+            { name: "David Clifford", aliases: ["clifford"] },
+            { name: "Aaron Gillane", aliases: ["gillane"] },
+            { name: "Cian Lynch", aliases: ["lynch"] },
+            { name: "Kyle Hayes", aliases: ["hayes"] },
+            { name: "Con O'Callaghan", aliases: ["ocallaghan"] },
+            { name: "TJ Reid", aliases: ["tj reid", "reid"] },
+            { name: "Tony Kelly", aliases: ["kelly"] },
+            { name: "Shane O'Donnell", aliases: ["shane odonnell"] },
+            { name: "Seán O'Shea", aliases: ["sean oshea"] },
+            { name: "Brian Fenton", aliases: ["fenton"] }
+          ],
+          "Junior": [
+            { name: "Paudie Clifford", aliases: ["paudie"] },
+            { name: "Diarmaid Byrnes", aliases: ["byrnes"] },
+            { name: "Gearóid Hegarty", aliases: ["hegarty"] },
+            { name: "Nickie Quaid", aliases: ["quaid"] },
+            { name: "Darragh Fitzgibbon", aliases: ["fitzgibbon"] },
+            { name: "Rian O'Neill", aliases: ["rian oneill"] },
+            { name: "Shane Walsh", aliases: ["walsh"] },
+            { name: "Conor Glass", aliases: ["glass"] },
+            { name: "Patrick Horgan", aliases: ["horgan", "hoggie"] },
+            { name: "Seán Finn", aliases: ["finn"] },
+            { name: "Will O'Donoghue", aliases: ["odonoghue"] },
+            { name: "Barry Nash", aliases: ["nash"] },
+            { name: "Eoin Murphy", aliases: ["murphy"] },
+            { name: "Huw Lawlor", aliases: ["lawlor"] },
+            { name: "Tom Morrissey", aliases: ["morrissey"] }
+          ],
+          "Intermediate": [
+            { name: "Declan Hannon", aliases: ["hannon"] },
+            { name: "Brendan Rogers", aliases: ["rogers"] },
+            { name: "Shane McGuigan", aliases: ["mcguigan"] },
+            { name: "Chrissy McKaigue", aliases: ["mckaigue"] },
+            { name: "Oisín Conaty", aliases: ["conaty"] },
+            { name: "Barry McCambridge", aliases: ["mccambridge"] },
+            { name: "Aidan Forker", aliases: ["forker"] },
+            { name: "Rory Grugan", aliases: ["grugan"] },
+            { name: "Ben Conroy", aliases: ["conroy"] },
+            { name: "Paul Conroy", aliases: ["paul conroy"] },
+            { name: "Damien Comer", aliases: ["comer"] },
+            { name: "Liam Silke", aliases: ["silke"] },
+            { name: "Seán Kelly", aliases: ["sean kelly"] },
+            { name: "Mark Rodgers", aliases: ["rodgers"] },
+            { name: "David Fitzgerald", aliases: ["fitzgerald"] },
+            { name: "Adam Hogan", aliases: ["hogan"] },
+            { name: "Robert Downey", aliases: ["downey"] },
+            { name: "Shane Barrett", aliases: ["barrett"] },
+            { name: "Brian Hayes", aliases: ["hayes"] }
+          ],
+          "Senior": [
+            { name: "Dan Morrissey", aliases: ["dan morrissey"] },
+            { name: "Peter Casey", aliases: ["casey"] },
+            { name: "Darragh O'Donovan", aliases: ["odonovan"] },
+            { name: "Mikey Butler", aliases: ["butler"] },
+            { name: "David Blanchfield", aliases: ["blanchfield"] },
+            { name: "Paddy Deegan", aliases: ["deegan"] },
+            { name: "John Donnelly", aliases: ["donnelly"] },
+            { name: "Eoin Cody", aliases: ["cody"] },
+            { name: "Cathal Mannion", aliases: ["mannion"] },
+            { name: "Rory O'Connor", aliases: ["oconnor"] },
+            { name: "Liam Ryan", aliases: ["ryan"] },
+            { name: "Stephen Bennett", aliases: ["bennett"] },
+            { name: "Jason Foley", aliases: ["foley"] },
+            { name: "Tadhg Morley", aliases: ["morley"] },
+            { name: "Tom O'Sullivan", aliases: ["osullivan"] },
+            { name: "Gavin White", aliases: ["white"] },
+            { name: "Shane Ryan", aliases: ["shane ryan"] },
+            { name: "Niall Morgan", aliases: ["morgan"] },
+            { name: "Pádraig Hampsey", aliases: ["hampsey"] },
+            { name: "Darren McCurry", aliases: ["mccurry"] },
+            { name: "Conor Meyler", aliases: ["meyler"] },
+            { name: "Kieran McGeary", aliases: ["mcgeary"] },
+            { name: "Peadar Mogan", aliases: ["mogan"] },
+            { name: "Oisín Gallen", aliases: ["gallen"] }
+          ],
           "Intercounty": [{ name: "John Conlon", aliases: ["conlon"] }]
         }
       },
@@ -1558,23 +1743,143 @@
         hint: "Famous parish powerhouses — or even a famous Dublin university!",
         intercounty: { name: "UCD", fact: "University College Dublin famously won both Senior Club Hurling (1974) and Football (1974 & 1975)!" },
         answers: {
-          "Junior B": [{ name: "Ballyhale Shamrocks", aliases: ["ballyhale", "shamrocks"] }, { name: "Corofin", aliases: [] }, { name: "Crossmaglen Rangers", aliases: ["crossmaglen", "cross"] }, { name: "Kilmacud Crokes", aliases: ["kilmacud", "crokes"] }, { name: "Na Piarsaigh", aliases: [] }, { name: "Nemo Rangers", aliases: ["nemo"] }],
-          "Junior": [{ name: "Cuala", aliases: [] }, { name: "Ballygunner", aliases: [] }, { name: "St Thomas'", aliases: ["st thomas"] }, { name: "Portumna", aliases: [] }, { name: "Dr Crokes", aliases: ["killarney crokes"] }, { name: "St Vincent's", aliases: ["vincents"] }],
-          "Intermediate": [{ name: "Birr", aliases: [] }, { name: "Newtownshandrum", aliases: ["newtown"] }, { name: "Watty Graham's Glen", aliases: ["glen"] }, { name: "Kilcoo", aliases: [] }, { name: "Loughmore-Castleiney", aliases: ["loughmore"] }],
-          "Senior": [{ name: "Blackrock", aliases: ["the rockies"] }, { name: "James Stephens", aliases: ["the village"] }, { name: "Toomevara", aliases: ["toome"] }, { name: "Ballina Stephenites", aliases: ["ballina"] }],
+          "Junior B": [
+            { name: "Ballyhale Shamrocks", aliases: ["ballyhale", "shamrocks"] },
+            { name: "Corofin", aliases: [] },
+            { name: "Crossmaglen Rangers", aliases: ["crossmaglen", "cross"] },
+            { name: "Kilmacud Crokes", aliases: ["kilmacud", "crokes"] },
+            { name: "Na Piarsaigh", aliases: [] },
+            { name: "Nemo Rangers", aliases: ["nemo"] },
+            { name: "Cuala", aliases: [] },
+            { name: "Ballygunner", aliases: [] },
+            { name: "Portumna", aliases: [] },
+            { name: "St Vincent's", aliases: ["vincents"] }
+          ],
+          "Junior": [
+            { name: "St Thomas'", aliases: ["st thomas"] },
+            { name: "Dr Crokes", aliases: ["killarney crokes"] },
+            { name: "Birr", aliases: [] },
+            { name: "Newtownshandrum", aliases: ["newtown"] },
+            { name: "Watty Graham's Glen", aliases: ["glen"] },
+            { name: "Kilcoo", aliases: [] },
+            { name: "Loughmore-Castleiney", aliases: ["loughmore"] },
+            { name: "Sarsfields", aliases: ["sars"] },
+            { name: "Athenry", aliases: [] },
+            { name: "Blackrock", aliases: ["the rockies"] },
+            { name: "James Stephens", aliases: ["the village"] },
+            { name: "Glen Rovers", aliases: ["the glen"] },
+            { name: "St Finbarr's", aliases: ["the barrs"] },
+            { name: "O'Loughlin Gaels", aliases: ["oloughlins"] }
+          ],
+          "Intermediate": [
+            { name: "Toomevara", aliases: ["toome"] },
+            { name: "Ballina Stephenites", aliases: ["ballina"] },
+            { name: "Ballyboden St Enda's", aliases: ["ballyboden", "boden"] },
+            { name: "St Brigid's", aliases: ["brigids"] },
+            { name: "St Gall's", aliases: ["st galls"] },
+            { name: "Calry/St Joseph's", aliases: [] },
+            { name: "Salthill-Knocknacarra", aliases: ["salthill"] },
+            { name: "Castlehaven", aliases: [] },
+            { name: "O'Donovan Rossa", aliases: ["skibbereen", "rossa"] },
+            { name: "Burren", aliases: [] },
+            { name: "Scotstown", aliases: [] },
+            { name: "Ballinderry", aliases: [] },
+            { name: "Lavey", aliases: [] },
+            { name: "Castleblayney Faughs", aliases: ["faughs"] },
+            { name: "Cuala", aliases: [] },
+            { name: "Kiltormer", aliases: [] },
+            { name: "Sixmilebridge", aliases: ["the bridge"] },
+            { name: "Cushendall", aliases: ["ruairi og"] },
+            { name: "Loughgiel Shamrocks", aliases: ["loughgiel"] },
+            { name: "Ballyea", aliases: [] }
+          ],
+          "Senior": [
+            { name: "Clarinbridge", aliases: [] },
+            { name: "Turloughmore", aliases: [] },
+            { name: "Castlegar", aliases: [] },
+            { name: "Kilkenny City", aliases: [] },
+            { name: "Buffer's Alley", aliases: ["buffers alley"] },
+            { name: "Rathnure", aliases: [] },
+            { name: "St Rynagh's", aliases: ["rynaghs"] },
+            { name: "Roscrea", aliases: [] },
+            { name: "Kilruane MacDonaghs", aliases: ["kilruane"] },
+            { name: "Borris-Ileigh", aliases: ["borris ileigh"] },
+            { name: "Mount Sion", aliases: [] },
+            { name: "Ballyduff", aliases: [] },
+            { name: "East Kerry", aliases: [] },
+            { name: "Thomond College", aliases: [] },
+            { name: "St Jude's", aliases: [] },
+            { name: "Garrycastle", aliases: [] },
+            { name: "Portlaoise", aliases: [] },
+            { name: "Walsh Island", aliases: [] },
+            { name: "Gracefield", aliases: [] },
+            { name: "Castlebar Mitchels", aliases: ["mitchels"] },
+            { name: "Slaughtneil", aliases: [] },
+            { name: "Cuala", aliases: [] },
+            { name: "Errigal Ciarán", aliases: ["errigal ciaran"] },
+            { name: "Cuala", aliases: [] },
+            { name: "Kilcormac-Killoughey", aliases: [] },
+            { name: "Dicksboro", aliases: [] }
+          ],
           "Intercounty": [{ name: "UCD", aliases: ["university college dublin"] }]
         }
       },
       {
         id: "q08", category: "Dual Stars",
         question: "Name a famous GAA dual player who played Senior Intercounty Hurling and Football.",
-        hint: "Cork, Galway, Dublin, and Clare have produced legendary dual stars.",
+        hint: "Cork, Galway, Dublin, Offaly, and Clare have produced legendary dual stars.",
         intercounty: { name: "Ray Cummins", fact: "Cork's Ray Cummins won All-Ireland Senior medals and All-Stars in both hurling and football!" },
         answers: {
-          "Junior B": [{ name: "Teddy McCarthy", aliases: ["teddy mac", "mccarthy"] }, { name: "Jimmy Barry-Murphy", aliases: ["jbm"] }, { name: "Con O'Callaghan", aliases: ["ocallaghan"] }, { name: "Briege Corkery", aliases: ["corkery"] }],
-          "Junior": [{ name: "Seán Óg Ó hAilpín", aliases: ["sean og", "o hailpin"] }, { name: "Eoin Cadogan", aliases: ["cadogan"] }, { name: "Aidan Walsh", aliases: ["walsh"] }, { name: "Rena Buckley", aliases: ["buckley"] }],
-          "Intermediate": [{ name: "Alan Kerins", aliases: ["kerins"] }, { name: "Podge Collins", aliases: ["collins"] }, { name: "Denis Bastick", aliases: ["bastick"] }],
-          "Senior": [{ name: "Shane Ryan", aliases: ["ryan"] }, { name: "Chris Crummey", aliases: ["crummey"] }, { name: "Mark O'Connor", aliases: ["oconnor"] }],
+          "Junior B": [
+            { name: "Teddy McCarthy", aliases: ["teddy mac", "mccarthy"] },
+            { name: "Jimmy Barry-Murphy", aliases: ["jbm"] },
+            { name: "Con O'Callaghan", aliases: ["ocallaghan"] },
+            { name: "Briege Corkery", aliases: ["corkery"] },
+            { name: "Rena Buckley", aliases: ["buckley"] },
+            { name: "Seán Óg Ó hAilpín", aliases: ["sean og", "o hailpin"] }
+          ],
+          "Junior": [
+            { name: "Eoin Cadogan", aliases: ["cadogan"] },
+            { name: "Aidan Walsh", aliases: ["walsh"] },
+            { name: "Alan Kerins", aliases: ["kerins"] },
+            { name: "Podge Collins", aliases: ["collins"] },
+            { name: "Denis Bastick", aliases: ["bastick"] },
+            { name: "Shane Ryan", aliases: ["ryan"] },
+            { name: "Brian Corcoran", aliases: ["corcoran"] },
+            { name: "Mark O'Connor", aliases: ["oconnor"] },
+            { name: "Ciarán Kilkenny", aliases: ["kilkenny"] },
+            { name: "Cormac Costello", aliases: ["costello"] }
+          ],
+          "Intermediate": [
+            { name: "Chris Crummey", aliases: ["crummey"] },
+            { name: "Lee Chin", aliases: ["chin"] },
+            { name: "Damien Cahalane", aliases: ["cahalane"] },
+            { name: "Alan Cadogan", aliases: ["alan cadogan"] },
+            { name: "Ronan O'Neill", aliases: ["oneill"] },
+            { name: "Michael Murphy", aliases: ["murphy"] },
+            { name: "Gary Brennan", aliases: ["brennan"] },
+            { name: "Liam Rushe", aliases: ["rushe"] },
+            { name: "Conal Keaney", aliases: ["keaney"] },
+            { name: "Shane Dooley", aliases: ["dooley"] },
+            { name: "Niall McNamee", aliases: ["mcnamee"] },
+            { name: "Eoghan Kerins", aliases: ["eoghan kerins"] }
+          ],
+          "Senior": [
+            { name: "Denis Coughlan", aliases: ["coughlan"] },
+            { name: "Seánie O'Leary", aliases: ["seanie oleary"] },
+            { name: "John Allen", aliases: ["allen"] },
+            { name: "Tomás Mulcahy", aliases: ["mulcahy"] },
+            { name: "Mick Mackey", aliases: ["mackey"] },
+            { name: "Jackie Power", aliases: ["power"] },
+            { name: "Liam Whelan", aliases: ["whelan"] },
+            { name: "Des Foley", aliases: ["foley"] },
+            { name: "Jimmy Keaveney", aliases: ["keaveney"] },
+            { name: "Seánie Barry", aliases: ["barry"] },
+            { name: "Paddy Kelly", aliases: ["kelly"] },
+            { name: "Aonghus Callanan", aliases: ["callanan"] },
+            { name: "Eoin Larkin", aliases: ["larkin"] },
+            { name: "Diarmuid Connolly", aliases: ["connolly"] }
+          ],
           "Intercounty": [{ name: "Ray Cummins", aliases: ["cummins"] }]
         }
       },
@@ -1584,10 +1889,60 @@
         hint: "Skippers of Kilkenny, Limerick, Clare, Tipperary, Galway, Cork, or Wexford.",
         intercounty: { name: "Martin Storey", fact: "Wexford's Martin Storey lifted Liam MacCarthy in 1996 after a 28-year wait!" },
         answers: {
-          "Junior B": [{ name: "Declan Hannon", aliases: ["hannon"] }, { name: "Tony Kelly", aliases: ["kelly"] }, { name: "Henry Shefflin", aliases: ["shefflin"] }, { name: "David Burke", aliases: ["burke"] }, { name: "Seamus Callanan", aliases: ["callanan"] }],
-          "Junior": [{ name: "Cian Lynch", aliases: ["lynch"] }, { name: "Anthony Daly", aliases: ["daly"] }, { name: "Eoin Kelly", aliases: ["kelly"] }, { name: "Seán Óg Ó hAilpín", aliases: ["sean og"] }],
-          "Intermediate": [{ name: "Eoin Larkin", aliases: ["larkin"] }, { name: "Lester Ryan", aliases: ["ryan"] }, { name: "Mark Landers", aliases: ["landers"] }, { name: "Patrick Donnellan", aliases: ["donnellan"] }],
-          "Senior": [{ name: "Tomás Mulcahy", aliases: ["mulcahy"] }, { name: "Tommy Dunne", aliases: ["dunne"] }, { name: "Conor Hayes", aliases: ["hayes"] }],
+          "Junior B": [
+            { name: "Declan Hannon", aliases: ["hannon"] },
+            { name: "Tony Kelly", aliases: ["kelly"] },
+            { name: "Henry Shefflin", aliases: ["shefflin"] },
+            { name: "David Burke", aliases: ["burke"] },
+            { name: "Seamus Callanan", aliases: ["callanan"] },
+            { name: "Cian Lynch", aliases: ["lynch"] },
+            { name: "Anthony Daly", aliases: ["daly"] }
+          ],
+          "Junior": [
+            { name: "Eoin Kelly", aliases: ["kelly"] },
+            { name: "Seán Óg Ó hAilpín", aliases: ["sean og"] },
+            { name: "Eoin Larkin", aliases: ["larkin"] },
+            { name: "Lester Ryan", aliases: ["ryan"] },
+            { name: "Mark Landers", aliases: ["landers"] },
+            { name: "Patrick Donnellan", aliases: ["donnellan"] },
+            { name: "Brendan Maher", aliases: ["maher"] },
+            { name: "Ben O'Connor", aliases: ["ben oconnor"] },
+            { name: "Brian Lohan", aliases: ["lohan"] },
+            { name: "Colin Fennelly", aliases: ["fennelly"] },
+            { name: "Jackie Tyrrell", aliases: ["tyrrell"] }
+          ],
+          "Intermediate": [
+            { name: "Tomás Mulcahy", aliases: ["mulcahy"] },
+            { name: "Tommy Dunne", aliases: ["dunne"] },
+            { name: "Conor Hayes", aliases: ["hayes"] },
+            { name: "Shane O'Neill", aliases: ["oneill"] },
+            { name: "Joey Holden", aliases: ["holden"] },
+            { name: "Cha Fitzpatrick", aliases: ["fitzpatrick"] },
+            { name: "Brian Hogan", aliases: ["hogan"] },
+            { name: "TJ Reid", aliases: ["reid"] },
+            { name: "Andy Comerford", aliases: ["comerford"] },
+            { name: "Denis Byrne", aliases: ["byrne"] },
+            { name: "Willie O'Connor", aliases: ["willie oconnor"] },
+            { name: "Martin Hanamy", aliases: ["hanamy"] },
+            { name: "Hubert Rigney", aliases: ["rigney"] },
+            { name: "Pat Delaney", aliases: ["delaney"] }
+          ],
+          "Senior": [
+            { name: "John Fenton", aliases: ["fenton"] },
+            { name: "Ray Cummins", aliases: ["cummins"] },
+            { name: "Martin O'Doherty", aliases: ["odoherty"] },
+            { name: "John Horgan", aliases: ["horgan"] },
+            { name: "Bobby Ryan", aliases: ["bobby ryan"] },
+            { name: "Declan Carr", aliases: ["carr"] },
+            { name: "Joe Connolly", aliases: ["connolly"] },
+            { name: "Christy Ring", aliases: ["ring"] },
+            { name: "Mick Mackey", aliases: ["mackey"] },
+            { name: "Eamonn Grimes", aliases: ["grimes"] },
+            { name: "Nickey Rackard", aliases: ["rackard"] },
+            { name: "Liam Fennelly", aliases: ["liam fennelly"] },
+            { name: "Billy Fitzpatrick", aliases: ["fitzpatrick"] },
+            { name: "Noel Skehan", aliases: ["skehan"] }
+          ],
           "Intercounty": [{ name: "Martin Storey", aliases: ["storey"] }]
         }
       },
@@ -1597,10 +1952,58 @@
         hint: "Iconic skippers of Dublin, Kerry, Armagh, Tyrone, Donegal, Galway, or Cork.",
         intercounty: { name: "Peter Canavan", fact: "Tyrone's 'Peter the Great' lifted the county's first-ever Sam Maguire Cup in 2003!" },
         answers: {
-          "Junior B": [{ name: "Stephen Cluxton", aliases: ["cluxton"] }, { name: "Aidan Forker", aliases: ["forker"] }, { name: "James McCarthy", aliases: ["mccarthy"] }, { name: "Seán O'Shea", aliases: ["sean oshea"] }, { name: "Michael Murphy", aliases: ["murphy"] }],
-          "Junior": [{ name: "Colm Cooper", aliases: ["gooch", "cooper"] }, { name: "Darragh Ó Sé", aliases: ["darragh o se"] }, { name: "Kieran Donaghy", aliases: ["donaghy"] }, { name: "Pádraig Hampsey", aliases: ["hampsey"] }],
-          "Intermediate": [{ name: "Kieran McGeeney", aliases: ["mcgeeney"] }, { name: "Graham Canty", aliases: ["canty"] }, { name: "Brian Dooher", aliases: ["dooher"] }, { name: "Graham Geraghty", aliases: ["geraghty"] }],
-          "Senior": [{ name: "Declan O'Sullivan", aliases: ["declan osullivan"] }, { name: "Seamus Moynihan", aliases: ["moynihan"] }, { name: "Bryan Cullen", aliases: ["cullen"] }],
+          "Junior B": [
+            { name: "Stephen Cluxton", aliases: ["cluxton"] },
+            { name: "Aidan Forker", aliases: ["forker"] },
+            { name: "James McCarthy", aliases: ["mccarthy"] },
+            { name: "Seán O'Shea", aliases: ["sean oshea"] },
+            { name: "Michael Murphy", aliases: ["murphy"] },
+            { name: "Colm Cooper", aliases: ["gooch", "cooper"] },
+            { name: "Kieran McGeeney", aliases: ["mcgeeney"] }
+          ],
+          "Junior": [
+            { name: "Darragh Ó Sé", aliases: ["darragh o se"] },
+            { name: "Kieran Donaghy", aliases: ["donaghy"] },
+            { name: "Pádraig Hampsey", aliases: ["hampsey"] },
+            { name: "Graham Canty", aliases: ["canty"] },
+            { name: "Brian Dooher", aliases: ["dooher"] },
+            { name: "Graham Geraghty", aliases: ["geraghty"] },
+            { name: "Bryan Cullen", aliases: ["cullen"] },
+            { name: "Declan O'Sullivan", aliases: ["declan osullivan"] },
+            { name: "Pádraic Joyce", aliases: ["padraic joyce"] },
+            { name: "Ray Silke", aliases: ["silke"] }
+          ],
+          "Intermediate": [
+            { name: "Seamus Moynihan", aliases: ["moynihan"] },
+            { name: "Dara Ó Cinnéide", aliases: ["dara o cinneide"] },
+            { name: "Tommy Lyons", aliases: ["lyons"] },
+            { name: "John Redmond", aliases: ["redmond"] },
+            { name: "Mick Lyons", aliases: ["mick lyons"] },
+            { name: "Joe Cassells", aliases: ["cassells"] },
+            { name: "Tommy Dowd", aliases: ["dowd"] },
+            { name: "Liam Hayes", aliases: ["hayes"] },
+            { name: "Anthony Molloy", aliases: ["molloy"] },
+            { name: "Henry Downey", aliases: ["downey"] },
+            { name: "Larry Tompkins", aliases: ["tompkins"] },
+            { name: "Denis Walsh", aliases: ["walsh"] },
+            { name: "Richie Connor", aliases: ["connor"] }
+          ],
+          "Senior": [
+            { name: "Ambrose O'Donovan", aliases: ["odonovan"] },
+            { name: "Páidí Ó Sé", aliases: ["paidi"] },
+            { name: "Og Moran", aliases: ["moran"] },
+            { name: "Denis 'Ogie' Moran", aliases: ["ogie moran"] },
+            { name: "Mikey Sheehy", aliases: ["sheehy"] },
+            { name: "Jimmy Keaveney", aliases: ["keaveney"] },
+            { name: "Tony Hanahoe", aliases: ["hanahoe"] },
+            { name: "Seán Doherty", aliases: ["doherty"] },
+            { name: "Pat O'Neill", aliases: ["oneill"] },
+            { name: "Jimmy Murray", aliases: ["murray"] },
+            { name: "John Joe O'Reilly", aliases: ["oreilly"] },
+            { name: "Joe Lennon", aliases: ["lennon"] },
+            { name: "D.J. Kane", aliases: ["kane"] },
+            { name: "Enda McNulty", aliases: ["mcnulty"] }
+          ],
           "Intercounty": [{ name: "Peter Canavan", aliases: ["canavan", "peter the great"] }]
         }
       },
@@ -1610,10 +2013,47 @@
         hint: "The Cats, The Kingdom, The Rebels, The Banner, or The Faithful County.",
         intercounty: { name: "The Faithful County", fact: "Offaly earned the nickname 'The Faithful County' from a 17th-century legend of fidelity." },
         answers: {
-          "Junior B": [{ name: "The Cats", aliases: ["cats", "kilkenny"] }, { name: "The Kingdom", aliases: ["kingdom", "kerry"] }, { name: "The Dubs", aliases: ["dubs", "dublin"] }, { name: "The Rebels", aliases: ["rebels", "cork"] }, { name: "The Banner", aliases: ["banner", "clare"] }],
-          "Junior": [{ name: "The Treaty", aliases: ["treaty", "limerick"] }, { name: "The Premier", aliases: ["premier", "tipperary"] }, { name: "The Tribesmen", aliases: ["tribesmen", "galway"] }, { name: "The Déise", aliases: ["deise", "waterford"] }],
-          "Intermediate": [{ name: "The Yellowbellies", aliases: ["yellowbellies", "wexford"] }, { name: "The Red Hand", aliases: ["red hand", "tyrone"] }, { name: "The Orchard County", aliases: ["orchard", "armagh"] }, { name: "The Lilywhites", aliases: ["lilywhites", "kildare"] }],
-          "Senior": [{ name: "The Breffni", aliases: ["breffni", "cavan"] }, { name: "The Wee County", aliases: ["wee county", "louth"] }, { name: "The Rossies", aliases: ["rossies", "roscommon"] }],
+          "Junior B": [
+            { name: "The Cats", aliases: ["cats", "kilkenny"] },
+            { name: "The Kingdom", aliases: ["kingdom", "kerry"] },
+            { name: "The Dubs", aliases: ["dubs", "dublin"] },
+            { name: "The Rebels", aliases: ["rebels", "cork"] },
+            { name: "The Banner", aliases: ["banner", "clare"] },
+            { name: "The Treaty", aliases: ["treaty", "limerick"] }
+          ],
+          "Junior": [
+            { name: "The Premier", aliases: ["premier", "tipperary"] },
+            { name: "The Tribesmen", aliases: ["tribesmen", "galway"] },
+            { name: "The Déise", aliases: ["deise", "waterford"] },
+            { name: "The Yellowbellies", aliases: ["yellowbellies", "wexford"] },
+            { name: "The Red Hand", aliases: ["red hand", "tyrone"] },
+            { name: "The Orchard County", aliases: ["orchard", "armagh"] },
+            { name: "The Lilywhites", aliases: ["lilywhites", "kildare"] },
+            { name: "The Royals", aliases: ["royals", "meath"] },
+            { name: "The Oak Leaf", aliases: ["oak leaf", "oak leafers", "derry"] }
+          ],
+          "Intermediate": [
+            { name: "The Breffni", aliases: ["breffni", "cavan"] },
+            { name: "The Wee County", aliases: ["wee county", "louth"] },
+            { name: "The Rossies", aliases: ["rossies", "roscommon"] },
+            { name: "The Farney", aliases: ["farney", "monaghan"] },
+            { name: "The Mourne", aliases: ["mourne", "down"] },
+            { name: "The Erne", aliases: ["erne", "fermanagh"] },
+            { name: "The Lake County", aliases: ["lake county", "westmeath"] },
+            { name: "The Garden County", aliases: ["garden county", "wicklow"] },
+            { name: "The Saffrons", aliases: ["saffrons", "antrim"] }
+          ],
+          "Senior": [
+            { name: "The O'Moore County", aliases: ["omoore", "laois"] },
+            { name: "The Scallion Eaters", aliases: ["scallion eaters", "carlow"] },
+            { name: "The Barrowsiders", aliases: ["barrowsiders", "carlow"] },
+            { name: "The Yeats County", aliases: ["yeats county", "sligo"] },
+            { name: "The Lovely Leitrim", aliases: ["leitrim"] },
+            { name: "The O'Reillys", aliases: ["longford"] },
+            { name: "The Slashers", aliases: ["longford"] },
+            { name: "Tír Chonaill", aliases: ["tir chonaill", "donegal"] },
+            { name: "The Exiles", aliases: ["london", "exiles"] }
+          ],
           "Intercounty": [{ name: "The Faithful County", aliases: ["faithful", "offaly"] }]
         }
       },
@@ -1652,7 +2092,7 @@
           "Junior B": [{ name: "Kilkenny", aliases: [] }, { name: "Galway", aliases: [] }, { name: "Dublin", aliases: [] }],
           "Junior": [{ name: "Wexford", aliases: [] }, { name: "Offaly", aliases: [] }],
           "Intermediate": [{ name: "Laois", aliases: [] }, { name: "Westmeath", aliases: [] }],
-          "Senior": [{ name: "Carlow", aliases: [] }],
+          "Senior": [{ name: "Carlow", aliases: [] }, { name: "Kildare", aliases: [] }, { name: "Meath", aliases: [] }],
           "Intercounty": [{ name: "Antrim", aliases: ["saffrons"] }]
         }
       },
@@ -1662,10 +2102,63 @@
         hint: "Think of Cluxton, Nickie Quaid, Eoin Murphy, Davy Fitz, or 1990s pioneers.",
         intercounty: { name: "John O'Leary", fact: "Dublin's John O'Leary revolutionized football goalkeeping in the 1980s and 1990s, winning 5 All-Stars." },
         answers: {
-          "Junior B": [{ name: "Stephen Cluxton", aliases: ["cluxton"] }, { name: "Nickie Quaid", aliases: ["quaid"] }, { name: "Eoin Murphy", aliases: ["murphy"] }, { name: "Davy Fitzgerald", aliases: ["davy fitz"] }],
-          "Junior": [{ name: "Anthony Nash", aliases: ["nash"] }, { name: "Patrick Collins", aliases: ["collins"] }, { name: "Shane Ryan", aliases: ["ryan"] }, { name: "Niall Morgan", aliases: ["morgan"] }],
-          "Intermediate": [{ name: "Dónal Óg Cusack", aliases: ["donal og", "cusack"] }, { name: "Brendan Cummins", aliases: ["cummins"] }, { name: "Damien Fitzhenry", aliases: ["fitzhenry"] }, { name: "Rory Beggan", aliases: ["beggan"] }],
-          "Senior": [{ name: "Evan Comerford", aliases: ["comerford"] }, { name: "Darren Gleeson", aliases: ["gleeson"] }, { name: "Paul Durcan", aliases: ["durcan"] }],
+          "Junior B": [
+            { name: "Stephen Cluxton", aliases: ["cluxton"] },
+            { name: "Nickie Quaid", aliases: ["quaid"] },
+            { name: "Eoin Murphy", aliases: ["murphy"] },
+            { name: "Davy Fitzgerald", aliases: ["davy fitz"] },
+            { name: "Brendan Cummins", aliases: ["cummins"] },
+            { name: "Niall Morgan", aliases: ["morgan"] }
+          ],
+          "Junior": [
+            { name: "Anthony Nash", aliases: ["nash"] },
+            { name: "Patrick Collins", aliases: ["collins"] },
+            { name: "Shane Ryan", aliases: ["ryan"] },
+            { name: "Dónal Óg Cusack", aliases: ["donal og", "cusack"] },
+            { name: "Damien Fitzhenry", aliases: ["fitzhenry"] },
+            { name: "Rory Beggan", aliases: ["beggan"] },
+            { name: "Evan Comerford", aliases: ["comerford"] },
+            { name: "Paul Durcan", aliases: ["durcan"] },
+            { name: "Eibhear Quilligan", aliases: ["quilligan"] },
+            { name: "Shaun Patton", aliases: ["patton"] }
+          ],
+          "Intermediate": [
+            { name: "Darren Gleeson", aliases: ["gleeson"] },
+            { name: "Brian Hogan", aliases: ["hogan"] },
+            { name: "Rhys Shelly", aliases: ["shelly"] },
+            { name: "Mark Fanning", aliases: ["fanning"] },
+            { name: "PJ Ryan", aliases: ["pj ryan"] },
+            { name: "James McGarry", aliases: ["mcgarry"] },
+            { name: "Colm Callanan", aliases: ["callanan"] },
+            { name: "Stephen O'Keeffe", aliases: ["okeeffe"] },
+            { name: "David Clarke", aliases: ["clarke"] },
+            { name: "Rob Hennelly", aliases: ["hennelly"] },
+            { name: "Blaine Hughes", aliases: ["hughes"] },
+            { name: "Ethan Rafferty", aliases: ["rafferty"] },
+            { name: "Odhrán Lynch", aliases: ["odhran lynch"] },
+            { name: "Graham Brody", aliases: ["brody"] },
+            { name: "Connor Gleeson", aliases: ["connor gleeson"] }
+          ],
+          "Senior": [
+            { name: "Noel Skehan", aliases: ["skehan"] },
+            { name: "Ger Cunningham", aliases: ["cunningham"] },
+            { name: "Ken Hogan", aliases: ["ken hogan"] },
+            { name: "Joe Quaid", aliases: ["joe quaid"] },
+            { name: "Tommy Quaid", aliases: ["tommy quaid"] },
+            { name: "Clinton Hennessy", aliases: ["hennessy"] },
+            { name: "Alan Nolan", aliases: ["nolan"] },
+            { name: "Gary Maguire", aliases: ["maguire"] },
+            { name: "Paddy Cullen", aliases: ["cullen"] },
+            { name: "Charlie Nelligan", aliases: ["nelligan"] },
+            { name: "Diarmuid Murphy", aliases: ["diarmuid murphy"] },
+            { name: "Brendan Kealy", aliases: ["kealy"] },
+            { name: "Paul Hearty", aliases: ["hearty"] },
+            { name: "John Devine", aliases: ["devine"] },
+            { name: "Pascal McConnell", aliases: ["mcconnell"] },
+            { name: "Alan Quirke", aliases: ["quirke"] },
+            { name: "Ken O'Halloran", aliases: ["ohalloran"] },
+            { name: "Martin McNamara", aliases: ["mcnamara"] }
+          ],
           "Intercounty": [{ name: "John O'Leary", aliases: ["john oleary", "oleary"] }]
         }
       },
@@ -1675,10 +2168,69 @@
         hint: "Modern Dublin/Kerry stars, or iconic Armagh/Tyrone/Donegal heroes.",
         intercounty: { name: "Jason Sherlock", fact: "'Jayo' scored Dublin's iconic winning goal in the 1995 All-Ireland Final against Tyrone!" },
         answers: {
-          "Junior B": [{ name: "Con O'Callaghan", aliases: ["ocallaghan"] }, { name: "David Clifford", aliases: ["clifford"] }, { name: "Colm Cooper", aliases: ["gooch", "cooper"] }, { name: "Bernard Brogan", aliases: ["brogan"] }],
-          "Junior": [{ name: "Paul Mannion", aliases: ["mannion"] }, { name: "Michael Murphy", aliases: ["murphy"] }, { name: "Kieran Donaghy", aliases: ["donaghy"] }, { name: "Aaron McKay", aliases: ["mckay"] }],
-          "Intermediate": [{ name: "Oisín McConville", aliases: ["mcconville"] }, { name: "Peter Canavan", aliases: ["canavan"] }, { name: "Colm McFadden", aliases: ["mcfadden"] }, { name: "Kevin McManamon", aliases: ["mcmanamon"] }],
-          "Senior": [{ name: "Eoin O'Gara", aliases: ["ogara"] }, { name: "Darren McCurry", aliases: ["mccurry"] }, { name: "Dean Rock", aliases: ["rock"] }],
+          "Junior B": [
+            { name: "Con O'Callaghan", aliases: ["ocallaghan"] },
+            { name: "David Clifford", aliases: ["clifford"] },
+            { name: "Colm Cooper", aliases: ["gooch", "cooper"] },
+            { name: "Bernard Brogan", aliases: ["brogan"] },
+            { name: "Paul Mannion", aliases: ["mannion"] },
+            { name: "Michael Murphy", aliases: ["murphy"] },
+            { name: "Kieran Donaghy", aliases: ["donaghy"] },
+            { name: "Dean Rock", aliases: ["rock"] }
+          ],
+          "Junior": [
+            { name: "Aaron McKay", aliases: ["mckay"] },
+            { name: "Oisín McConville", aliases: ["mcconville"] },
+            { name: "Peter Canavan", aliases: ["canavan"] },
+            { name: "Colm McFadden", aliases: ["mcfadden"] },
+            { name: "Kevin McManamon", aliases: ["mcmanamon"] },
+            { name: "Eoin O'Gara", aliases: ["ogara"] },
+            { name: "Darren McCurry", aliases: ["mccurry"] },
+            { name: "Paul Geaney", aliases: ["geaney"] },
+            { name: "James O'Donoghue", aliases: ["odonoghue"] },
+            { name: "Paddy McBrearty", aliases: ["mcbrearty"] },
+            { name: "Conor McKenna", aliases: ["mckenna"] },
+            { name: "Cillian O'Connor", aliases: ["cillian oconnor"] },
+            { name: "Aidan O'Shea", aliases: ["aidan oshea"] }
+          ],
+          "Intermediate": [
+            { name: "Stephen O'Neill", aliases: ["oneill"] },
+            { name: "Tommy McGuigan", aliases: ["mcguigan"] },
+            { name: "Brian Dooher", aliases: ["dooher"] },
+            { name: "Owen Mulligan", aliases: ["mulligan", "mugsy"] },
+            { name: "Mikey Sheehy", aliases: ["sheehy"] },
+            { name: "Pat Spillane", aliases: ["spillane"] },
+            { name: "Maurice Fitzgerald", aliases: ["fitzgerald"] },
+            { name: "Mike Frank Russell", aliases: ["russell"] },
+            { name: "Declan O'Sullivan", aliases: ["declan osullivan"] },
+            { name: "Dara Ó Cinnéide", aliases: ["dara o cinneide"] },
+            { name: "Ronan Clarke", aliases: ["clarke"] },
+            { name: "Diarmaid Marsden", aliases: ["marsden"] },
+            { name: "Daniel Goulding", aliases: ["goulding"] },
+            { name: "Donncha O'Connor", aliases: ["donncha oconnor"] },
+            { name: "Alan Brogan", aliases: ["alan brogan"] },
+            { name: "Paddy Andrews", aliases: ["andrews"] }
+          ],
+          "Senior": [
+            { name: "Joe Brolly", aliases: ["brolly"] },
+            { name: "Anthony Tohill", aliases: ["tohill"] },
+            { name: "James McCartan", aliases: ["mccartan"] },
+            { name: "Mickey Linden", aliases: ["linden"] },
+            { name: "Greg Blaney", aliases: ["blaney"] },
+            { name: "Ollie Murphy", aliases: ["ollie murphy"] },
+            { name: "Trevor Giles", aliases: ["giles"] },
+            { name: "Graham Geraghty", aliases: ["geraghty"] },
+            { name: "Bernard Flynn", aliases: ["flynn"] },
+            { name: "Colm O'Rourke", aliases: ["orourke"] },
+            { name: "Matt Connor", aliases: ["connor"] },
+            { name: "Séamus Darby", aliases: ["darby"] },
+            { name: "Johnny Doyle", aliases: ["doyle"] },
+            { name: "Charlie Redmond", aliases: ["redmond"] },
+            { name: "Pádraic Joyce", aliases: ["padraic joyce"] },
+            { name: "Michael Donnellan", aliases: ["donnellan"] },
+            { name: "Derek Savage", aliases: ["savage"] },
+            { name: "John O'Keeffe", aliases: ["okeeffe"] }
+          ],
           "Intercounty": [{ name: "Jason Sherlock", aliases: ["jayo", "sherlock"] }]
         }
       },
@@ -1691,7 +2243,17 @@
           "Junior B": [{ name: "Sam Maguire", aliases: ["sam"] }, { name: "Liam MacCarthy", aliases: ["liam", "liam mccarthy"] }],
           "Junior": [{ name: "Anglo-Celt Cup", aliases: ["anglo celt"] }, { name: "Munster Cup", aliases: [] }, { name: "Bob O'Keeffe Cup", aliases: ["bob okeeffe"] }],
           "Intermediate": [{ name: "Delaney Cup", aliases: [] }, { name: "JJ Nestor Cup", aliases: ["nestor cup"] }, { name: "Joe McDonagh Cup", aliases: ["joe mcdonagh"] }],
-          "Senior": [{ name: "Christy Ring Cup", aliases: [] }, { name: "Nicky Rackard Cup", aliases: [] }, { name: "Lory Meagher Cup", aliases: [] }],
+          "Senior": [
+            { name: "Christy Ring Cup", aliases: ["christy ring"] },
+            { name: "Nicky Rackard Cup", aliases: ["nicky rackard"] },
+            { name: "Lory Meagher Cup", aliases: ["lory meagher"] },
+            { name: "Brendan Martin Cup", aliases: ["brendan martin"] },
+            { name: "O'Duffy Cup", aliases: ["oduffy cup"] },
+            { name: "Dr Lagan Cup", aliases: ["lagan cup"] },
+            { name: "Micks O'Neill Cup", aliases: [] },
+            { name: "Cormac McAnallen Cup", aliases: ["cormac mcanallen"] },
+            { name: "New Ireland Cup", aliases: [] }
+          ],
           "Intercounty": [{ name: "Tailteann Cup", aliases: ["tailteann"] }]
         }
       },
@@ -1714,10 +2276,55 @@
         hint: "Think of Limerick, Kilkenny, Clare, or Waterford superstars.",
         intercounty: { name: "Austin Gleeson", fact: "Waterford's Austin Gleeson won both Hurler of the Year AND Young Hurler of the Year in 2016!" },
         answers: {
-          "Junior B": [{ name: "Cian Lynch", aliases: ["lynch"] }, { name: "Henry Shefflin", aliases: ["shefflin"] }, { name: "Aaron Gillane", aliases: ["gillane"] }, { name: "TJ Reid", aliases: ["tj reid"] }],
-          "Junior": [{ name: "Tony Kelly", aliases: ["kelly"] }, { name: "Gearóid Hegarty", aliases: ["hegarty"] }, { name: "Joe Canning", aliases: ["canning"] }, { name: "Shane O'Donnell", aliases: ["odonnell"] }],
-          "Intermediate": [{ name: "Kyle Hayes", aliases: ["hayes"] }, { name: "Seamus Callanan", aliases: ["callanan"] }, { name: "Richie Hogan", aliases: ["hogan"] }, { name: "DJ Carey", aliases: ["carey"] }],
-          "Senior": [{ name: "JJ Delaney", aliases: ["delaney"] }, { name: "Tommy Walsh", aliases: ["walsh"] }, { name: "Dan Shanahan", aliases: ["shanahan"] }],
+          "Junior B": [
+            { name: "Cian Lynch", aliases: ["lynch"] },
+            { name: "Henry Shefflin", aliases: ["shefflin"] },
+            { name: "Aaron Gillane", aliases: ["gillane"] },
+            { name: "TJ Reid", aliases: ["tj reid"] },
+            { name: "Tony Kelly", aliases: ["kelly"] },
+            { name: "Shane O'Donnell", aliases: ["odonnell"] },
+            { name: "Joe Canning", aliases: ["canning"] }
+          ],
+          "Junior": [
+            { name: "Gearóid Hegarty", aliases: ["hegarty"] },
+            { name: "Diarmaid Byrnes", aliases: ["byrnes"] },
+            { name: "Kyle Hayes", aliases: ["hayes"] },
+            { name: "Seamus Callanan", aliases: ["callanan"] },
+            { name: "Richie Hogan", aliases: ["hogan"] },
+            { name: "DJ Carey", aliases: ["carey"] },
+            { name: "Lar Corbett", aliases: ["corbett"] },
+            { name: "Eoin Kelly", aliases: ["eoin kelly"] }
+          ],
+          "Intermediate": [
+            { name: "JJ Delaney", aliases: ["delaney"] },
+            { name: "Tommy Walsh", aliases: ["walsh"] },
+            { name: "Dan Shanahan", aliases: ["shanahan"] },
+            { name: "Michael Fennelly", aliases: ["fennelly"] },
+            { name: "Eoin Larkin", aliases: ["larkin"] },
+            { name: "Jerry O'Connor", aliases: ["jerry oconnor"] },
+            { name: "Seán Óg Ó hAilpín", aliases: ["sean og"] },
+            { name: "Brian Corcoran", aliases: ["corcoran"] },
+            { name: "Brian Lohan", aliases: ["lohan"] },
+            { name: "Jamesie O'Connor", aliases: ["jamesie"] }
+          ],
+          "Senior": [
+            { name: "Martin Storey", aliases: ["storey"] },
+            { name: "Nicky English", aliases: ["english"] },
+            { name: "Brian Whelahan", aliases: ["whelahan"] },
+            { name: "Mark Foley", aliases: ["foley"] },
+            { name: "John Fenton", aliases: ["fenton"] },
+            { name: "Ray Cummins", aliases: ["cummins"] },
+            { name: "Eddie Keher", aliases: ["keher"] },
+            { name: "Pat Henderson", aliases: ["henderson"] },
+            { name: "Tony Doran", aliases: ["doran"] },
+            { name: "Pat Delaney", aliases: ["delaney"] },
+            { name: "Liam Fennelly", aliases: ["liam fennelly"] },
+            { name: "Tommy Quaid", aliases: ["quaid"] },
+            { name: "Gary Kirby", aliases: ["kirby"] },
+            { name: "Michael Duignan", aliases: ["duignan"] },
+            { name: "Kieran Carey", aliases: ["kieran carey"] },
+            { name: "Joe McKenna", aliases: ["mckenna"] }
+          ],
           "Intercounty": [{ name: "Austin Gleeson", aliases: ["aussie", "gleeson"] }]
         }
       },
@@ -1727,10 +2334,58 @@
         hint: "Dublin, Kerry, Donegal, Mayo, or Meath icons.",
         intercounty: { name: "Trevor Giles", fact: "Meath's graceful playmaker won Footballer of the Year twice (1996 and 1999)!" },
         answers: {
-          "Junior B": [{ name: "David Clifford", aliases: ["clifford"] }, { name: "Brian Fenton", aliases: ["fenton"] }, { name: "Stephen Cluxton", aliases: ["cluxton"] }, { name: "Con O'Callaghan", aliases: ["ocallaghan"] }],
-          "Junior": [{ name: "Michael Murphy", aliases: ["murphy"] }, { name: "Colm Cooper", aliases: ["gooch"] }, { name: "Ciarán Kilkenny", aliases: ["kilkenny"] }, { name: "Paul Mannion", aliases: ["mannion"] }],
-          "Intermediate": [{ name: "Jack McCaffrey", aliases: ["mccaffrey"] }, { name: "Kieran Donaghy", aliases: ["donaghy"] }, { name: "Andy Moran", aliases: ["moran"] }, { name: "Lee Keegan", aliases: ["keegan"] }],
-          "Senior": [{ name: "Bernard Brogan", aliases: ["brogan"] }, { name: "Seán Cavanagh", aliases: ["cavanagh"] }, { name: "Kieran McGeeney", aliases: ["mcgeeney"] }],
+          "Junior B": [
+            { name: "David Clifford", aliases: ["clifford"] },
+            { name: "Brian Fenton", aliases: ["fenton"] },
+            { name: "Stephen Cluxton", aliases: ["cluxton"] },
+            { name: "Con O'Callaghan", aliases: ["ocallaghan"] },
+            { name: "Michael Murphy", aliases: ["murphy"] },
+            { name: "Colm Cooper", aliases: ["gooch"] }
+          ],
+          "Junior": [
+            { name: "Ciarán Kilkenny", aliases: ["kilkenny"] },
+            { name: "Paul Mannion", aliases: ["mannion"] },
+            { name: "Jack McCaffrey", aliases: ["mccaffrey"] },
+            { name: "Kieran Donaghy", aliases: ["donaghy"] },
+            { name: "Andy Moran", aliases: ["moran"] },
+            { name: "Lee Keegan", aliases: ["keegan"] },
+            { name: "Bernard Brogan", aliases: ["brogan"] },
+            { name: "Seán Cavanagh", aliases: ["cavanagh"] },
+            { name: "Kieran McGeeney", aliases: ["mcgeeney"] },
+            { name: "Paul Conroy", aliases: ["conroy"] }
+          ],
+          "Intermediate": [
+            { name: "James O'Donoghue", aliases: ["odonoghue"] },
+            { name: "Michael Darragh Macauley", aliases: ["mdma", "macauley"] },
+            { name: "Karl Lacey", aliases: ["lacey"] },
+            { name: "Alan Brogan", aliases: ["alan brogan"] },
+            { name: "Paul Galvin", aliases: ["galvin"] },
+            { name: "Marc Ó Sé", aliases: ["marc o se"] },
+            { name: "Stephen O'Neill", aliases: ["oneill"] },
+            { name: "Tomás Ó Sé", aliases: ["tomas o se"] },
+            { name: "Peter Canavan", aliases: ["canavan"] },
+            { name: "Seamus Moynihan", aliases: ["moynihan"] },
+            { name: "Declan Browne", aliases: ["browne"] },
+            { name: "Jarlath Fallon", aliases: ["fallon"] }
+          ],
+          "Senior": [
+            { name: "Anthony Tohill", aliases: ["tohill"] },
+            { name: "Henry Downey", aliases: ["downey"] },
+            { name: "Martin McHugh", aliases: ["mchugh"] },
+            { name: "Mickey Linden", aliases: ["linden"] },
+            { name: "Colm O'Rourke", aliases: ["orourke"] },
+            { name: "Larry Tompkins", aliases: ["tompkins"] },
+            { name: "Brian Mullins", aliases: ["mullins"] },
+            { name: "Jack O'Shea", aliases: ["jack oshea"] },
+            { name: "Mikey Sheehy", aliases: ["sheehy"] },
+            { name: "Pat Spillane", aliases: ["spillane"] },
+            { name: "Kevin Heffernan", aliases: ["heffernan"] },
+            { name: "Paddy Doherty", aliases: ["doherty"] },
+            { name: "Seán O'Neill", aliases: ["sean oneill"] },
+            { name: "Tomás Mac Curtain", aliases: [] },
+            { name: "Jimmy Keaveney", aliases: ["keaveney"] },
+            { name: "Matt Connor", aliases: ["connor"] }
+          ],
           "Intercounty": [{ name: "Trevor Giles", aliases: ["giles"] }]
         }
       },
@@ -1763,13 +2418,13 @@
       {
         id: "q23", category: "Hurling",
         question: "Name a county that has won the Joe McDonagh Cup (Tier 2 Hurling).",
-        hint: "First played in 2018 — winners include Carlow, Laois, Antrim, Westmeath, and Offaly.",
+        hint: "First played in 2018 — winners include Carlow, Laois, Antrim, Westmeath, Offaly, and Kildare.",
         intercounty: { name: "Westmeath", fact: "Westmeath lifted the Joe McDonagh Cup in 2021, defeating Kerry in the final at Croke Park!" },
         answers: {
           "Junior B": [{ name: "Offaly", aliases: [] }, { name: "Laois", aliases: [] }],
           "Junior": [{ name: "Carlow", aliases: [] }],
           "Intermediate": [{ name: "Antrim", aliases: [] }],
-          "Senior": [{ name: "Kerry", aliases: [] }],
+          "Senior": [{ name: "Kerry", aliases: [] }, { name: "Kildare", aliases: [] }],
           "Intercounty": [{ name: "Westmeath", aliases: [] }]
         }
       },
@@ -1781,8 +2436,8 @@
         answers: {
           "Junior B": [{ name: "Meath", aliases: [] }],
           "Junior": [{ name: "Down", aliases: [] }],
-          "Intermediate": [{ name: "Cavan", aliases: [] }],
-          "Senior": [{ name: "Sligo", aliases: [] }],
+          "Intermediate": [{ name: "Cavan", aliases: [] }, { name: "Kildare", aliases: [] }],
+          "Senior": [{ name: "Sligo", aliases: [] }, { name: "Laois", aliases: [] }],
           "Intercounty": [{ name: "Westmeath", aliases: [] }]
         }
       },
@@ -1792,10 +2447,58 @@
         hint: "Modern dead-ball experts or the Kilkenny legend from the 1960s/70s.",
         intercounty: { name: "Eddie Keher", fact: "Kilkenny's Eddie Keher retired as the all-time top scorer in Championship hurling history!" },
         answers: {
-          "Junior B": [{ name: "TJ Reid", aliases: ["tj reid"] }, { name: "Patrick Horgan", aliases: ["horgan", "hoggie"] }, { name: "Joe Canning", aliases: ["canning"] }, { name: "Aaron Gillane", aliases: ["gillane"] }],
-          "Junior": [{ name: "Henry Shefflin", aliases: ["shefflin"] }, { name: "Eoin Kelly", aliases: ["kelly"] }, { name: "Diarmaid Byrnes", aliases: ["byrnes"] }, { name: "Jason Forde", aliases: ["forde"] }],
-          "Intermediate": [{ name: "Shane Dowling", aliases: ["dowling"] }, { name: "Ronan Maher", aliases: ["maher"] }, { name: "Lee Chin", aliases: ["chin"] }],
-          "Senior": [{ name: "Paul Ryan", aliases: ["ryan"] }, { name: "Donal Burke", aliases: ["burke"] }, { name: "Ben O'Connor", aliases: ["ben oconnor"] }],
+          "Junior B": [
+            { name: "TJ Reid", aliases: ["tj reid"] },
+            { name: "Patrick Horgan", aliases: ["horgan", "hoggie"] },
+            { name: "Joe Canning", aliases: ["canning"] },
+            { name: "Aaron Gillane", aliases: ["gillane"] },
+            { name: "Henry Shefflin", aliases: ["shefflin"] },
+            { name: "Tony Kelly", aliases: ["kelly"] }
+          ],
+          "Junior": [
+            { name: "Eoin Kelly", aliases: ["kelly"] },
+            { name: "Diarmaid Byrnes", aliases: ["byrnes"] },
+            { name: "Jason Forde", aliases: ["forde"] },
+            { name: "Shane Dowling", aliases: ["dowling"] },
+            { name: "Lee Chin", aliases: ["chin"] },
+            { name: "Donal Burke", aliases: ["burke"] },
+            { name: "Stephen Bennett", aliases: ["bennett"] },
+            { name: "Aidan McCarthy", aliases: ["mccarthy"] },
+            { name: "Evan Niland", aliases: ["niland"] }
+          ],
+          "Intermediate": [
+            { name: "Ronan Maher", aliases: ["maher"] },
+            { name: "Paul Ryan", aliases: ["ryan"] },
+            { name: "Ben O'Connor", aliases: ["ben oconnor"] },
+            { name: "Seamus Callanan", aliases: ["callanan"] },
+            { name: "Conor Cooney", aliases: ["cooney"] },
+            { name: "Rory O'Connor", aliases: ["oconnor"] },
+            { name: "Paul Flynn", aliases: ["flynn"] },
+            { name: "Shane Dooley", aliases: ["dooley"] },
+            { name: "Pauric Mahony", aliases: ["mahony"] },
+            { name: "Joe Deane", aliases: ["deane"] },
+            { name: "Eoin Larkin", aliases: ["larkin"] },
+            { name: "Neil McManus", aliases: ["mcmanus"] },
+            { name: "Martin Kavanagh", aliases: ["kavanagh"] },
+            { name: "Eoghan Cahill", aliases: ["cahill"] }
+          ],
+          "Senior": [
+            { name: "Anthony Nash", aliases: ["nash"] },
+            { name: "DJ Carey", aliases: ["carey"] },
+            { name: "Nicky English", aliases: ["english"] },
+            { name: "Michael Cleary", aliases: ["cleary"] },
+            { name: "Tomás Mulcahy", aliases: ["mulcahy"] },
+            { name: "Gary Kirby", aliases: ["kirby"] },
+            { name: "Johnny Dooley", aliases: ["johnny dooley"] },
+            { name: "Liam Cahill", aliases: ["cahill"] },
+            { name: "Tommy Dunne", aliases: ["dunne"] },
+            { name: "Jamesie O'Connor", aliases: ["jamesie"] },
+            { name: "Liam McGrath", aliases: ["mcgrath"] },
+            { name: "Charlie McCarthy", aliases: ["mccarthy"] },
+            { name: "Tony Doran", aliases: ["doran"] },
+            { name: "Joe Cooney", aliases: ["joe cooney"] },
+            { name: "Billy Fitzpatrick", aliases: ["fitzpatrick"] }
+          ],
           "Intercounty": [{ name: "Eddie Keher", aliases: ["keher"] }]
         }
       },
@@ -1805,10 +2508,60 @@
         hint: "Dean Rock, Seán O'Shea, David Clifford, or Derry's sharp-shooter.",
         intercounty: { name: "Paddy Bradley", fact: "Derry's Paddy Bradley was one of the deadliest dead-ball specialists of the 2000s!" },
         answers: {
-          "Junior B": [{ name: "Dean Rock", aliases: ["rock"] }, { name: "Seán O'Shea", aliases: ["sean oshea"] }, { name: "David Clifford", aliases: ["clifford"] }, { name: "Michael Murphy", aliases: ["murphy"] }],
-          "Junior": [{ name: "Bryan Sheehan", aliases: ["sheehan"] }, { name: "Shane Walsh", aliases: ["walsh"] }, { name: "Darren McCurry", aliases: ["mccurry"] }, { name: "Cillian O'Connor", aliases: ["cillian oconnor"] }],
-          "Intermediate": [{ name: "Conor McManus", aliases: ["mcmanus"] }, { name: "Rian O'Neill", aliases: ["rian oneill"] }, { name: "Stephen Cluxton", aliases: ["cluxton"] }],
-          "Senior": [{ name: "Rory Beggan", aliases: ["beggan"] }, { name: "Niall Morgan", aliases: ["morgan"] }, { name: "Oisín McConville", aliases: ["mcconville"] }],
+          "Junior B": [
+            { name: "Dean Rock", aliases: ["rock"] },
+            { name: "Seán O'Shea", aliases: ["sean oshea"] },
+            { name: "David Clifford", aliases: ["clifford"] },
+            { name: "Michael Murphy", aliases: ["murphy"] },
+            { name: "Colm Cooper", aliases: ["gooch", "cooper"] },
+            { name: "Cillian O'Connor", aliases: ["cillian oconnor"] }
+          ],
+          "Junior": [
+            { name: "Bryan Sheehan", aliases: ["sheehan"] },
+            { name: "Shane Walsh", aliases: ["walsh"] },
+            { name: "Darren McCurry", aliases: ["mccurry"] },
+            { name: "Conor McManus", aliases: ["mcmanus"] },
+            { name: "Rian O'Neill", aliases: ["rian oneill"] },
+            { name: "Stephen Cluxton", aliases: ["cluxton"] },
+            { name: "Rory Beggan", aliases: ["beggan"] },
+            { name: "Niall Morgan", aliases: ["morgan"] },
+            { name: "Shane McGuigan", aliases: ["mcguigan"] },
+            { name: "Cormac Costello", aliases: ["costello"] }
+          ],
+          "Intermediate": [
+            { name: "Oisín McConville", aliases: ["mcconville"] },
+            { name: "Bernard Brogan", aliases: ["brogan"] },
+            { name: "Daniel Goulding", aliases: ["goulding"] },
+            { name: "Donncha O'Connor", aliases: ["oconnor"] },
+            { name: "Brian Hurley", aliases: ["hurley"] },
+            { name: "Steven Sherlock", aliases: ["sherlock"] },
+            { name: "Rory Grugan", aliases: ["grugan"] },
+            { name: "Oisín Gallen", aliases: ["gallen"] },
+            { name: "Donal Lenihan", aliases: ["lenihan"] },
+            { name: "Paddy McBrearty", aliases: ["mcbrearty"] },
+            { name: "Ryan O'Donoghue", aliases: ["odonoghue"] },
+            { name: "Sam Mulroy", aliases: ["mulroy"] },
+            { name: "Darragh Kirwan", aliases: ["kirwan"] },
+            { name: "Niall McNamee", aliases: ["mcnamee"] }
+          ],
+          "Senior": [
+            { name: "Maurice Fitzgerald", aliases: ["fitzgerald"] },
+            { name: "Peter Canavan", aliases: ["canavan"] },
+            { name: "Stephen O'Neill", aliases: ["oneill"] },
+            { name: "Charlie Redmond", aliases: ["redmond"] },
+            { name: "Tommy Dowd", aliases: ["dowd"] },
+            { name: "Trevor Giles", aliases: ["giles"] },
+            { name: "Johnny Doyle", aliases: ["doyle"] },
+            { name: "Mattie Forde", aliases: ["forde"] },
+            { name: "Declan Browne", aliases: ["browne"] },
+            { name: "Larry Tompkins", aliases: ["tompkins"] },
+            { name: "Mikey Sheehy", aliases: ["sheehy"] },
+            { name: "Jimmy Keaveney", aliases: ["keaveney"] },
+            { name: "John Heslin", aliases: ["heslin"] },
+            { name: "Sean Quigley", aliases: ["quigley"] },
+            { name: "Mickey Newman", aliases: ["newman"] },
+            { name: "Gearóid McKiernan", aliases: ["mckiernan"] }
+          ],
           "Intercounty": [{ name: "Paddy Bradley", aliases: ["bradley"] }]
         }
       },
@@ -1818,10 +2571,57 @@
         hint: "City giants like 'The Glen', 'The Rockies', 'The Barrs', or an East Cork division.",
         intercounty: { name: "Imokilly", fact: "East Cork divisional side Imokilly won a famous 3-in-a-row of Cork Senior Hurling titles (2017–2019)!" },
         answers: {
-          "Junior B": [{ name: "Nemo Rangers", aliases: ["nemo"] }, { name: "Glen Rovers", aliases: ["the glen"] }, { name: "Blackrock", aliases: ["the rockies"] }, { name: "St Finbarr's", aliases: ["the barrs"] }],
-          "Junior": [{ name: "Sarsfields", aliases: ["sars"] }, { name: "Midleton", aliases: [] }, { name: "Castlehaven", aliases: [] }],
-          "Intermediate": [{ name: "Newtownshandrum", aliases: ["newtown"] }, { name: "Douglas", aliases: [] }, { name: "Erin's Own", aliases: [] }],
-          "Senior": [{ name: "Charleville", aliases: [] }, { name: "Killeagh", aliases: [] }, { name: "Carrigtwohill", aliases: [] }],
+          "Junior B": [
+            { name: "Nemo Rangers", aliases: ["nemo"] },
+            { name: "Glen Rovers", aliases: ["the glen"] },
+            { name: "Blackrock", aliases: ["the rockies"] },
+            { name: "St Finbarr's", aliases: ["the barrs"] },
+            { name: "Sarsfields", aliases: ["sars"] }
+          ],
+          "Junior": [
+            { name: "Midleton", aliases: [] },
+            { name: "Castlehaven", aliases: [] },
+            { name: "Newtownshandrum", aliases: ["newtown"] },
+            { name: "Douglas", aliases: [] },
+            { name: "Erin's Own", aliases: [] },
+            { name: "Charleville", aliases: [] },
+            { name: "Bandon", aliases: [] },
+            { name: "St Nicholas", aliases: ["st nicks"] }
+          ],
+          "Intermediate": [
+            { name: "Killeagh", aliases: [] },
+            { name: "Carrigtwohill", aliases: [] },
+            { name: "Bride Rovers", aliases: [] },
+            { name: "Bishopstown", aliases: [] },
+            { name: "Na Piarsaigh Cork", aliases: ["na piarsaigh"] },
+            { name: "Ballincollig", aliases: [] },
+            { name: "Carbery Rangers", aliases: ["ross"] },
+            { name: "O'Donovan Rossa", aliases: ["skibbereen"] },
+            { name: "Clonakilty", aliases: ["clon"] },
+            { name: "Kanturk", aliases: [] },
+            { name: "Ballyhea", aliases: [] },
+            { name: "Fr O'Neills", aliases: ["fr oneills"] }
+          ],
+          "Senior": [
+            { name: "Newmarket", aliases: [] },
+            { name: "Mallow", aliases: [] },
+            { name: "Fermoy", aliases: [] },
+            { name: "Carrigaline", aliases: [] },
+            { name: "Blarney", aliases: [] },
+            { name: "Ballymartle", aliases: [] },
+            { name: "Courcey Rovers", aliases: [] },
+            { name: "Cloyne", aliases: [] },
+            { name: "Youghal", aliases: [] },
+            { name: "Dohenys", aliases: [] },
+            { name: "Valley Rovers", aliases: [] },
+            { name: "Bantry Blues", aliases: ["bantry"] },
+            { name: "Beara", aliases: [] },
+            { name: "Duhallow", aliases: [] },
+            { name: "Avondhu", aliases: [] },
+            { name: "Muskerry", aliases: [] },
+            { name: "Seandún", aliases: ["seandun"] },
+            { name: "Carbery", aliases: [] }
+          ],
           "Intercounty": [{ name: "Imokilly", aliases: [] }]
         }
       },
@@ -1831,10 +2631,56 @@
         hint: "Kilmacud Crokes, Ballyboden, Cuala, St Vincent's, or Jack McCaffrey's club.",
         intercounty: { name: "Clontarf", fact: "Clontarf GAA club is home to famous Dublin stars including Jack McCaffrey!" },
         answers: {
-          "Junior B": [{ name: "Kilmacud Crokes", aliases: ["kilmacud", "crokes"] }, { name: "Ballyboden St Enda's", aliases: ["ballyboden", "boden"] }, { name: "Cuala", aliases: [] }, { name: "St Vincent's", aliases: ["vincents"] }],
-          "Junior": [{ name: "Na Fianna", aliases: [] }, { name: "Ballymun Kickhams", aliases: ["ballymun"] }, { name: "St Jude's", aliases: ["judes"] }],
-          "Intermediate": [{ name: "Castleknock", aliases: [] }, { name: "Raheny", aliases: [] }, { name: "Lucan Sarsfields", aliases: ["lucan"] }],
-          "Senior": [{ name: "Fingallians", aliases: [] }, { name: "Skerries Harps", aliases: ["skerries"] }, { name: "St Brigid's", aliases: ["brigids"] }],
+          "Junior B": [
+            { name: "Kilmacud Crokes", aliases: ["kilmacud", "crokes"] },
+            { name: "Ballyboden St Enda's", aliases: ["ballyboden", "boden"] },
+            { name: "Cuala", aliases: [] },
+            { name: "St Vincent's", aliases: ["vincents"] },
+            { name: "Na Fianna", aliases: [] }
+          ],
+          "Junior": [
+            { name: "Ballymun Kickhams", aliases: ["ballymun"] },
+            { name: "St Jude's", aliases: ["judes"] },
+            { name: "Castleknock", aliases: [] },
+            { name: "Raheny", aliases: [] },
+            { name: "Lucan Sarsfields", aliases: ["lucan"] },
+            { name: "St Brigid's", aliases: ["brigids"] },
+            { name: "Thomas Davis", aliases: [] }
+          ],
+          "Intermediate": [
+            { name: "Fingallians", aliases: [] },
+            { name: "Skerries Harps", aliases: ["skerries"] },
+            { name: "Ballinteer St John's", aliases: ["ballinteer"] },
+            { name: "Faughs", aliases: [] },
+            { name: "Craobh Chiaráin", aliases: ["craobh chiarain"] },
+            { name: "Whitehall Colmcille", aliases: ["whitehall"] },
+            { name: "St Sylvester's", aliases: ["sylvesters", "malahide"] },
+            { name: "St Oliver Plunkett's", aliases: ["plunketts"] },
+            { name: "St Anne's", aliases: ["st annes"] },
+            { name: "O'Tooles", aliases: ["otooles"] },
+            { name: "Kilmacud", aliases: [] },
+            { name: "Naomh Olaf", aliases: [] }
+          ],
+          "Senior": [
+            { name: "Crumlin", aliases: [] },
+            { name: "Ballyfermot De La Salle", aliases: [] },
+            { name: "Templeogue Synge Street", aliases: ["templeogue"] },
+            { name: "Round Tower Clondalkin", aliases: ["round tower"] },
+            { name: "St Mary's Saggart", aliases: ["saggart"] },
+            { name: "Naomh Barróg", aliases: ["naomh barrog"] },
+            { name: "Naomh Mearnóg", aliases: ["mearnog"] },
+            { name: "Erins Isle", aliases: ["erins isle"] },
+            { name: "Good Counsel", aliases: [] },
+            { name: "Ranelagh Gaels", aliases: [] },
+            { name: "St Peregrine's", aliases: [] },
+            { name: "St Maur's", aliases: ["rush"] },
+            { name: "Ballyboughal", aliases: [] },
+            { name: "O'Dwyers", aliases: ["balbriggan"] },
+            { name: "Man O'War", aliases: [] },
+            { name: "Garristown", aliases: [] },
+            { name: "Round Tower Lusk", aliases: ["lusk"] },
+            { name: "Setanta", aliases: [] }
+          ],
           "Intercounty": [{ name: "Clontarf", aliases: [] }]
         }
       },
@@ -1844,10 +2690,50 @@
         hint: "Ballyhale, 'The Village', O'Loughlin Gaels, or a famous South Kilkenny club.",
         intercounty: { name: "Mooncoin", fact: "Mooncoin in South Kilkenny won 12 Kilkenny Senior Hurling titles!" },
         answers: {
-          "Junior B": [{ name: "Ballyhale Shamrocks", aliases: ["ballyhale"] }, { name: "O'Loughlin Gaels", aliases: ["oloughlins"] }, { name: "James Stephens", aliases: ["the village"] }],
-          "Junior": [{ name: "Dicksboro", aliases: ["the boro"] }, { name: "Clara", aliases: [] }, { name: "Bennettsbridge", aliases: [] }],
-          "Intermediate": [{ name: "Tullaroan", aliases: [] }, { name: "Thomastown", aliases: [] }, { name: "Graigue-Ballycallan", aliases: [] }],
-          "Senior": [{ name: "Mullinavat", aliases: [] }, { name: "Rower-Inistioge", aliases: [] }],
+          "Junior B": [
+            { name: "Ballyhale Shamrocks", aliases: ["ballyhale"] },
+            { name: "O'Loughlin Gaels", aliases: ["oloughlins"] },
+            { name: "James Stephens", aliases: ["the village"] }
+          ],
+          "Junior": [
+            { name: "Dicksboro", aliases: ["the boro"] },
+            { name: "Clara", aliases: [] },
+            { name: "Bennettsbridge", aliases: [] },
+            { name: "Thomastown", aliases: [] },
+            { name: "Tullaroan", aliases: [] },
+            { name: "Graigue-Ballycallan", aliases: ["graigue ballycallan"] }
+          ],
+          "Intermediate": [
+            { name: "Mullinavat", aliases: [] },
+            { name: "Rower-Inistioge", aliases: ["the rower"] },
+            { name: "Erin's Own Castlecomer", aliases: ["erins own", "castlecomer"] },
+            { name: "Glenmore", aliases: [] },
+            { name: "St Martin's", aliases: ["st martins"] },
+            { name: "Fenians Johnstown", aliases: ["fenians"] },
+            { name: "Carrickshock", aliases: [] },
+            { name: "Danesfort", aliases: [] },
+            { name: "Ballyragget", aliases: ["st patricks"] },
+            { name: "Lisdowney", aliases: [] }
+          ],
+          "Senior": [
+            { name: "Piltown", aliases: [] },
+            { name: "Slieverue", aliases: [] },
+            { name: "Kilmacow", aliases: [] },
+            { name: "Tullogher-Rosbercon", aliases: [] },
+            { name: "Conahy Shamrocks", aliases: ["conahy"] },
+            { name: "Emeralds", aliases: ["urlingford"] },
+            { name: "Galmoy", aliases: [] },
+            { name: "Young Irelands", aliases: ["gowran"] },
+            { name: "John Lockes", aliases: ["callan"] },
+            { name: "Dunnamaggin", aliases: [] },
+            { name: "Windgap", aliases: [] },
+            { name: "Blacks and Whites", aliases: [] },
+            { name: "Barrow Rangers", aliases: [] },
+            { name: "Graignamanagh", aliases: [] },
+            { name: "St Lachtain's", aliases: ["freshford"] },
+            { name: "Cloneen", aliases: [] },
+            { name: "Muckalee", aliases: [] }
+          ],
           "Intercounty": [{ name: "Mooncoin", aliases: [] }]
         }
       },
@@ -1886,7 +2772,7 @@
           "Junior B": [{ name: "Hill 16", aliases: ["the hill", "hill16"] }, { name: "Hogan Stand", aliases: ["hogan"] }, { name: "Cusack Stand", aliases: ["cusack"] }],
           "Junior": [{ name: "Davin Stand", aliases: ["davin"] }],
           "Intermediate": [{ name: "Nally Terrace", aliases: ["nally"] }],
-          "Senior": [{ name: "Railway End", aliases: ["railway"] }],
+          "Senior": [{ name: "Railway End", aliases: ["railway"] }, { name: "Dineen Hill 16", aliases: ["dineen"] }],
           "Intercounty": [{ name: "Canal End", aliases: ["canal"] }]
         }
       },
@@ -1896,10 +2782,55 @@
         hint: "Mícheál Ó Muircheartaigh, Marty Morrissey, or the pioneering 1938 voice.",
         intercounty: { name: "Michael O'Hehir", fact: "The pioneering voice of GAA broadcasting from 1938 to 1985, commentating on over 100 All-Ireland finals!" },
         answers: {
-          "Junior B": [{ name: "Mícheál Ó Muircheartaigh", aliases: ["micheal o muircheartaigh", "micheal"] }, { name: "Marty Morrissey", aliases: ["marty"] }, { name: "Pat Spillane", aliases: ["spillane"] }, { name: "Joe Brolly", aliases: ["brolly"] }],
-          "Junior": [{ name: "Darragh Maloney", aliases: ["maloney"] }, { name: "Ger Canning", aliases: ["canning"] }, { name: "Dónal Óg Cusack", aliases: ["donal og", "cusack"] }],
-          "Intermediate": [{ name: "Colm O'Rourke", aliases: ["orourke"] }, { name: "Ursula Jacob", aliases: ["jacob"] }, { name: "Jackie Tyrrell", aliases: ["tyrrell"] }],
-          "Senior": [{ name: "Brendan Cummins", aliases: ["cummins"] }, { name: "Liam Sheedy", aliases: ["sheedy"] }, { name: "Cora Staunton", aliases: ["staunton"] }],
+          "Junior B": [
+            { name: "Mícheál Ó Muircheartaigh", aliases: ["micheal o muircheartaigh", "micheal"] },
+            { name: "Marty Morrissey", aliases: ["marty"] },
+            { name: "Pat Spillane", aliases: ["spillane"] },
+            { name: "Joe Brolly", aliases: ["brolly"] },
+            { name: "Colm O'Rourke", aliases: ["orourke"] }
+          ],
+          "Junior": [
+            { name: "Darragh Maloney", aliases: ["maloney"] },
+            { name: "Ger Canning", aliases: ["canning"] },
+            { name: "Dónal Óg Cusack", aliases: ["donal og", "cusack"] },
+            { name: "Ursula Jacob", aliases: ["jacob"] },
+            { name: "Jackie Tyrrell", aliases: ["tyrrell"] },
+            { name: "Brendan Cummins", aliases: ["cummins"] },
+            { name: "Liam Sheedy", aliases: ["sheedy"] },
+            { name: "Cora Staunton", aliases: ["staunton"] },
+            { name: "Joanne Cantwell", aliases: ["cantwell"] },
+            { name: "Des Cahill", aliases: ["des cahill"] }
+          ],
+          "Intermediate": [
+            { name: "Anthony Daly", aliases: ["daly"] },
+            { name: "Henry Shefflin", aliases: ["shefflin"] },
+            { name: "Seán Cavanagh", aliases: ["cavanagh"] },
+            { name: "Peter Canavan", aliases: ["canavan"] },
+            { name: "Tomás Ó Sé", aliases: ["tomas o se"] },
+            { name: "Ciarán Whelan", aliases: ["whelan"] },
+            { name: "Lee Keegan", aliases: ["keegan"] },
+            { name: "Oisín McConville", aliases: ["mcconville"] },
+            { name: "Paul Flynn", aliases: ["flynn"] },
+            { name: "Jacqui Hurley", aliases: ["hurley"] },
+            { name: "Evanne Ní Chuilinn", aliases: ["evanne"] },
+            { name: "Shane Dowling", aliases: ["dowling"] }
+          ],
+          "Senior": [
+            { name: "Michael Lyster", aliases: ["lyster"] },
+            { name: "Cyril Farrell", aliases: ["farrell"] },
+            { name: "Eddie Brennan", aliases: ["brennan"] },
+            { name: "Ger Loughnane", aliases: ["loughnane"] },
+            { name: "Babs Keating", aliases: ["keating"] },
+            { name: "Tommy Walsh", aliases: ["walsh"] },
+            { name: "Joe Canning", aliases: ["canning"] },
+            { name: "Brian Corcoran", aliases: ["corcoran"] },
+            { name: "Owen Mulligan", aliases: ["mulligan"] },
+            { name: "Philly McMahon", aliases: ["mcmahon"] },
+            { name: "Bernard Flynn", aliases: ["flynn"] },
+            { name: "Kevin McStay", aliases: ["mcstay"] },
+            { name: "Enda McGinley", aliases: ["mcginley"] },
+            { name: "John Fogarty", aliases: ["fogarty"] }
+          ],
           "Intercounty": [{ name: "Michael O'Hehir", aliases: ["ohehir", "michael ohehir"] }]
         }
       },
@@ -1912,7 +2843,7 @@
           "Junior B": [{ name: "Dublin", aliases: ["dubs"] }, { name: "Tipperary", aliases: ["tipp"] }],
           "Junior": [{ name: "Cavan", aliases: [] }, { name: "Laois", aliases: [] }],
           "Intermediate": [{ name: "Wicklow", aliases: [] }, { name: "Roscommon", aliases: [] }],
-          "Senior": [{ name: "Waterford", aliases: [] }],
+          "Senior": [{ name: "Waterford", aliases: [] }, { name: "Kilkenny", aliases: [] }],
           "Intercounty": [{ name: "Longford", aliases: [] }]
         }
       },
@@ -1925,7 +2856,7 @@
           "Junior B": [{ name: "Kerry", aliases: [] }, { name: "Limerick", aliases: [] }, { name: "Mayo", aliases: [] }],
           "Junior": [{ name: "Donegal", aliases: [] }, { name: "Meath", aliases: [] }],
           "Intermediate": [{ name: "Offaly", aliases: [] }],
-          "Senior": [{ name: "Fermanagh", aliases: [] }],
+          "Senior": [{ name: "Fermanagh", aliases: [] }, { name: "London", aliases: [] }],
           "Intercounty": [{ name: "Leitrim", aliases: [] }]
         }
       }
