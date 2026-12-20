@@ -1,0 +1,2522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puc &amp; Score — Daily GAA Rarity Quiz</title>
+  <style>
+    /* =====================================================================
+       RESET & BASE TOKENS
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --pitch-deep: #022c22;
+      --pitch-mid: #064e3b;
+      --pitch-bright: #065f46;
+      --pitch-light: #047857;
+      --gold: #fbbf24;
+      --gold-dark: #f59e0b;
+      --gold-dim: rgba(251, 191, 36, 0.35);
+      --cream: #f8fafc;
+      --muted: #cbd5e1;
+      --glass-bg: rgba(2, 44, 34, 0.88);
+      --glass-inner: rgba(6, 78, 59, 0.55);
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      font-family: var(--font-sans);
+      color: var(--cream);
+      background-color: var(--pitch-deep);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, #065f46 0%, #064e3b 45%, #022c22 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =====================================================================
+       PITCH MARKINGS & SVG BACKGROUND MOTIFS
+       ===================================================================== */
+    .pitch-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* Subtle mowed-grass stripes */
+    .pitch-stripes {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.018) 0px,
+        rgba(255, 255, 255, 0.018) 44px,
+        transparent 44px,
+        transparent 88px
+      );
+    }
+
+    /* Crisp faint white GAA pitch lines */
+    .pitch-lines {
+      position: absolute;
+      inset: 24px;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+    }
+
+    .pitch-halfway {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .pitch-line-45-top,
+    .pitch-line-45-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .pitch-line-45-top { top: 24%; }
+    .pitch-line-45-bottom { bottom: 24%; }
+
+    .pitch-circle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 190px;
+      height: 190px;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .pitch-motif {
+      position: absolute;
+      opacity: 0.055;
+      color: #ffffff;
+    }
+    .motif-posts-left { bottom: 28px; left: 28px; width: 150px; }
+    .motif-posts-right { top: 82px; right: 28px; width: 140px; }
+    .motif-sliotar { top: 26%; left: 6%; width: 76px; }
+    .motif-football { bottom: 18%; right: 6%; width: 82px; }
+
+    /* =====================================================================
+       32-COUNTY MINI-JERSEY MARQUEE RIBBON
+       ===================================================================== */
+    .jersey-ribbon-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      background: rgba(2, 32, 24, 0.94);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.28);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+      padding: 6px 0;
+    }
+
+    .jersey-track {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: max-content;
+      animation: jerseyMarquee 48s linear infinite;
+    }
+
+    .jersey-ribbon-wrap:hover .jersey-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes jerseyMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .jersey-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 6px;
+      border-radius: 8px;
+      transition: transform 0.2s ease, background 0.2s ease;
+      cursor: default;
+      flex-shrink: 0;
+    }
+    .jersey-item:hover {
+      transform: translateY(-2px) scale(1.08);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .jersey-item svg {
+      width: 26px;
+      height: 24px;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+    }
+    .jersey-code {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: rgba(248, 250, 252, 0.72);
+    }
+
+    /* =====================================================================
+       LAYOUT SHELL & TOP BAR
+       ===================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      color: inherit;
+      text-align: left;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--pitch-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      box-shadow: 0 4px 16px rgba(251, 191, 36, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+
+    .brand-title span {
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #a7f3d0;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(2, 44, 34, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--gold);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    .score-pill.visible {
+      display: inline-flex;
+    }
+
+    .icon-btn {
+      background: rgba(2, 44, 34, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--cream);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .icon-btn:hover {
+      background: rgba(6, 95, 70, 0.9);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       GLASSMORPHIC MAIN CARD
+       ===================================================================== */
+    .glass-card {
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      animation: cardFadeIn 0.35s ease;
+    }
+
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       START / INTRO SCREEN
+       ===================================================================== */
+    .intro-center {
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .hero-title .gold-text {
+      color: var(--gold);
+      text-shadow: 0 0 24px rgba(251, 191, 36, 0.35);
+    }
+
+    .hero-desc {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 22px;
+    }
+
+    /* Tier legend chips */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 560px) {
+      .tier-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tier-grid .tier-chip:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .tier-chip {
+      border-radius: var(--radius-sm);
+      padding: 10px 6px;
+      text-align: center;
+      border: 1px solid transparent;
+    }
+    .tier-chip .pts {
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .tier-chip .lbl {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    /* Distinct Rarity Tier Colors */
+    .tier-junior-b {
+      background: #334155;
+      border-color: #94a3b8;
+      color: #e2e8f0;
+    }
+    .tier-junior {
+      background: #065f46;
+      border-color: #34d399;
+      color: #d1fae5;
+    }
+    .tier-intermediate {
+      background: #0c4a6e;
+      border-color: #38bdf8;
+      color: #e0f2fe;
+    }
+    .tier-senior {
+      background: #581c87;
+      border-color: #c084fc;
+      color: #f3e8ff;
+    }
+    .tier-intercounty {
+      background: linear-gradient(135deg, #78350f, #92400e);
+      border-color: #fbbf24;
+      color: #fef3c7;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 340px;
+      padding: 15px 28px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #022c22;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(251, 191, 36, 0.55);
+      filter: brightness(1.04);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 78, 59, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .btn-secondary:hover {
+      background: rgba(4, 120, 87, 0.85);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .btn-disabled {
+      background: rgba(51, 65, 85, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #94a3b8;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .reset-note {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #a7f3d0;
+      background: rgba(6, 95, 70, 0.45);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .medal-legend {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 16px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       ACTIVE QUIZ SCREEN & 30-SECOND TIMER BAR
+       ===================================================================== */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .q-progress-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+
+    .q-category-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+    }
+
+    /* 30s Timer Bar */
+    .timer-wrap {
+      margin-bottom: 18px;
+    }
+
+    .timer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #a7f3d0;
+    }
+
+    .timer-readout {
+      font-size: 0.95rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #34d399;
+      transition: color 0.25s ease;
+    }
+    .timer-readout.warn { color: #fbbf24; }
+    .timer-readout.danger {
+      color: #f87171;
+      animation: timerPulse 0.6s ease-in-out infinite;
+    }
+
+    @keyframes timerPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.12); opacity: 0.75; }
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      transition: width 0.25s linear, background 0.3s ease;
+    }
+    .timer-fill.warn {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    }
+    .timer-fill.danger {
+      background: linear-gradient(90deg, #dc2626, #f87171);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.75);
+    }
+
+    .question-text {
+      font-size: clamp(1.25rem, 3.2vw, 1.55rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+    @media (max-width: 520px) {
+      .input-row {
+        flex-direction: column;
+      }
+    }
+
+    .answer-input {
+      flex: 1;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid rgba(251, 191, 36, 0.35);
+      background: rgba(2, 32, 24, 0.9);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .answer-input::placeholder {
+      color: #94a3b8;
+    }
+    .answer-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2);
+    }
+
+    .submit-btn {
+      padding: 14px 24px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #022c22;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(251, 191, 36, 0.5);
+    }
+
+    /* "Did you mean...?" Suggestion Pill Button */
+    .suggestion-wrap {
+      margin-top: 10px;
+      min-height: 28px;
+    }
+
+    .did-you-mean-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px dashed rgba(251, 191, 36, 0.75);
+      background: rgba(251, 191, 36, 0.14);
+      color: #fef3c7;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s, border-style 0.18s, transform 0.15s;
+    }
+    .did-you-mean-btn strong {
+      color: var(--gold);
+    }
+    .did-you-mean-btn:hover {
+      background: rgba(251, 191, 36, 0.28);
+      border-style: solid;
+      transform: translateY(-1px);
+    }
+
+    .feedback-msg {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #fca5a5;
+      min-height: 20px;
+    }
+
+    .quiz-footer-tools {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hint-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .hint-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .hint-box {
+      margin-top: 10px;
+      background: rgba(6, 78, 59, 0.55);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: #fef3c7;
+    }
+
+    /* =====================================================================
+       REVEAL PANEL (BETWEEN QUESTIONS)
+       ===================================================================== */
+    .reveal-banner {
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      text-align: center;
+      border: 2px solid transparent;
+      margin-bottom: 18px;
+    }
+    .reveal-points {
+      font-size: 2.3rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .reveal-tier-name {
+      font-size: 0.9rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .reveal-answer-echo {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .ladder-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .rarity-ladder {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .ladder-step {
+      border-radius: 10px;
+      padding: 8px 4px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.45);
+      color: #94a3b8;
+      opacity: 0.65;
+    }
+    .ladder-step.active {
+      opacity: 1;
+      transform: scale(1.05);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .ladder-step .l-pts {
+      font-size: 1rem;
+      font-weight: 900;
+    }
+    .ladder-step .l-name {
+      font-size: 0.62rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .hidden-ic-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(120, 53, 15, 0.32);
+      border: 1.5px solid rgba(251, 191, 36, 0.5);
+      margin-bottom: 18px;
+    }
+    .hidden-ic-box.hit {
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.65), rgba(180, 83, 9, 0.5));
+      border-color: var(--gold);
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.38);
+    }
+    .hidden-ic-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--pitch-deep);
+      font-weight: 900;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hidden-ic-title {
+      font-size: 0.7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .hidden-ic-text {
+      font-size: 0.86rem;
+      color: #fef3c7;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    /* =====================================================================
+       RESULTS / LOCKED SCREEN & ACCORDION BREAKDOWN
+       ===================================================================== */
+    .countdown-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(2, 32, 24, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+    .countdown-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #a7f3d0;
+    }
+    .countdown-clock {
+      font-size: 1.25rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 4px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .medal-badge-circle {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.75rem;
+      box-shadow: 0 0 30px rgba(251, 191, 36, 0.35);
+    }
+
+    .final-medal-title {
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .final-score-line {
+      font-size: 1rem;
+      color: var(--muted);
+      margin: 6px 0 18px;
+    }
+    .final-score-line strong {
+      font-size: 1.7rem;
+      color: #ffffff;
+    }
+
+    .section-box {
+      background: var(--glass-inner);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .section-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-box-title {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+
+    .match-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(2, 32, 24, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+    }
+    .match-row:last-child { margin-bottom: 0; }
+    .match-q {
+      flex: 1;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .match-pick {
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .mini-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Accordion Cards */
+    .accordion-item {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      background: rgba(2, 32, 24, 0.72);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .accordion-item:last-child { margin-bottom: 0; }
+
+    .accordion-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #f8fafc;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .accordion-trigger:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .accordion-chevron {
+      color: var(--gold);
+      font-size: 0.9rem;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+
+    .ic-reveal-card {
+      margin: 12px 0 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.65), rgba(146, 64, 14, 0.55));
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
+    }
+    .ic-reveal-label {
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .ic-reveal-name {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+    .ic-reveal-fact {
+      font-size: 0.78rem;
+      color: #fef3c7;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .tier-answers-group {
+      margin-top: 8px;
+    }
+    .tier-group-label {
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a7f3d0;
+      margin-bottom: 4px;
+    }
+    .answer-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ans-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+    }
+    .ans-pill.user-pick {
+      background: rgba(251, 191, 36, 0.25);
+      border-color: var(--gold);
+      color: #fef3c7;
+      font-weight: 800;
+    }
+
+    .results-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .results-actions .btn-primary,
+    .results-actions .btn-secondary {
+      flex: 1;
+      min-width: 210px;
+      max-width: none;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #022c22;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 100;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Background GAA Pitch Markings & Faint SVG Motifs -->
+  <div class="pitch-bg" aria-hidden="true">
+    <div class="pitch-stripes"></div>
+    <div class="pitch-lines">
+      <div class="pitch-halfway"></div>
+      <div class="pitch-line-45-top"></div>
+      <div class="pitch-line-45-bottom"></div>
+      <div class="pitch-circle"></div>
+    </div>
+    <!-- Goalposts SVG Left -->
+    <svg class="pitch-motif motif-posts-left" viewBox="0 0 160 180" fill="none" stroke="currentColor" stroke-width="5">
+      <line x1="30" y1="10" x2="30" y2="175" />
+      <line x1="130" y1="10" x2="130" y2="175" />
+      <line x1="30" y1="115" x2="130" y2="115" />
+      <rect x="30" y="115" width="100" height="60" stroke-width="1.5" stroke-dasharray="6 6" />
+    </svg>
+    <!-- Goalposts SVG Right -->
+    <svg class="pitch-motif motif-posts-right" viewBox="0 0 160 180" fill="none" stroke="currentColor" stroke-width="5">
+      <line x1="30" y1="10" x2="30" y2="175" />
+      <line x1="130" y1="10" x2="130" y2="175" />
+      <line x1="30" y1="115" x2="130" y2="115" />
+    </svg>
+    <!-- Sliotar Motif -->
+    <svg class="pitch-motif motif-sliotar" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+      <circle cx="50" cy="50" r="42" />
+      <path d="M22 25 C45 45, 55 55, 78 75" stroke-dasharray="5 4" />
+      <path d="M78 25 C55 45, 45 55, 22 75" stroke-dasharray="5 4" />
+    </svg>
+    <!-- Gaelic Football Motif -->
+    <svg class="pitch-motif motif-football" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5">
+      <circle cx="50" cy="50" r="42" />
+      <path d="M10 50 H90 M50 10 V90" />
+      <ellipse cx="50" cy="50" rx="22" ry="42" />
+    </svg>
+  </div>
+
+  <!-- Scrolling 32-County Mini-Jersey Ribbon -->
+  <div class="jersey-ribbon-wrap" aria-label="32 Irish County GAA Jerseys">
+    <div id="jersey-track" class="jersey-track"></div>
+  </div>
+
+  <main class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <button type="button" class="brand" onclick="goHome()">
+        <div class="brand-icon" aria-hidden="true">☘</div>
+        <div>
+          <div class="brand-title">Puc <span>&amp;</span> Score</div>
+          <div class="brand-sub">Daily GAA Rarity Quiz</div>
+        </div>
+      </button>
+
+      <div class="top-actions">
+        <div id="score-pill" class="score-pill">
+          <span>🏆</span>
+          <span id="header-score">0</span>
+          <span style="opacity:0.75;font-size:0.72rem;">pts</span>
+        </div>
+        <button type="button" id="sound-btn" class="icon-btn" onclick="toggleSound()">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">SFX On</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================== 1. START SCREEN ===================== -->
+    <section id="screen-start" class="glass-card intro-center">
+      <div class="eyebrow">☘ 7 Daily Questions • 30s Per Question</div>
+      <h1 class="hero-title">How Rare Is Your <span class="gold-text">GAA Knowledge</span>?</h1>
+      <p class="hero-desc">
+        Name a valid answer for each of the 7 daily GAA questions before the 30-second clock hits zero.
+        The rarer your pick, the higher your score — chase the elusive <strong>100-point Intercounty</strong> answer on every question!
+      </p>
+
+      <div class="tier-grid">
+        <div class="tier-chip tier-junior-b">
+          <div class="pts">15</div>
+          <div class="lbl">Junior B</div>
+        </div>
+        <div class="tier-chip tier-junior">
+          <div class="pts">35</div>
+          <div class="lbl">Junior</div>
+        </div>
+        <div class="tier-chip tier-intermediate">
+          <div class="pts">65</div>
+          <div class="lbl">Intermediate</div>
+        </div>
+        <div class="tier-chip tier-senior">
+          <div class="pts">80</div>
+          <div class="lbl">Senior</div>
+        </div>
+        <div class="tier-chip tier-intercounty">
+          <div class="pts">100</div>
+          <div class="lbl">Intercounty</div>
+        </div>
+      </div>
+
+      <button type="button" id="start-btn" class="btn-primary" onclick="startGame()">
+        <span>Throw In — Play Today's Quiz</span>
+        <span>→</span>
+      </button>
+
+      <div>
+        <div class="reset-note">
+          <span>🕔</span>
+          <span>Once per day • New 7 questions daily at 5:00 PM Irish Time</span>
+        </div>
+      </div>
+
+      <div class="medal-legend">
+        <span>0–150: Junior B</span>
+        <span>150–250: Junior</span>
+        <span>250–350: Intermediate</span>
+        <span>350–450: Senior</span>
+        <span>450+: All-Ireland Champ</span>
+      </div>
+    </section>
+
+    <!-- ===================== 2. ACTIVE QUIZ SCREEN ===================== -->
+    <section id="screen-quiz" class="glass-card hidden">
+      <!-- Question Entry View -->
+      <div id="quiz-input-view">
+        <div class="quiz-meta">
+          <div id="q-progress-label" class="q-progress-label">Question 1 of 7</div>
+          <div id="q-category-badge" class="q-category-badge">Hurling</div>
+        </div>
+
+        <!-- 30-Second Countdown Timer Bar -->
+        <div class="timer-wrap">
+          <div class="timer-header">
+            <span>⏱ Shot Clock (Unlimited guesses)</span>
+            <span id="timer-readout" class="timer-readout">30s</span>
+          </div>
+          <div class="timer-track">
+            <div id="timer-fill" class="timer-fill"></div>
+          </div>
+        </div>
+
+        <h2 id="question-text" class="question-text">Loading question...</h2>
+
+        <form id="answer-form" onsubmit="handleGuessSubmit(event)">
+          <div class="input-row">
+            <input
+              type="text"
+              id="answer-input"
+              class="answer-input"
+              placeholder="Type your GAA answer..."
+              autocomplete="off"
+              autocapitalize="words"
+              spellcheck="false"
+            />
+            <button type="submit" class="submit-btn">Strike It ⚡</button>
+          </div>
+        </form>
+
+        <!-- "Did you mean '<answer>'?" clickable button -->
+        <div id="suggestion-wrap" class="suggestion-wrap"></div>
+        <div id="feedback-msg" class="feedback-msg"></div>
+
+        <div class="quiz-footer-tools">
+          <button type="button" class="hint-btn" onclick="toggleHint()">💡 Show Hint</button>
+          <span style="font-size:0.75rem;color:var(--muted);">Typos forgiven • Fadas optional</span>
+        </div>
+        <div id="hint-box" class="hint-box hidden"></div>
+      </div>
+
+      <!-- Reveal View (Between Questions) -->
+      <div id="quiz-reveal-view" class="hidden">
+        <div id="reveal-banner" class="reveal-banner">
+          <div id="reveal-points" class="reveal-points">+0</div>
+          <div id="reveal-tier-name" class="reveal-tier-name">No Score</div>
+          <div id="reveal-answer-echo" class="reveal-answer-echo"></div>
+        </div>
+
+        <div class="ladder-title">Rarity Ladder</div>
+        <div id="rarity-ladder" class="rarity-ladder"></div>
+
+        <!-- Intercounty answer strictly hidden until full-time -->
+        <div id="hidden-ic-box" class="hidden-ic-box">
+          <div class="hidden-ic-icon">?</div>
+          <div>
+            <div class="hidden-ic-title">Intercounty Answer (100 pts)</div>
+            <div id="hidden-ic-msg" class="hidden-ic-text">
+              Hidden until the final whistle! Finish all 7 questions to reveal every answer &amp; rarity tier.
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="next-btn" class="btn-primary" style="max-width:none;" onclick="nextQuestion()">
+          <span id="next-btn-text">Next Question</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== 3. FINAL RESULTS / LOCKED SCREEN ===================== -->
+    <section id="screen-results" class="glass-card intro-center hidden">
+      <div class="eyebrow">🏁 Full-Time Whistle</div>
+
+      <div class="countdown-banner">
+        <div class="countdown-label">🔒 Today's quiz complete! Next 7 questions in:</div>
+        <div id="countdown-timer" class="countdown-clock">00:00:00</div>
+      </div>
+
+      <div id="final-medal-icon" class="medal-badge-circle">🥇</div>
+      <h2 id="final-medal-title" class="final-medal-title">All-Ireland Champ</h2>
+      <div class="final-score-line">
+        Final Score: <strong id="final-total-score">0</strong> / 700
+      </div>
+
+      <!-- Per-Question Match Report -->
+      <div class="section-box">
+        <div class="section-box-header">
+          <div class="section-box-title">Match Report (7 Questions)</div>
+        </div>
+        <div id="results-breakdown"></div>
+      </div>
+
+      <!-- Post-Game Full Answer & Rarity Breakdown Accordion -->
+      <div class="section-box">
+        <div class="section-box-header">
+          <div>
+            <div class="section-box-title">Full Answer &amp; Rarity Breakdown</div>
+            <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">
+              Tap any question to reveal its 100-pt Intercounty answer &amp; every valid tier
+            </div>
+          </div>
+          <button type="button" id="toggle-all-btn" class="hint-btn" onclick="toggleAllAccordions()">Expand All</button>
+        </div>
+        <div id="full-answer-breakdown"></div>
+      </div>
+
+      <div class="results-actions">
+        <button type="button" class="btn-primary" onclick="shareScore()">
+          <span>📋 Share Score</span>
+        </button>
+        <button type="button" class="btn-secondary btn-disabled" disabled>
+          <span>🔒 Next Drop at 5PM Irish Time</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Copied to clipboard!</div>
+
+  <script>
+    /* =====================================================================
+       1. ALL 32 IRISH COUNTIES (Mini-Jersey SVG Ribbon)
+       ===================================================================== */
+    const COUNTIES_32 = [
+      { code: "ANT", name: "Antrim", p: "#facc15", s: "#ffffff" },
+      { code: "ARM", name: "Armagh", p: "#f97316", s: "#ffffff" },
+      { code: "CAR", name: "Carlow", p: "#dc2626", s: "#16a34a" },
+      { code: "CAV", name: "Cavan", p: "#2563eb", s: "#ffffff" },
+      { code: "CLA", name: "Clare", p: "#facc15", s: "#1d4ed8" },
+      { code: "COR", name: "Cork", p: "#dc2626", s: "#ffffff" },
+      { code: "DER", name: "Derry", p: "#dc2626", s: "#ffffff" },
+      { code: "DON", name: "Donegal", p: "#16a34a", s: "#facc15" },
+      { code: "DOW", name: "Down", p: "#dc2626", s: "#111827" },
+      { code: "DUB", name: "Dublin", p: "#38bdf8", s: "#1e3a8a" },
+      { code: "FER", name: "Fermanagh", p: "#15803d", s: "#ffffff" },
+      { code: "GAL", name: "Galway", p: "#7f1d1d", s: "#ffffff" },
+      { code: "KER", name: "Kerry", p: "#15803d", s: "#facc15" },
+      { code: "KID", name: "Kildare", p: "#f8fafc", s: "#94a3b8" },
+      { code: "KIL", name: "Kilkenny", p: "#111827", s: "#f59e0b" },
+      { code: "LAO", name: "Laois", p: "#1d4ed8", s: "#f8fafc" },
+      { code: "LEI", name: "Leitrim", p: "#16a34a", s: "#facc15" },
+      { code: "LIM", name: "Limerick", p: "#15803d", s: "#f8fafc" },
+      { code: "LON", name: "Longford", p: "#1d4ed8", s: "#facc15" },
+      { code: "LOU", name: "Louth", p: "#dc2626", s: "#f8fafc" },
+      { code: "MAY", name: "Mayo", p: "#16a34a", s: "#dc2626" },
+      { code: "MEA", name: "Meath", p: "#15803d", s: "#facc15" },
+      { code: "MON", name: "Monaghan", p: "#f8fafc", s: "#2563eb" },
+      { code: "OFF", name: "Offaly", p: "#16a34a", s: "#facc15" },
+      { code: "ROS", name: "Roscommon", p: "#facc15", s: "#1d4ed8" },
+      { code: "SLI", name: "Sligo", p: "#111827", s: "#f8fafc" },
+      { code: "TIP", name: "Tipperary", p: "#1d4ed8", s: "#facc15" },
+      { code: "TYR", name: "Tyrone", p: "#f8fafc", s: "#dc2626" },
+      { code: "WAT", name: "Waterford", p: "#f8fafc", s: "#1d4ed8" },
+      { code: "WES", name: "Westmeath", p: "#7f1d1d", s: "#f8fafc" },
+      { code: "WEX", name: "Wexford", p: "#7e22ce", s: "#facc15" },
+      { code: "WIC", name: "Wicklow", p: "#1d4ed8", s: "#facc15" }
+    ];
+
+    function buildJerseyRibbon() {
+      const track = document.getElementById("jersey-track");
+      const items = [...COUNTIES_32, ...COUNTIES_32]; // duplicate for seamless loop
+      track.innerHTML = items.map(c => `
+        <div class="jersey-item" title="${c.name}">
+          <svg viewBox="0 0 36 32" aria-hidden="true">
+            <path d="M9 4 L14 2 L22 2 L27 4 L34 10 L29 16 L26 14 L26 30 L10 30 L10 14 L7 16 L2 10 Z"
+                  fill="${c.p}" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+            <rect x="10" y="15" width="16" height="5" fill="${c.s}" opacity="0.92"/>
+            <path d="M14 2 Q18 7 22 2" fill="none" stroke="${c.s}" stroke-width="1.8"/>
+          </svg>
+          <span class="jersey-code">${c.code}</span>
+        </div>
+      `).join("");
+    }
+
+    /* =====================================================================
+       2. RARITY TIER CONFIG
+       ===================================================================== */
+    const TIER_ORDER = ["Junior B", "Junior", "Intermediate", "Senior", "Intercounty"];
+    const TIERS = {
+      "Junior B":     { points: 15,  short: "Junior B", className: "tier-junior-b",     bg: "#334155", color: "#e2e8f0", border: "#94a3b8" },
+      "Junior":       { points: 35,  short: "Junior",   className: "tier-junior",       bg: "#065f46", color: "#d1fae5", border: "#34d399" },
+      "Intermediate": { points: 65,  short: "Inter",    className: "tier-intermediate", bg: "#0c4a6e", color: "#e0f2fe", border: "#38bdf8" },
+      "Senior":       { points: 80,  short: "Senior",   className: "tier-senior",       bg: "#581c87", color: "#f3e8ff", border: "#c084fc" },
+      "Intercounty":  { points: 100, short: "Interco.", className: "tier-intercounty",  bg: "#78350f", color: "#fef3c7", border: "#fbbf24" }
+    };
+
+    /* =====================================================================
+       3. 35 UNIQUE NON-REPEATING GAA QUESTIONS
+          Strictly ONE Intercounty (100 pt) answer per question!
+       ===================================================================== */
+    const QUESTION_BANK = [
+      {
+        id: "q01", category: "Hurling",
+        question: "Name a hurler who scored a goal in an All-Ireland Senior Hurling Final.",
+        hint: "Think of classic final hat-trick heroes, Limerick/Kilkenny forwards, or even a rare goalkeeper!",
+        intercounty: { name: "John Commins", fact: "Galway's goalkeeper famously scored a goal in the 1986 All-Ireland Final against Cork!" },
+        answers: {
+          "Junior B": [
+            { name: "Henry Shefflin", aliases: ["shefflin", "king henry"] },
+            { name: "Shane O'Donnell", aliases: ["shane odonnell", "odonnell"] },
+            { name: "Lar Corbett", aliases: ["corbett"] },
+            { name: "Joe Canning", aliases: ["canning"] },
+            { name: "DJ Carey", aliases: ["d.j. carey", "carey"] },
+            { name: "Gearóid Hegarty", aliases: ["gearoid hegarty", "hegarty"] },
+            { name: "TJ Reid", aliases: ["t.j. reid", "reid"] },
+            { name: "Seamus Callanan", aliases: ["callanan"] }
+          ],
+          "Junior": [
+            { name: "John McGrath", aliases: ["mcgrath"] },
+            { name: "Richie Power", aliases: ["power"] },
+            { name: "Eddie Brennan", aliases: ["brennan"] },
+            { name: "Walter Walsh", aliases: ["walsh"] },
+            { name: "Aaron Gillane", aliases: ["gillane"] },
+            { name: "Peter Casey", aliases: ["casey"] },
+            { name: "John O'Dwyer", aliases: ["bubbles", "john odwyer"] }
+          ],
+          "Intermediate": [
+            { name: "David Burke", aliases: ["burke"] },
+            { name: "Damien Hayes", aliases: ["hayes"] },
+            { name: "Kevin Hennessy", aliases: ["hennessy"] },
+            { name: "Tomás Mulcahy", aliases: ["tomas mulcahy", "mulcahy"] },
+            { name: "Richie Hogan", aliases: ["hogan"] },
+            { name: "Noel Lane", aliases: ["lane"] }
+          ],
+          "Senior": [
+            { name: "Anthony Nash", aliases: ["nash"] },
+            { name: "Nicky English", aliases: ["english"] },
+            { name: "Pat Quigley", aliases: ["quigley"] },
+            { name: "Eddie Keher", aliases: ["keher"] }
+          ],
+          "Intercounty": [{ name: "John Commins", aliases: ["commins", "john cummins"] }]
+        }
+      },
+      {
+        id: "q02", category: "Football",
+        question: "Name a county that has won the All-Ireland Senior Football Championship.",
+        hint: "Think beyond Kerry and Dublin to historic 19th-century winners.",
+        intercounty: { name: "Limerick", fact: "Famous for hurling today, Limerick won two All-Ireland Senior Football titles — in 1887 and 1896!" },
+        answers: {
+          "Junior B": [{ name: "Kerry", aliases: ["kingdom"] }, { name: "Dublin", aliases: ["dubs"] }, { name: "Cork", aliases: ["rebels"] }, { name: "Galway", aliases: ["tribesmen"] }, { name: "Tyrone", aliases: [] }, { name: "Mayo", aliases: [] }, { name: "Meath", aliases: [] }],
+          "Junior": [{ name: "Donegal", aliases: [] }, { name: "Armagh", aliases: [] }, { name: "Down", aliases: [] }, { name: "Derry", aliases: [] }, { name: "Offaly", aliases: [] }, { name: "Kildare", aliases: [] }],
+          "Intermediate": [{ name: "Cavan", aliases: [] }, { name: "Roscommon", aliases: [] }, { name: "Wexford", aliases: [] }],
+          "Senior": [{ name: "Tipperary", aliases: ["tipp"] }, { name: "Louth", aliases: [] }],
+          "Intercounty": [{ name: "Limerick", aliases: ["treaty"] }]
+        }
+      },
+      {
+        id: "q03", category: "Stadiums",
+        question: "Name a stadium in Ireland used for major GAA Championship matches (other than Croke Park).",
+        hint: "Provincial venues, county grounds, or Ulster/Leinster championship staples.",
+        intercounty: { name: "O'Donnell Park", fact: "Located in Letterkenny, Co. Donegal, O'Donnell Park hosts major Ulster Championship clashes." },
+        answers: {
+          "Junior B": [
+            { name: "Semple Stadium", aliases: ["thurles", "semple"] },
+            { name: "Páirc Uí Chaoimh", aliases: ["pairc ui chaoimh", "supervalu pairc", "the pairc"] },
+            { name: "Fitzgerald Stadium", aliases: ["killarney", "fitzgerald"] },
+            { name: "Pearse Stadium", aliases: ["salthill", "pearse"] },
+            { name: "Gaelic Grounds", aliases: ["tus gaelic grounds", "ennis road"] },
+            { name: "St Tiernach's Park", aliases: ["clones", "st tiernachs park"] }
+          ],
+          "Junior": [
+            { name: "Nowlan Park", aliases: ["upmc nowlan park", "nowlan"] },
+            { name: "MacHale Park", aliases: ["castlebar", "machale"] },
+            { name: "Cusack Park", aliases: ["ennis"] },
+            { name: "Walsh Park", aliases: ["walsh"] },
+            { name: "Dr Hyde Park", aliases: ["hyde park", "the hyde"] }
+          ],
+          "Intermediate": [
+            { name: "Parnell Park", aliases: ["parnell"] },
+            { name: "Wexford Park", aliases: ["chadwicks wexford park"] },
+            { name: "Brewster Park", aliases: ["enniskillen", "brewster"] },
+            { name: "O'Moore Park", aliases: ["omoore park", "portlaoise"] }
+          ],
+          "Senior": [
+            { name: "Corrigan Park", aliases: ["corrigan", "belfast"] },
+            { name: "Markievicz Park", aliases: ["markievicz", "sligo"] },
+            { name: "Fraher Field", aliases: ["dungarvan", "fraher"] }
+          ],
+          "Intercounty": [{ name: "O'Donnell Park", aliases: ["odonnell park", "letterkenny"] }]
+        }
+      },
+      {
+        id: "q04", category: "Hurling",
+        question: "Name a GAA county that has won the All-Ireland Senior Hurling Championship.",
+        hint: "One surprising team lifted the title back in 1901!",
+        intercounty: { name: "London", fact: "London won the 1901 All-Ireland Senior Hurling Championship, defeating Cork in the final!" },
+        answers: {
+          "Junior B": [{ name: "Kilkenny", aliases: ["cats"] }, { name: "Cork", aliases: ["rebels"] }, { name: "Tipperary", aliases: ["tipp"] }, { name: "Limerick", aliases: ["treaty"] }],
+          "Junior": [{ name: "Galway", aliases: [] }, { name: "Clare", aliases: ["banner"] }, { name: "Wexford", aliases: [] }, { name: "Offaly", aliases: [] }],
+          "Intermediate": [{ name: "Dublin", aliases: ["dubs"] }, { name: "Waterford", aliases: ["deise"] }],
+          "Senior": [{ name: "Laois", aliases: [] }, { name: "Kerry", aliases: [] }],
+          "Intercounty": [{ name: "London", aliases: ["exiles"] }]
+        }
+      },
+      {
+        id: "q05", category: "Managers",
+        question: "Name a famous GAA manager who won multiple All-Ireland Senior titles.",
+        hint: "Think of Kilkenny, Dublin, Kerry, Limerick, or a legendary Kilkenny priest.",
+        intercounty: { name: "Fr. Tommy Maher", fact: "Guided Kilkenny to 7 All-Ireland Senior Hurling titles in the 1960s and 1970s!" },
+        answers: {
+          "Junior B": [{ name: "Brian Cody", aliases: ["cody"] }, { name: "Jim Gavin", aliases: ["gavin"] }, { name: "Mick O'Dwyer", aliases: ["micko", "mick odwyer"] }, { name: "John Kiely", aliases: ["kiely"] }, { name: "Jack O'Connor", aliases: ["jack oconnor"] }],
+          "Junior": [{ name: "Mickey Harte", aliases: ["harte"] }, { name: "Seán Boylan", aliases: ["sean boylan", "boylan"] }, { name: "Jimmy Barry-Murphy", aliases: ["jbm", "barry murphy"] }, { name: "Davy Fitzgerald", aliases: ["davy fitz"] }, { name: "Kevin Heffernan", aliases: ["heffernan", "heffo"] }],
+          "Intermediate": [{ name: "Cyril Farrell", aliases: ["farrell"] }, { name: "Ger Loughnane", aliases: ["loughnane"] }, { name: "Babs Keating", aliases: ["keating", "babs"] }, { name: "Billy Morgan", aliases: ["morgan"] }],
+          "Senior": [{ name: "Páidí Ó Sé", aliases: ["paidi o se", "paidi"] }, { name: "Liam Griffin", aliases: ["griffin"] }, { name: "John O'Mahony", aliases: ["john omahony"] }],
+          "Intercounty": [{ name: "Fr. Tommy Maher", aliases: ["tommy maher", "father tommy maher", "maher"] }]
+        }
+      },
+      {
+        id: "q06", category: "2020s Stars",
+        question: "Name a Gaelic Footballer or Hurler who won an All-Star in the 2020s.",
+        hint: "Dominant stars from Kerry, Limerick, Dublin, Clare, Derry, or Galway.",
+        intercounty: { name: "John Conlon", fact: "Clare's powerhouse centre-back earned All-Star honours in the 2020s and anchored their 2024 triumph." },
+        answers: {
+          "Junior B": [{ name: "David Clifford", aliases: ["clifford"] }, { name: "Aaron Gillane", aliases: ["gillane"] }, { name: "Cian Lynch", aliases: ["lynch"] }, { name: "Kyle Hayes", aliases: ["hayes"] }, { name: "Con O'Callaghan", aliases: ["ocallaghan"] }, { name: "TJ Reid", aliases: ["tj reid", "reid"] }],
+          "Junior": [{ name: "Tony Kelly", aliases: ["kelly"] }, { name: "Shane O'Donnell", aliases: ["shane odonnell"] }, { name: "Seán O'Shea", aliases: ["sean oshea"] }, { name: "Paudie Clifford", aliases: ["paudie"] }, { name: "Diarmaid Byrnes", aliases: ["byrnes"] }, { name: "Brian Fenton", aliases: ["fenton"] }],
+          "Intermediate": [{ name: "Nickie Quaid", aliases: ["quaid"] }, { name: "Darragh Fitzgibbon", aliases: ["fitzgibbon"] }, { name: "Rian O'Neill", aliases: ["rian oneill"] }, { name: "Shane Walsh", aliases: ["walsh"] }, { name: "Conor Glass", aliases: ["glass"] }],
+          "Senior": [{ name: "Patrick Horgan", aliases: ["horgan", "hoggie"] }, { name: "Declan Hannon", aliases: ["hannon"] }, { name: "Brendan Rogers", aliases: ["rogers"] }],
+          "Intercounty": [{ name: "John Conlon", aliases: ["conlon"] }]
+        }
+      },
+      {
+        id: "q07", category: "Club GAA",
+        question: "Name a GAA club that has won the All-Ireland Senior Club Hurling or Football Championship.",
+        hint: "Famous parish powerhouses — or even a famous Dublin university!",
+        intercounty: { name: "UCD", fact: "University College Dublin famously won both Senior Club Hurling (1974) and Football (1974 & 1975)!" },
+        answers: {
+          "Junior B": [{ name: "Ballyhale Shamrocks", aliases: ["ballyhale", "shamrocks"] }, { name: "Corofin", aliases: [] }, { name: "Crossmaglen Rangers", aliases: ["crossmaglen", "cross"] }, { name: "Kilmacud Crokes", aliases: ["kilmacud", "crokes"] }, { name: "Na Piarsaigh", aliases: [] }, { name: "Nemo Rangers", aliases: ["nemo"] }],
+          "Junior": [{ name: "Cuala", aliases: [] }, { name: "Ballygunner", aliases: [] }, { name: "St Thomas'", aliases: ["st thomas"] }, { name: "Portumna", aliases: [] }, { name: "Dr Crokes", aliases: ["killarney crokes"] }, { name: "St Vincent's", aliases: ["vincents"] }],
+          "Intermediate": [{ name: "Birr", aliases: [] }, { name: "Newtownshandrum", aliases: ["newtown"] }, { name: "Watty Graham's Glen", aliases: ["glen"] }, { name: "Kilcoo", aliases: [] }, { name: "Loughmore-Castleiney", aliases: ["loughmore"] }],
+          "Senior": [{ name: "Blackrock", aliases: ["the rockies"] }, { name: "James Stephens", aliases: ["the village"] }, { name: "Toomevara", aliases: ["toome"] }, { name: "Ballina Stephenites", aliases: ["ballina"] }],
+          "Intercounty": [{ name: "UCD", aliases: ["university college dublin"] }]
+        }
+      },
+      {
+        id: "q08", category: "Dual Stars",
+        question: "Name a famous GAA dual player who played Senior Intercounty Hurling and Football.",
+        hint: "Cork, Galway, Dublin, and Clare have produced legendary dual stars.",
+        intercounty: { name: "Ray Cummins", fact: "Cork's Ray Cummins won All-Ireland Senior medals and All-Stars in both hurling and football!" },
+        answers: {
+          "Junior B": [{ name: "Teddy McCarthy", aliases: ["teddy mac", "mccarthy"] }, { name: "Jimmy Barry-Murphy", aliases: ["jbm"] }, { name: "Con O'Callaghan", aliases: ["ocallaghan"] }, { name: "Briege Corkery", aliases: ["corkery"] }],
+          "Junior": [{ name: "Seán Óg Ó hAilpín", aliases: ["sean og", "o hailpin"] }, { name: "Eoin Cadogan", aliases: ["cadogan"] }, { name: "Aidan Walsh", aliases: ["walsh"] }, { name: "Rena Buckley", aliases: ["buckley"] }],
+          "Intermediate": [{ name: "Alan Kerins", aliases: ["kerins"] }, { name: "Podge Collins", aliases: ["collins"] }, { name: "Denis Bastick", aliases: ["bastick"] }],
+          "Senior": [{ name: "Shane Ryan", aliases: ["ryan"] }, { name: "Chris Crummey", aliases: ["crummey"] }, { name: "Mark O'Connor", aliases: ["oconnor"] }],
+          "Intercounty": [{ name: "Ray Cummins", aliases: ["cummins"] }]
+        }
+      },
+      {
+        id: "q09", category: "Captains",
+        question: "Name a captain who lifted the Liam MacCarthy Cup.",
+        hint: "Skippers of Kilkenny, Limerick, Clare, Tipperary, Galway, Cork, or Wexford.",
+        intercounty: { name: "Martin Storey", fact: "Wexford's Martin Storey lifted Liam MacCarthy in 1996 after a 28-year wait!" },
+        answers: {
+          "Junior B": [{ name: "Declan Hannon", aliases: ["hannon"] }, { name: "Tony Kelly", aliases: ["kelly"] }, { name: "Henry Shefflin", aliases: ["shefflin"] }, { name: "David Burke", aliases: ["burke"] }, { name: "Seamus Callanan", aliases: ["callanan"] }],
+          "Junior": [{ name: "Cian Lynch", aliases: ["lynch"] }, { name: "Anthony Daly", aliases: ["daly"] }, { name: "Eoin Kelly", aliases: ["kelly"] }, { name: "Seán Óg Ó hAilpín", aliases: ["sean og"] }],
+          "Intermediate": [{ name: "Eoin Larkin", aliases: ["larkin"] }, { name: "Lester Ryan", aliases: ["ryan"] }, { name: "Mark Landers", aliases: ["landers"] }, { name: "Patrick Donnellan", aliases: ["donnellan"] }],
+          "Senior": [{ name: "Tomás Mulcahy", aliases: ["mulcahy"] }, { name: "Tommy Dunne", aliases: ["dunne"] }, { name: "Conor Hayes", aliases: ["hayes"] }],
+          "Intercounty": [{ name: "Martin Storey", aliases: ["storey"] }]
+        }
+      },
+      {
+        id: "q10", category: "Captains",
+        question: "Name a captain who lifted the Sam Maguire Cup.",
+        hint: "Iconic skippers of Dublin, Kerry, Armagh, Tyrone, Donegal, Galway, or Cork.",
+        intercounty: { name: "Peter Canavan", fact: "Tyrone's 'Peter the Great' lifted the county's first-ever Sam Maguire Cup in 2003!" },
+        answers: {
+          "Junior B": [{ name: "Stephen Cluxton", aliases: ["cluxton"] }, { name: "Aidan Forker", aliases: ["forker"] }, { name: "James McCarthy", aliases: ["mccarthy"] }, { name: "Seán O'Shea", aliases: ["sean oshea"] }, { name: "Michael Murphy", aliases: ["murphy"] }],
+          "Junior": [{ name: "Colm Cooper", aliases: ["gooch", "cooper"] }, { name: "Darragh Ó Sé", aliases: ["darragh o se"] }, { name: "Kieran Donaghy", aliases: ["donaghy"] }, { name: "Pádraig Hampsey", aliases: ["hampsey"] }],
+          "Intermediate": [{ name: "Kieran McGeeney", aliases: ["mcgeeney"] }, { name: "Graham Canty", aliases: ["canty"] }, { name: "Brian Dooher", aliases: ["dooher"] }, { name: "Graham Geraghty", aliases: ["geraghty"] }],
+          "Senior": [{ name: "Declan O'Sullivan", aliases: ["declan osullivan"] }, { name: "Seamus Moynihan", aliases: ["moynihan"] }, { name: "Bryan Cullen", aliases: ["cullen"] }],
+          "Intercounty": [{ name: "Peter Canavan", aliases: ["canavan", "peter the great"] }]
+        }
+      },
+      {
+        id: "q11", category: "Nicknames",
+        question: "Name a GAA county by its famous nickname.",
+        hint: "The Cats, The Kingdom, The Rebels, The Banner, or The Faithful County.",
+        intercounty: { name: "The Faithful County", fact: "Offaly earned the nickname 'The Faithful County' from a 17th-century legend of fidelity." },
+        answers: {
+          "Junior B": [{ name: "The Cats", aliases: ["cats", "kilkenny"] }, { name: "The Kingdom", aliases: ["kingdom", "kerry"] }, { name: "The Dubs", aliases: ["dubs", "dublin"] }, { name: "The Rebels", aliases: ["rebels", "cork"] }, { name: "The Banner", aliases: ["banner", "clare"] }],
+          "Junior": [{ name: "The Treaty", aliases: ["treaty", "limerick"] }, { name: "The Premier", aliases: ["premier", "tipperary"] }, { name: "The Tribesmen", aliases: ["tribesmen", "galway"] }, { name: "The Déise", aliases: ["deise", "waterford"] }],
+          "Intermediate": [{ name: "The Yellowbellies", aliases: ["yellowbellies", "wexford"] }, { name: "The Red Hand", aliases: ["red hand", "tyrone"] }, { name: "The Orchard County", aliases: ["orchard", "armagh"] }, { name: "The Lilywhites", aliases: ["lilywhites", "kildare"] }],
+          "Senior": [{ name: "The Breffni", aliases: ["breffni", "cavan"] }, { name: "The Wee County", aliases: ["wee county", "louth"] }, { name: "The Rossies", aliases: ["rossies", "roscommon"] }],
+          "Intercounty": [{ name: "The Faithful County", aliases: ["faithful", "offaly"] }]
+        }
+      },
+      {
+        id: "q12", category: "Ulster Football",
+        question: "Name a county that has won the Ulster Senior Football Championship.",
+        hint: "8 of the 9 Ulster counties have lifted the Anglo-Celt Cup!",
+        intercounty: { name: "Antrim", fact: "Antrim last won the Ulster Senior Football Championship in 1951, holding 10 titles in total!" },
+        answers: {
+          "Junior B": [{ name: "Tyrone", aliases: [] }, { name: "Donegal", aliases: [] }, { name: "Armagh", aliases: [] }, { name: "Derry", aliases: [] }],
+          "Junior": [{ name: "Monaghan", aliases: [] }, { name: "Down", aliases: [] }, { name: "Cavan", aliases: [] }],
+          "Intermediate": [{ name: "Fermanagh", aliases: [] }],
+          "Senior": [{ name: "Sligo", aliases: [] }],
+          "Intercounty": [{ name: "Antrim", aliases: ["saffrons"] }]
+        }
+      },
+      {
+        id: "q13", category: "Munster Hurling",
+        question: "Name a county associated with the Munster Senior Hurling Championship.",
+        hint: "Five round-robin regulars plus a famous historic champion.",
+        intercounty: { name: "Kerry", fact: "Kerry historically competed in the Munster SHC and won 1 title back in 1891!" },
+        answers: {
+          "Junior B": [{ name: "Limerick", aliases: [] }, { name: "Cork", aliases: [] }, { name: "Tipperary", aliases: ["tipp"] }],
+          "Junior": [{ name: "Clare", aliases: ["banner"] }],
+          "Intermediate": [{ name: "Waterford", aliases: ["deise"] }],
+          "Senior": [{ name: "Kilkenny", aliases: [] }],
+          "Intercounty": [{ name: "Kerry", aliases: ["kingdom"] }]
+        }
+      },
+      {
+        id: "q14", category: "Leinster Hurling",
+        question: "Name a county that competes in the Leinster Senior Hurling Championship.",
+        hint: "Includes Leinster counties plus Ulster & Connacht guest teams.",
+        intercounty: { name: "Antrim", fact: "Antrim compete in the Leinster Senior Hurling Championship as a guest county from Ulster!" },
+        answers: {
+          "Junior B": [{ name: "Kilkenny", aliases: [] }, { name: "Galway", aliases: [] }, { name: "Dublin", aliases: [] }],
+          "Junior": [{ name: "Wexford", aliases: [] }, { name: "Offaly", aliases: [] }],
+          "Intermediate": [{ name: "Laois", aliases: [] }, { name: "Westmeath", aliases: [] }],
+          "Senior": [{ name: "Carlow", aliases: [] }],
+          "Intercounty": [{ name: "Antrim", aliases: ["saffrons"] }]
+        }
+      },
+      {
+        id: "q15", category: "Goalkeepers",
+        question: "Name a famous GAA Goalkeeper (Hurling or Football).",
+        hint: "Think of Cluxton, Nickie Quaid, Eoin Murphy, Davy Fitz, or 1990s pioneers.",
+        intercounty: { name: "John O'Leary", fact: "Dublin's John O'Leary revolutionized football goalkeeping in the 1980s and 1990s, winning 5 All-Stars." },
+        answers: {
+          "Junior B": [{ name: "Stephen Cluxton", aliases: ["cluxton"] }, { name: "Nickie Quaid", aliases: ["quaid"] }, { name: "Eoin Murphy", aliases: ["murphy"] }, { name: "Davy Fitzgerald", aliases: ["davy fitz"] }],
+          "Junior": [{ name: "Anthony Nash", aliases: ["nash"] }, { name: "Patrick Collins", aliases: ["collins"] }, { name: "Shane Ryan", aliases: ["ryan"] }, { name: "Niall Morgan", aliases: ["morgan"] }],
+          "Intermediate": [{ name: "Dónal Óg Cusack", aliases: ["donal og", "cusack"] }, { name: "Brendan Cummins", aliases: ["cummins"] }, { name: "Damien Fitzhenry", aliases: ["fitzhenry"] }, { name: "Rory Beggan", aliases: ["beggan"] }],
+          "Senior": [{ name: "Evan Comerford", aliases: ["comerford"] }, { name: "Darren Gleeson", aliases: ["gleeson"] }, { name: "Paul Durcan", aliases: ["durcan"] }],
+          "Intercounty": [{ name: "John O'Leary", aliases: ["john oleary", "oleary"] }]
+        }
+      },
+      {
+        id: "q16", category: "Football",
+        question: "Name a Gaelic Footballer who scored a goal in an All-Ireland Senior Football Final.",
+        hint: "Modern Dublin/Kerry stars, or iconic Armagh/Tyrone/Donegal heroes.",
+        intercounty: { name: "Jason Sherlock", fact: "'Jayo' scored Dublin's iconic winning goal in the 1995 All-Ireland Final against Tyrone!" },
+        answers: {
+          "Junior B": [{ name: "Con O'Callaghan", aliases: ["ocallaghan"] }, { name: "David Clifford", aliases: ["clifford"] }, { name: "Colm Cooper", aliases: ["gooch", "cooper"] }, { name: "Bernard Brogan", aliases: ["brogan"] }],
+          "Junior": [{ name: "Paul Mannion", aliases: ["mannion"] }, { name: "Michael Murphy", aliases: ["murphy"] }, { name: "Kieran Donaghy", aliases: ["donaghy"] }, { name: "Aaron McKay", aliases: ["mckay"] }],
+          "Intermediate": [{ name: "Oisín McConville", aliases: ["mcconville"] }, { name: "Peter Canavan", aliases: ["canavan"] }, { name: "Colm McFadden", aliases: ["mcfadden"] }, { name: "Kevin McManamon", aliases: ["mcmanamon"] }],
+          "Senior": [{ name: "Eoin O'Gara", aliases: ["ogara"] }, { name: "Darren McCurry", aliases: ["mccurry"] }, { name: "Dean Rock", aliases: ["rock"] }],
+          "Intercounty": [{ name: "Jason Sherlock", aliases: ["jayo", "sherlock"] }]
+        }
+      },
+      {
+        id: "q17", category: "History",
+        question: "Name a trophy or cup awarded in Senior Intercounty GAA.",
+        hint: "Think beyond Liam MacCarthy and Sam Maguire to provincial and Tier 2 cups.",
+        intercounty: { name: "Tailteann Cup", fact: "Introduced in 2022 as the Tier 2 Senior Football trophy, named after the ancient Tailteann Games." },
+        answers: {
+          "Junior B": [{ name: "Sam Maguire", aliases: ["sam"] }, { name: "Liam MacCarthy", aliases: ["liam", "liam mccarthy"] }],
+          "Junior": [{ name: "Anglo-Celt Cup", aliases: ["anglo celt"] }, { name: "Munster Cup", aliases: [] }, { name: "Bob O'Keeffe Cup", aliases: ["bob okeeffe"] }],
+          "Intermediate": [{ name: "Delaney Cup", aliases: [] }, { name: "JJ Nestor Cup", aliases: ["nestor cup"] }, { name: "Joe McDonagh Cup", aliases: ["joe mcdonagh"] }],
+          "Senior": [{ name: "Christy Ring Cup", aliases: [] }, { name: "Nicky Rackard Cup", aliases: [] }, { name: "Lory Meagher Cup", aliases: [] }],
+          "Intercounty": [{ name: "Tailteann Cup", aliases: ["tailteann"] }]
+        }
+      },
+      {
+        id: "q18", category: "Connacht Football",
+        question: "Name a county that competes in the Connacht Senior Football Championship.",
+        hint: "Five western counties plus two overseas guest teams!",
+        intercounty: { name: "New York", fact: "New York compete in the Connacht SFC every year at Gaelic Park in the Bronx — and beat Leitrim in 2023!" },
+        answers: {
+          "Junior B": [{ name: "Galway", aliases: [] }, { name: "Mayo", aliases: [] }],
+          "Junior": [{ name: "Roscommon", aliases: [] }, { name: "Sligo", aliases: [] }],
+          "Intermediate": [{ name: "Leitrim", aliases: [] }],
+          "Senior": [{ name: "London", aliases: [] }],
+          "Intercounty": [{ name: "New York", aliases: ["ny"] }]
+        }
+      },
+      {
+        id: "q19", category: "Hurling",
+        question: "Name a Hurler of the Year winner from any era.",
+        hint: "Think of Limerick, Kilkenny, Clare, or Waterford superstars.",
+        intercounty: { name: "Austin Gleeson", fact: "Waterford's Austin Gleeson won both Hurler of the Year AND Young Hurler of the Year in 2016!" },
+        answers: {
+          "Junior B": [{ name: "Cian Lynch", aliases: ["lynch"] }, { name: "Henry Shefflin", aliases: ["shefflin"] }, { name: "Aaron Gillane", aliases: ["gillane"] }, { name: "TJ Reid", aliases: ["tj reid"] }],
+          "Junior": [{ name: "Tony Kelly", aliases: ["kelly"] }, { name: "Gearóid Hegarty", aliases: ["hegarty"] }, { name: "Joe Canning", aliases: ["canning"] }, { name: "Shane O'Donnell", aliases: ["odonnell"] }],
+          "Intermediate": [{ name: "Kyle Hayes", aliases: ["hayes"] }, { name: "Seamus Callanan", aliases: ["callanan"] }, { name: "Richie Hogan", aliases: ["hogan"] }, { name: "DJ Carey", aliases: ["carey"] }],
+          "Senior": [{ name: "JJ Delaney", aliases: ["delaney"] }, { name: "Tommy Walsh", aliases: ["walsh"] }, { name: "Dan Shanahan", aliases: ["shanahan"] }],
+          "Intercounty": [{ name: "Austin Gleeson", aliases: ["aussie", "gleeson"] }]
+        }
+      },
+      {
+        id: "q20", category: "Football",
+        question: "Name a Footballer of the Year winner from any era.",
+        hint: "Dublin, Kerry, Donegal, Mayo, or Meath icons.",
+        intercounty: { name: "Trevor Giles", fact: "Meath's graceful playmaker won Footballer of the Year twice (1996 and 1999)!" },
+        answers: {
+          "Junior B": [{ name: "David Clifford", aliases: ["clifford"] }, { name: "Brian Fenton", aliases: ["fenton"] }, { name: "Stephen Cluxton", aliases: ["cluxton"] }, { name: "Con O'Callaghan", aliases: ["ocallaghan"] }],
+          "Junior": [{ name: "Michael Murphy", aliases: ["murphy"] }, { name: "Colm Cooper", aliases: ["gooch"] }, { name: "Ciarán Kilkenny", aliases: ["kilkenny"] }, { name: "Paul Mannion", aliases: ["mannion"] }],
+          "Intermediate": [{ name: "Jack McCaffrey", aliases: ["mccaffrey"] }, { name: "Kieran Donaghy", aliases: ["donaghy"] }, { name: "Andy Moran", aliases: ["moran"] }, { name: "Lee Keegan", aliases: ["keegan"] }],
+          "Senior": [{ name: "Bernard Brogan", aliases: ["brogan"] }, { name: "Seán Cavanagh", aliases: ["cavanagh"] }, { name: "Kieran McGeeney", aliases: ["mcgeeney"] }],
+          "Intercounty": [{ name: "Trevor Giles", aliases: ["giles"] }]
+        }
+      },
+      {
+        id: "q21", category: "Records",
+        question: "Name a county that has won the All-Ireland Senior Hurling 3-in-a-row (or more).",
+        hint: "Only the absolute titans of hurling have done it.",
+        intercounty: { name: "Cork", fact: "Cork achieved 3-in-a-row twice (1941–44 four-in-a-row, and 1952–54)!" },
+        answers: {
+          "Junior B": [{ name: "Kilkenny", aliases: ["cats"] }, { name: "Limerick", aliases: ["treaty"] }],
+          "Junior": [{ name: "Tipperary", aliases: ["tipp"] }],
+          "Intermediate": [{ name: "Wexford", aliases: [] }],
+          "Senior": [{ name: "Dublin", aliases: [] }],
+          "Intercounty": [{ name: "Cork", aliases: ["rebels"] }]
+        }
+      },
+      {
+        id: "q22", category: "Records",
+        question: "Name a county that has won the All-Ireland Senior Football 3-in-a-row (or more).",
+        hint: "Dublin and Kerry are obvious — think back to the 1960s!",
+        intercounty: { name: "Galway", fact: "Galway won 3 consecutive All-Ireland Senior Football titles in 1964, 1965, and 1966!" },
+        answers: {
+          "Junior B": [{ name: "Dublin", aliases: ["dubs"] }, { name: "Kerry", aliases: ["kingdom"] }],
+          "Junior": [{ name: "Cork", aliases: [] }],
+          "Intermediate": [{ name: "Meath", aliases: [] }],
+          "Senior": [{ name: "Wexford", aliases: [] }],
+          "Intercounty": [{ name: "Galway", aliases: ["tribesmen"] }]
+        }
+      },
+      {
+        id: "q23", category: "Hurling",
+        question: "Name a county that has won the Joe McDonagh Cup (Tier 2 Hurling).",
+        hint: "First played in 2018 — winners include Carlow, Laois, Antrim, Westmeath, and Offaly.",
+        intercounty: { name: "Westmeath", fact: "Westmeath lifted the Joe McDonagh Cup in 2021, defeating Kerry in the final at Croke Park!" },
+        answers: {
+          "Junior B": [{ name: "Offaly", aliases: [] }, { name: "Laois", aliases: [] }],
+          "Junior": [{ name: "Carlow", aliases: [] }],
+          "Intermediate": [{ name: "Antrim", aliases: [] }],
+          "Senior": [{ name: "Kerry", aliases: [] }],
+          "Intercounty": [{ name: "Westmeath", aliases: [] }]
+        }
+      },
+      {
+        id: "q24", category: "Football",
+        question: "Name a county that has won the Tailteann Cup (Tier 2 Football).",
+        hint: "Think of the inaugural 2022 winners and recent champions.",
+        intercounty: { name: "Westmeath", fact: "Westmeath won the very first Tailteann Cup in 2022, beating Cavan at Croke Park!" },
+        answers: {
+          "Junior B": [{ name: "Meath", aliases: [] }],
+          "Junior": [{ name: "Down", aliases: [] }],
+          "Intermediate": [{ name: "Cavan", aliases: [] }],
+          "Senior": [{ name: "Sligo", aliases: [] }],
+          "Intercounty": [{ name: "Westmeath", aliases: [] }]
+        }
+      },
+      {
+        id: "q25", category: "Hurling",
+        question: "Name a famous hurling free-taker known for high Championship tallies.",
+        hint: "Modern dead-ball experts or the Kilkenny legend from the 1960s/70s.",
+        intercounty: { name: "Eddie Keher", fact: "Kilkenny's Eddie Keher retired as the all-time top scorer in Championship hurling history!" },
+        answers: {
+          "Junior B": [{ name: "TJ Reid", aliases: ["tj reid"] }, { name: "Patrick Horgan", aliases: ["horgan", "hoggie"] }, { name: "Joe Canning", aliases: ["canning"] }, { name: "Aaron Gillane", aliases: ["gillane"] }],
+          "Junior": [{ name: "Henry Shefflin", aliases: ["shefflin"] }, { name: "Eoin Kelly", aliases: ["kelly"] }, { name: "Diarmaid Byrnes", aliases: ["byrnes"] }, { name: "Jason Forde", aliases: ["forde"] }],
+          "Intermediate": [{ name: "Shane Dowling", aliases: ["dowling"] }, { name: "Ronan Maher", aliases: ["maher"] }, { name: "Lee Chin", aliases: ["chin"] }],
+          "Senior": [{ name: "Paul Ryan", aliases: ["ryan"] }, { name: "Donal Burke", aliases: ["burke"] }, { name: "Ben O'Connor", aliases: ["ben oconnor"] }],
+          "Intercounty": [{ name: "Eddie Keher", aliases: ["keher"] }]
+        }
+      },
+      {
+        id: "q26", category: "Football",
+        question: "Name a famous Gaelic Football free-taker or dead-ball specialist.",
+        hint: "Dean Rock, Seán O'Shea, David Clifford, or Derry's sharp-shooter.",
+        intercounty: { name: "Paddy Bradley", fact: "Derry's Paddy Bradley was one of the deadliest dead-ball specialists of the 2000s!" },
+        answers: {
+          "Junior B": [{ name: "Dean Rock", aliases: ["rock"] }, { name: "Seán O'Shea", aliases: ["sean oshea"] }, { name: "David Clifford", aliases: ["clifford"] }, { name: "Michael Murphy", aliases: ["murphy"] }],
+          "Junior": [{ name: "Bryan Sheehan", aliases: ["sheehan"] }, { name: "Shane Walsh", aliases: ["walsh"] }, { name: "Darren McCurry", aliases: ["mccurry"] }, { name: "Cillian O'Connor", aliases: ["cillian oconnor"] }],
+          "Intermediate": [{ name: "Conor McManus", aliases: ["mcmanus"] }, { name: "Rian O'Neill", aliases: ["rian oneill"] }, { name: "Stephen Cluxton", aliases: ["cluxton"] }],
+          "Senior": [{ name: "Rory Beggan", aliases: ["beggan"] }, { name: "Niall Morgan", aliases: ["morgan"] }, { name: "Oisín McConville", aliases: ["mcconville"] }],
+          "Intercounty": [{ name: "Paddy Bradley", aliases: ["bradley"] }]
+        }
+      },
+      {
+        id: "q27", category: "Club GAA",
+        question: "Name a famous Cork GAA club (Hurling or Football).",
+        hint: "City giants like 'The Glen', 'The Rockies', 'The Barrs', or an East Cork division.",
+        intercounty: { name: "Imokilly", fact: "East Cork divisional side Imokilly won a famous 3-in-a-row of Cork Senior Hurling titles (2017–2019)!" },
+        answers: {
+          "Junior B": [{ name: "Nemo Rangers", aliases: ["nemo"] }, { name: "Glen Rovers", aliases: ["the glen"] }, { name: "Blackrock", aliases: ["the rockies"] }, { name: "St Finbarr's", aliases: ["the barrs"] }],
+          "Junior": [{ name: "Sarsfields", aliases: ["sars"] }, { name: "Midleton", aliases: [] }, { name: "Castlehaven", aliases: [] }],
+          "Intermediate": [{ name: "Newtownshandrum", aliases: ["newtown"] }, { name: "Douglas", aliases: [] }, { name: "Erin's Own", aliases: [] }],
+          "Senior": [{ name: "Charleville", aliases: [] }, { name: "Killeagh", aliases: [] }, { name: "Carrigtwohill", aliases: [] }],
+          "Intercounty": [{ name: "Imokilly", aliases: [] }]
+        }
+      },
+      {
+        id: "q28", category: "Club GAA",
+        question: "Name a famous Dublin GAA club.",
+        hint: "Kilmacud Crokes, Ballyboden, Cuala, St Vincent's, or Jack McCaffrey's club.",
+        intercounty: { name: "Clontarf", fact: "Clontarf GAA club is home to famous Dublin stars including Jack McCaffrey!" },
+        answers: {
+          "Junior B": [{ name: "Kilmacud Crokes", aliases: ["kilmacud", "crokes"] }, { name: "Ballyboden St Enda's", aliases: ["ballyboden", "boden"] }, { name: "Cuala", aliases: [] }, { name: "St Vincent's", aliases: ["vincents"] }],
+          "Junior": [{ name: "Na Fianna", aliases: [] }, { name: "Ballymun Kickhams", aliases: ["ballymun"] }, { name: "St Jude's", aliases: ["judes"] }],
+          "Intermediate": [{ name: "Castleknock", aliases: [] }, { name: "Raheny", aliases: [] }, { name: "Lucan Sarsfields", aliases: ["lucan"] }],
+          "Senior": [{ name: "Fingallians", aliases: [] }, { name: "Skerries Harps", aliases: ["skerries"] }, { name: "St Brigid's", aliases: ["brigids"] }],
+          "Intercounty": [{ name: "Clontarf", aliases: [] }]
+        }
+      },
+      {
+        id: "q29", category: "Club GAA",
+        question: "Name a famous Kilkenny GAA club.",
+        hint: "Ballyhale, 'The Village', O'Loughlin Gaels, or a famous South Kilkenny club.",
+        intercounty: { name: "Mooncoin", fact: "Mooncoin in South Kilkenny won 12 Kilkenny Senior Hurling titles!" },
+        answers: {
+          "Junior B": [{ name: "Ballyhale Shamrocks", aliases: ["ballyhale"] }, { name: "O'Loughlin Gaels", aliases: ["oloughlins"] }, { name: "James Stephens", aliases: ["the village"] }],
+          "Junior": [{ name: "Dicksboro", aliases: ["the boro"] }, { name: "Clara", aliases: [] }, { name: "Bennettsbridge", aliases: [] }],
+          "Intermediate": [{ name: "Tullaroan", aliases: [] }, { name: "Thomastown", aliases: [] }, { name: "Graigue-Ballycallan", aliases: [] }],
+          "Senior": [{ name: "Mullinavat", aliases: [] }, { name: "Rower-Inistioge", aliases: [] }],
+          "Intercounty": [{ name: "Mooncoin", aliases: [] }]
+        }
+      },
+      {
+        id: "q30", category: "Camogie",
+        question: "Name a county that has won the All-Ireland Senior Camogie Championship.",
+        hint: "Cork, Kilkenny, Galway, Wexford, or a historic 1940s–60s Ulster giant.",
+        intercounty: { name: "Antrim", fact: "Antrim dominated Camogie in the 1940s–1960s, winning 6 All-Ireland Senior titles!" },
+        answers: {
+          "Junior B": [{ name: "Cork", aliases: [] }, { name: "Kilkenny", aliases: [] }, { name: "Galway", aliases: [] }],
+          "Junior": [{ name: "Wexford", aliases: [] }, { name: "Tipperary", aliases: ["tipp"] }],
+          "Intermediate": [{ name: "Dublin", aliases: [] }],
+          "Senior": [{ name: "Clare", aliases: [] }],
+          "Intercounty": [{ name: "Antrim", aliases: [] }]
+        }
+      },
+      {
+        id: "q31", category: "LGFA",
+        question: "Name a county that has won the All-Ireland Senior Ladies' Football Championship.",
+        hint: "Cork, Dublin, Meath, Kerry, Mayo — or back-to-back 90s Ulster winners.",
+        intercounty: { name: "Monaghan", fact: "Monaghan won the All-Ireland Senior Ladies' Football Championship in 1996 and 1997!" },
+        answers: {
+          "Junior B": [{ name: "Cork", aliases: [] }, { name: "Dublin", aliases: [] }, { name: "Kerry", aliases: [] }],
+          "Junior": [{ name: "Meath", aliases: [] }, { name: "Mayo", aliases: [] }],
+          "Intermediate": [{ name: "Galway", aliases: [] }, { name: "Waterford", aliases: [] }],
+          "Senior": [{ name: "Tipperary", aliases: ["tipp"] }],
+          "Intercounty": [{ name: "Monaghan", aliases: [] }]
+        }
+      },
+      {
+        id: "q32", category: "Croke Park",
+        question: "Name one of the stands or terraces in Croke Park.",
+        hint: "Hogan, Cusack, Davin, Hill 16, or Nally.",
+        intercounty: { name: "Canal End", fact: "The Davin Stand sits at the Canal End — historically known as the Canal End terrace!" },
+        answers: {
+          "Junior B": [{ name: "Hill 16", aliases: ["the hill", "hill16"] }, { name: "Hogan Stand", aliases: ["hogan"] }, { name: "Cusack Stand", aliases: ["cusack"] }],
+          "Junior": [{ name: "Davin Stand", aliases: ["davin"] }],
+          "Intermediate": [{ name: "Nally Terrace", aliases: ["nally"] }],
+          "Senior": [{ name: "Railway End", aliases: ["railway"] }],
+          "Intercounty": [{ name: "Canal End", aliases: ["canal"] }]
+        }
+      },
+      {
+        id: "q33", category: "Broadcasting",
+        question: "Name a famous GAA commentator or pundit from RTÉ / The Sunday Game.",
+        hint: "Mícheál Ó Muircheartaigh, Marty Morrissey, or the pioneering 1938 voice.",
+        intercounty: { name: "Michael O'Hehir", fact: "The pioneering voice of GAA broadcasting from 1938 to 1985, commentating on over 100 All-Ireland finals!" },
+        answers: {
+          "Junior B": [{ name: "Mícheál Ó Muircheartaigh", aliases: ["micheal o muircheartaigh", "micheal"] }, { name: "Marty Morrissey", aliases: ["marty"] }, { name: "Pat Spillane", aliases: ["spillane"] }, { name: "Joe Brolly", aliases: ["brolly"] }],
+          "Junior": [{ name: "Darragh Maloney", aliases: ["maloney"] }, { name: "Ger Canning", aliases: ["canning"] }, { name: "Dónal Óg Cusack", aliases: ["donal og", "cusack"] }],
+          "Intermediate": [{ name: "Colm O'Rourke", aliases: ["orourke"] }, { name: "Ursula Jacob", aliases: ["jacob"] }, { name: "Jackie Tyrrell", aliases: ["tyrrell"] }],
+          "Senior": [{ name: "Brendan Cummins", aliases: ["cummins"] }, { name: "Liam Sheedy", aliases: ["sheedy"] }, { name: "Cora Staunton", aliases: ["staunton"] }],
+          "Intercounty": [{ name: "Michael O'Hehir", aliases: ["ohehir", "michael ohehir"] }]
+        }
+      },
+      {
+        id: "q34", category: "All-Ireland",
+        question: "Name a GAA county whose primary jersey colour is BLUE.",
+        hint: "Dublin, Tipperary, Cavan, Laois, Wicklow, or Longford.",
+        intercounty: { name: "Longford", fact: "Longford wear distinctive royal blue and gold jerseys!" },
+        answers: {
+          "Junior B": [{ name: "Dublin", aliases: ["dubs"] }, { name: "Tipperary", aliases: ["tipp"] }],
+          "Junior": [{ name: "Cavan", aliases: [] }, { name: "Laois", aliases: [] }],
+          "Intermediate": [{ name: "Wicklow", aliases: [] }, { name: "Roscommon", aliases: [] }],
+          "Senior": [{ name: "Waterford", aliases: [] }],
+          "Intercounty": [{ name: "Longford", aliases: [] }]
+        }
+      },
+      {
+        id: "q35", category: "All-Ireland",
+        question: "Name a GAA county whose primary jersey colour is GREEN.",
+        hint: "Kerry, Limerick, Mayo, Donegal, Meath, Offaly, or Leitrim.",
+        intercounty: { name: "Leitrim", fact: "Leitrim wear classic green and gold!" },
+        answers: {
+          "Junior B": [{ name: "Kerry", aliases: [] }, { name: "Limerick", aliases: [] }, { name: "Mayo", aliases: [] }],
+          "Junior": [{ name: "Donegal", aliases: [] }, { name: "Meath", aliases: [] }],
+          "Intermediate": [{ name: "Offaly", aliases: [] }],
+          "Senior": [{ name: "Fermanagh", aliases: [] }],
+          "Intercounty": [{ name: "Leitrim", aliases: [] }]
+        }
+      }
+    ];
+
+    /* =====================================================================
+       4. DAILY 5:00 PM IRISH TIME (Europe/Dublin) RESET & STORAGE
+       ===================================================================== */
+    const STORAGE_KEY_USED = "puc_score_used_qids_v2";
+    const STORAGE_KEY_DAILY = "puc_score_daily_state_v2";
+    let countdownInterval = null;
+    let questionTimerInterval = null;
+    let timeLeft = 30;
+    const QUESTION_DURATION = 30;
+
+    function getDublinParts(date = new Date()) {
+      const fmt = new Intl.DateTimeFormat("en-IE", {
+        timeZone: "Europe/Dublin",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit",
+        hour12: false
+      });
+      const map = {};
+      fmt.formatToParts(date).forEach(p => { if (p.type !== "literal") map[p.type] = p.value; });
+      return {
+        year: Number(map.year), month: Number(map.month), day: Number(map.day),
+        hour: Number(map.hour) % 24, minute: Number(map.minute), second: Number(map.second)
+      };
+    }
+
+    function getCurrentQuizDayId() {
+      const p = getDublinParts(new Date());
+      const d = new Date(Date.UTC(p.year, p.month - 1, p.day));
+      if (p.hour < 17) d.setUTCDate(d.getUTCDate() - 1);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function getMsUntilNextReset() {
+      const p = getDublinParts(new Date());
+      let secsLeft = ((16 - p.hour) * 3600) + ((59 - p.minute) * 60) + (60 - p.second);
+      if (p.hour >= 17) {
+        secsLeft = ((23 - p.hour + 17) * 3600) + ((59 - p.minute) * 60) + (60 - p.second);
+      }
+      return Math.max(0, secsLeft * 1000);
+    }
+
+    function formatCountdown(ms) {
+      const total = Math.floor(ms / 1000);
+      const h = String(Math.floor(total / 3600)).padStart(2, "0");
+      const m = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+      const s = String(total % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function startDailyCountdown() {
+      clearInterval(countdownInterval);
+      const el = document.getElementById("countdown-timer");
+      const tick = () => {
+        const ms = getMsUntilNextReset();
+        if (el) el.textContent = formatCountdown(ms);
+        if (ms <= 0) {
+          clearInterval(countdownInterval);
+          window.location.reload();
+        }
+      };
+      tick();
+      countdownInterval = setInterval(tick, 1000);
+    }
+
+    function getUsedIds() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY_USED) || "[]"); } catch { return []; }
+    }
+    function saveUsedIds(ids) {
+      try { localStorage.setItem(STORAGE_KEY_USED, JSON.stringify([...new Set(ids)])); } catch {}
+    }
+    function getDailyState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY_DAILY) || "null");
+        return raw && raw.dayId === getCurrentQuizDayId() ? raw : null;
+      } catch { return null; }
+    }
+    function saveDailyState(state) {
+      try { localStorage.setItem(STORAGE_KEY_DAILY, JSON.stringify(state)); } catch {}
+    }
+
+    function getOrCreateTodaysQuestions() {
+      const existing = getDailyState();
+      if (existing && Array.isArray(existing.questionIds) && existing.questionIds.length === 7) {
+        return existing.questionIds.map(id => QUESTION_BANK.find(q => q.id === id)).filter(Boolean);
+      }
+      let used = getUsedIds();
+      let available = QUESTION_BANK.filter(q => !used.includes(q.id));
+      if (available.length < 7) { used = []; available = [...QUESTION_BANK]; }
+
+      const dayId = getCurrentQuizDayId();
+      let seed = dayId.split("").reduce((acc, ch) => acc + ch.charCodeAt(0) * 31, 0);
+      const rand = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+      const picked = [...available].sort(() => rand() - 0.5).slice(0, 7);
+      const qIds = picked.map(q => q.id);
+
+      saveUsedIds([...used, ...qIds]);
+      saveDailyState({ dayId, completed: false, questionIds: qIds, history: [], totalScore: 0 });
+      return picked;
+    }
+
+    /* =====================================================================
+       5. WEB AUDIO API SOUND EFFECTS
+       ===================================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = "sine", vol = 0.08, delay = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + duration);
+    }
+
+    const sfxClick   = () => playTone(520, 0.07, "triangle", 0.05);
+    const sfxCorrect = () => { playTone(523.25, 0.14, "sine", 0.09, 0); playTone(659.25, 0.14, "sine", 0.09, 0.09); playTone(783.99, 0.25, "sine", 0.09, 0.18); };
+    const sfxWrong   = () => playTone(185, 0.16, "sawtooth", 0.05, 0);
+    const sfxTick    = () => playTone(880, 0.04, "square", 0.025, 0);
+    const sfxFanfare = () => { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.26, "triangle", 0.08, i * 0.1)); };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("sound-icon").textContent = soundEnabled ? "🔊" : "🔇";
+      document.getElementById("sound-label").textContent = soundEnabled ? "SFX On" : "SFX Off";
+    }
+
+    /* =====================================================================
+       6. NORMALIZATION & LENIENT LEVENSHTEIN MATCHER
+       ===================================================================== */
+    function normalize(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "") // strip fadas/accents
+        .replace(/[^a-z0-9\s]/g, "")     // strip punctuation
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function findMatchOrSuggestion(inputRaw, question) {
+      const input = normalize(inputRaw);
+      if (!input) return { type: "empty" };
+
+      let bestSuggestion = null;
+      let bestDist = Infinity;
+
+      for (const tier of TIER_ORDER) {
+        const list = question.answers[tier] || [];
+        for (const item of list) {
+          const candidates = [item.name, ...(item.aliases || [])];
+          for (const candRaw of candidates) {
+            const cand = normalize(candRaw);
+            if (!cand) continue;
+            if (input === cand) {
+              return { type: "match", tier, name: item.name, points: TIERS[tier].points };
+            }
+            const dist = levenshtein(input, cand);
+            // Very lenient direct match for tiny 1-char typo on longer words
+            const lenMax = Math.max(input.length, cand.length);
+            if (lenMax >= 6 && dist === 1) {
+              return { type: "match", tier, name: item.name, points: TIERS[tier].points };
+            }
+            // Track closest candidate for "Did you mean...?" pill button
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestSuggestion = { name: item.name, dist, lenMax };
+            }
+          }
+        }
+      }
+
+      // Offer "Did you mean" if reasonably close
+      if (bestSuggestion) {
+        const threshold = bestSuggestion.lenMax <= 5 ? 2 : Math.max(3, Math.floor(bestSuggestion.lenMax * 0.42));
+        if (bestSuggestion.dist <= threshold) {
+          return { type: "suggestion", suggestion: bestSuggestion.name };
+        }
+      }
+      return { type: "miss" };
+    }
+
+    /* =====================================================================
+       7. GAME STATE & SCREEN FLOW
+       ===================================================================== */
+    let QUESTIONS = [];
+    let currentQIndex = 0;
+    let totalScore = 0;
+    let history = [];
+
+    function showScreen(id) {
+      ["screen-start", "screen-quiz", "screen-results"].forEach(s => {
+        document.getElementById(s).classList.toggle("hidden", s !== id);
+      });
+    }
+
+    function stopQuestionTimer() {
+      clearInterval(questionTimerInterval);
+      questionTimerInterval = null;
+    }
+
+    function startQuestionTimer() {
+      stopQuestionTimer();
+      timeLeft = QUESTION_DURATION;
+      updateTimerUI();
+      questionTimerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerUI();
+        if (timeLeft <= 5 && timeLeft > 0) sfxTick();
+        if (timeLeft <= 0) {
+          stopQuestionTimer();
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const fill = document.getElementById("timer-fill");
+      const readout = document.getElementById("timer-readout");
+      const pct = Math.max(0, (timeLeft / QUESTION_DURATION) * 100);
+      fill.style.width = `${pct}%`;
+      readout.textContent = `${Math.max(0, timeLeft)}s`;
+
+      fill.classList.remove("warn", "danger");
+      readout.classList.remove("warn", "danger");
+      if (timeLeft <= 5) {
+        fill.classList.add("danger");
+        readout.classList.add("danger");
+      } else if (timeLeft <= 10) {
+        fill.classList.add("warn");
+        readout.classList.add("warn");
+      }
+    }
+
+    function goHome() {
+      stopQuestionTimer();
+      const state = getDailyState();
+      if (state && state.completed) {
+        showResults(true);
+        return;
+      }
+      document.getElementById("score-pill").classList.remove("visible");
+      showScreen("screen-start");
+    }
+
+    function startGame() {
+      sfxClick();
+      const state = getDailyState();
+      if (state && state.completed) {
+        QUESTIONS = state.questionIds.map(id => QUESTION_BANK.find(q => q.id === id)).filter(Boolean);
+        history = state.history || [];
+        totalScore = state.totalScore || 0;
+        showResults(true);
+        return;
+      }
+      QUESTIONS = getOrCreateTodaysQuestions();
+      currentQIndex = 0;
+      totalScore = 0;
+      history = [];
+      updateHeaderScore();
+      document.getElementById("score-pill").classList.add("visible");
+      showScreen("screen-quiz");
+      loadQuestion();
+    }
+
+    function updateHeaderScore() {
+      document.getElementById("header-score").textContent = totalScore;
+    }
+
+    function loadQuestion() {
+      const q = QUESTIONS[currentQIndex];
+      document.getElementById("quiz-input-view").classList.remove("hidden");
+      document.getElementById("quiz-reveal-view").classList.add("hidden");
+      document.getElementById("q-progress-label").textContent = `Question ${currentQIndex + 1} of ${QUESTIONS.length}`;
+      document.getElementById("q-category-badge").textContent = q.category;
+      document.getElementById("question-text").textContent = q.question;
+      document.getElementById("answer-input").value = "";
+      document.getElementById("suggestion-wrap").innerHTML = "";
+      document.getElementById("feedback-msg").textContent = "";
+      const hintBox = document.getElementById("hint-box");
+      hintBox.textContent = q.hint;
+      hintBox.classList.add("hidden");
+
+      startQuestionTimer();
+      setTimeout(() => document.getElementById("answer-input").focus(), 60);
+    }
+
+    function toggleHint() {
+      sfxClick();
+      document.getElementById("hint-box").classList.toggle("hidden");
+    }
+
+    function applySuggestion(ansName) {
+      sfxClick();
+      const input = document.getElementById("answer-input");
+      input.value = ansName;
+      document.getElementById("suggestion-wrap").innerHTML = "";
+      document.getElementById("feedback-msg").textContent = "";
+      input.focus();
+    }
+
+    function handleGuessSubmit(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById("answer-input");
+      const raw = inputEl.value.trim();
+      const sugWrap = document.getElementById("suggestion-wrap");
+      const fb = document.getElementById("feedback-msg");
+      sugWrap.innerHTML = "";
+      fb.textContent = "";
+
+      if (!raw) {
+        fb.textContent = "Enter an answer first!";
+        return;
+      }
+
+      const q = QUESTIONS[currentQIndex];
+      const res = findMatchOrSuggestion(raw, q);
+
+      if (res.type === "match") {
+        stopQuestionTimer();
+        sfxCorrect();
+        totalScore += res.points;
+        updateHeaderScore();
+        history.push({ qId: q.id, question: q.question, pick: res.name, tier: res.tier, points: res.points });
+        showReveal(res.tier, res.name, res.points, false);
+      } else if (res.type === "suggestion") {
+        sfxWrong();
+        const safeName = res.suggestion.replace(/'/g, "\\'");
+        fb.textContent = "Not quite — check the spelling or tap below:";
+        sugWrap.innerHTML = `
+          <button type="button" class="did-you-mean-btn" onclick="applySuggestion('${safeName}')">
+            <span>Did you mean</span>
+            <strong>'${res.suggestion}'</strong>?
+          </button>
+        `;
+      } else {
+        sfxWrong();
+        fb.textContent = "Not on our list! Keep guessing before time runs out.";
+        inputEl.select();
+      }
+    }
+
+    function handleTimeout() {
+      sfxWrong();
+      const q = QUESTIONS[currentQIndex];
+      history.push({ qId: q.id, question: q.question, pick: "Time's Up", tier: "Miss", points: 0 });
+      showReveal("Miss", null, 0, true);
+    }
+
+    function showReveal(tier, matchedName, points, timedOut) {
+      document.getElementById("quiz-input-view").classList.add("hidden");
+      document.getElementById("quiz-reveal-view").classList.remove("hidden");
+
+      const banner = document.getElementById("reveal-banner");
+      const ptsEl = document.getElementById("reveal-points");
+      const nameEl = document.getElementById("reveal-tier-name");
+      const echoEl = document.getElementById("reveal-answer-echo");
+
+      if (tier === "Miss") {
+        banner.style.background = "rgba(127, 29, 29, 0.55)";
+        banner.style.borderColor = "#f87171";
+        ptsEl.textContent = "0 pts";
+        nameEl.textContent = timedOut ? "Time's Up!" : "No Score";
+        echoEl.textContent = "Unlucky — shake it off and go again on the next question!";
+      } else {
+        const tm = TIERS[tier];
+        banner.style.background = tm.bg;
+        banner.style.borderColor = tm.border;
+        banner.style.color = tm.color;
+        ptsEl.textContent = `+${points}`;
+        nameEl.textContent = `${tier} Answer!`;
+        echoEl.textContent = `Matched: ${matchedName}`;
+      }
+
+      // Build rarity ladder
+      document.getElementById("rarity-ladder").innerHTML = TIER_ORDER.map(t => {
+        const tm = TIERS[t];
+        const active = t === tier;
+        return `
+          <div class="ladder-step ${active ? `active ${tm.className}` : ""}">
+            <div class="l-pts">${tm.points}</div>
+            <div class="l-name">${tm.short}</div>
+          </div>
+        `;
+      }).join("");
+
+      // Strictly hide Intercounty answer unless player guessed it themselves
+      const icBox = document.getElementById("hidden-ic-box");
+      const icMsg = document.getElementById("hidden-ic-msg");
+      if (tier === "Intercounty") {
+        icBox.classList.add("hit");
+        icMsg.textContent = "BOOM! You nailed today's 100-point Intercounty answer! Full breakdown unlocks after Q7.";
+      } else {
+        icBox.classList.remove("hit");
+        icMsg.textContent = "Hidden until the final whistle! Complete all 7 questions to reveal every answer & rarity tier.";
+      }
+
+      document.getElementById("next-btn-text").textContent =
+        currentQIndex === QUESTIONS.length - 1 ? "See Final Medal & All Answers" : "Next Question";
+    }
+
+    function nextQuestion() {
+      sfxClick();
+      if (currentQIndex < QUESTIONS.length - 1) {
+        currentQIndex++;
+        loadQuestion();
+      } else {
+        saveDailyState({
+          dayId: getCurrentQuizDayId(),
+          completed: true,
+          questionIds: QUESTIONS.map(q => q.id),
+          history,
+          totalScore
+        });
+        showResults(false);
+      }
+    }
+
+    /* =====================================================================
+       8. RESULTS, MEDALS, FULL ANSWER ACCORDION & SHARE
+       ===================================================================== */
+    function getMedalInfo(score) {
+      if (score >= 450) return { title: "All-Ireland Champ", symbol: "🏆", bg: "linear-gradient(135deg,#fbbf24,#d97706)" };
+      if (score >= 350) return { title: "Senior Medal",      symbol: "🥇", bg: "linear-gradient(135deg,#c084fc,#6b21a8)" };
+      if (score >= 250) return { title: "Intermediate Medal",symbol: "🥈", bg: "linear-gradient(135deg,#38bdf8,#0369a1)" };
+      if (score >= 150) return { title: "Junior Medal",      symbol: "🥉", bg: "linear-gradient(135deg,#34d399,#047857)" };
+      return                   { title: "Junior B Medal",    symbol: "🏅", bg: "linear-gradient(135deg,#94a3b8,#334155)" };
+    }
+
+    function showResults(isReload = false) {
+      stopQuestionTimer();
+      if (!isReload) sfxFanfare();
+      showScreen("screen-results");
+      updateHeaderScore();
+      document.getElementById("score-pill").classList.add("visible");
+      startDailyCountdown();
+
+      const medal = getMedalInfo(totalScore);
+      const iconEl = document.getElementById("final-medal-icon");
+      iconEl.textContent = medal.symbol;
+      iconEl.style.background = medal.bg;
+      document.getElementById("final-medal-title").textContent = medal.title;
+      document.getElementById("final-total-score").textContent = totalScore;
+
+      // Match Report rows
+      document.getElementById("results-breakdown").innerHTML = history.map((h, i) => {
+        const badgeStyle = h.tier === "Miss"
+          ? "background:#7f1d1d;color:#fecaca;"
+          : `background:${TIERS[h.tier].bg};color:${TIERS[h.tier].color};border:1px solid ${TIERS[h.tier].border};`;
+        return `
+          <div class="match-row">
+            <span class="match-q"><strong>Q${i + 1}.</strong> ${h.pick}</span>
+            <span class="mini-badge" style="${badgeStyle}">${h.tier === "Miss" ? "0 pts" : `${h.tier} (+${h.points})`}</span>
+          </div>
+        `;
+      }).join("");
+
+      // Full Answer & Rarity Breakdown Accordion
+      document.getElementById("full-answer-breakdown").innerHTML = QUESTIONS.map((q, i) => {
+        const h = history[i] || {};
+        const pickNorm = normalize(h.pick);
+        const tierGroups = TIER_ORDER.filter(t => t !== "Intercounty").map(t => {
+          const pills = (q.answers[t] || []).map(a => {
+            const isUser = pickNorm && normalize(a.name) === pickNorm;
+            return `<span class="ans-pill ${isUser ? "user-pick" : ""}">${isUser ? "★ " : ""}${a.name}</span>`;
+          }).join("");
+          return `
+            <div class="tier-answers-group">
+              <div class="tier-group-label">${t} (${TIERS[t].points} pts)</div>
+              <div class="answer-pills">${pills}</div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="accordion-item" id="acc-${i}">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(${i})">
+              <span><strong>Q${i + 1}:</strong> ${q.question}</span>
+              <span class="accordion-chevron">▼</span>
+            </button>
+            <div class="accordion-body">
+              <div class="ic-reveal-card">
+                <div class="ic-reveal-label">⭐ Intercounty Answer (100 pts)</div>
+                <div class="ic-reveal-name">${q.intercounty.name}</div>
+                <div class="ic-reveal-fact">${q.intercounty.fact}</div>
+              </div>
+              ${tierGroups}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleAccordion(idx) {
+      sfxClick();
+      document.getElementById(`acc-${idx}`).classList.toggle("open");
+    }
+
+    let allExpanded = false;
+    function toggleAllAccordions() {
+      sfxClick();
+      allExpanded = !allExpanded;
+      document.querySelectorAll(".accordion-item").forEach(el => {
+        el.classList.toggle("open", allExpanded);
+      });
+      document.getElementById("toggle-all-btn").textContent = allExpanded ? "Collapse All" : "Expand All";
+    }
+
+    function shareScore() {
+      sfxClick();
+      const medal = getMedalInfo(totalScore);
+      const emojis = history.map(h => {
+        if (h.points === 100) return "🟨";
+        if (h.points === 80)  return "🟪";
+        if (h.points === 65)  return "🟦";
+        if (h.points === 35)  return "🟩";
+        if (h.points === 15)  return "⬜";
+        return "🟥";
+      }).join("");
+      const text = `Puc & Score — GAA Rarity Quiz (${getCurrentQuizDayId()})\n${medal.symbol} ${medal.title}: ${totalScore}/700\n${emojis}`;
+
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Scorecard copied to clipboard! 📋");
+      } catch {
+        showToast("Ready to share!");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    /* =====================================================================
+       9. INITIALIZATION
+       ===================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      buildJerseyRibbon();
+      const state = getDailyState();
+      if (state && state.completed) {
+        QUESTIONS = state.questionIds.map(id => QUESTION_BANK.find(q => q.id === id)).filter(Boolean);
+        history = state.history || [];
+        totalScore = state.totalScore || 0;
+        showResults(true);
+      }
+    });
+  </script>
+</body>
+</html>
