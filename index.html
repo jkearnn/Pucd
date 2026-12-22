@@ -4,9 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Puc'd — Daily GAA Rarity Quiz</title>
+  <meta name="description" content="Puc'd is a daily GAA rarity quiz. Answer 7 hurling, football, stadium, and club questions before the 30-second shot clock hits zero. Rarer answers score higher!" />
+  <meta property="og:title" content="Puc'd — Daily GAA Rarity Quiz" />
+  <meta property="og:description" content="Test your Irish GAA knowledge across 7 daily questions. Score from Junior B (15) to Intercounty (100) and win the All-Ireland Champ medal!" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Puc'd — Daily GAA Rarity Quiz" />
+  <meta name="twitter:description" content="7 daily GAA questions, 30s per question, rare answers win big. New drop daily at 5:00 PM Irish time." />
   <style>
     /* =====================================================================
-       RESET & BASE TOKENS
+       RESET & DESIGN TOKENS
        ===================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -40,8 +47,7 @@
       font-family: var(--font-sans);
       color: var(--cream);
       background-color: var(--pitch-deep);
-      background-image:
-        radial-gradient(ellipse at 50% 0%, #065f46 0%, #064e3b 45%, #022c22 100%);
+      background-image: radial-gradient(ellipse at 50% 0%, #065f46 0%, #064e3b 45%, #022c22 100%);
       background-attachment: fixed;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -58,7 +64,6 @@
       overflow: hidden;
     }
 
-    /* Subtle mowed-grass stripes */
     .pitch-stripes {
       position: absolute;
       inset: 0;
@@ -71,7 +76,6 @@
       );
     }
 
-    /* Crisp faint white GAA pitch lines */
     .pitch-lines {
       position: absolute;
       inset: 24px;
@@ -131,6 +135,7 @@
       background: rgba(2, 32, 24, 0.94);
       border-bottom: 1px solid rgba(251, 191, 36, 0.28);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       overflow: hidden;
       padding: 6px 0;
     }
@@ -187,7 +192,7 @@
       z-index: 10;
       max-width: 760px;
       margin: 0 auto;
-      padding: 18px 16px 48px;
+      padding: 18px 16px 56px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -230,17 +235,15 @@
     }
 
     .brand-title {
-      font-size: 1.15rem;
+      font-size: 1.25rem;
       font-weight: 900;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       color: var(--cream);
       line-height: 1.1;
     }
-
     .brand-title span {
       color: var(--gold);
     }
-
     .brand-sub {
       font-size: 0.72rem;
       font-weight: 600;
@@ -293,7 +296,7 @@
     }
 
     /* =====================================================================
-       GLASSMORPHIC MAIN CARD
+       GLASSMORPHIC CARDS
        ===================================================================== */
     .glass-card {
       width: 100%;
@@ -363,14 +366,12 @@
       margin: 0 auto 22px;
     }
 
-    /* Tier legend chips */
     .tier-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 8px;
       margin-bottom: 22px;
     }
-
     @media (max-width: 560px) {
       .tier-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -399,28 +400,11 @@
       margin-top: 2px;
     }
 
-    /* Distinct Rarity Tier Colors */
-    .tier-junior-b {
-      background: #334155;
-      border-color: #94a3b8;
-      color: #e2e8f0;
-    }
-    .tier-junior {
-      background: #065f46;
-      border-color: #34d399;
-      color: #d1fae5;
-    }
-    .tier-intermediate {
-      background: #0c4a6e;
-      border-color: #38bdf8;
-      color: #e0f2fe;
-    }
-    .tier-senior {
-      background: #581c87;
-      border-color: #c084fc;
-      color: #f3e8ff;
-    }
-    .tier-intercounty {
+    .tier-junior-b     { background: #334155; border-color: #94a3b8; color: #e2e8f0; }
+    .tier-junior       { background: #065f46; border-color: #34d399; color: #d1fae5; }
+    .tier-intermediate { background: #0c4a6e; border-color: #38bdf8; color: #e0f2fe; }
+    .tier-senior       { background: #581c87; border-color: #c084fc; color: #f3e8ff; }
+    .tier-intercounty  {
       background: linear-gradient(135deg, #78350f, #92400e);
       border-color: #fbbf24;
       color: #fef3c7;
@@ -451,9 +435,7 @@
       box-shadow: 0 12px 30px rgba(251, 191, 36, 0.55);
       filter: brightness(1.04);
     }
-    .btn-primary:active {
-      transform: translateY(0);
-    }
+    .btn-primary:active { transform: translateY(0); }
 
     .btn-secondary {
       display: inline-flex;
@@ -482,6 +464,11 @@
       color: #94a3b8;
       cursor: not-allowed;
       box-shadow: none;
+    }
+    .btn-disabled:hover {
+      transform: none;
+      background: rgba(51, 65, 85, 0.7);
+      border-color: rgba(148, 163, 184, 0.35);
     }
 
     .reset-note {
@@ -512,7 +499,7 @@
     }
 
     /* =====================================================================
-       ACTIVE QUIZ SCREEN & 30-SECOND TIMER BAR
+       ACTIVE QUIZ SCREEN & 30-SECOND SHOT CLOCK
        ===================================================================== */
     .quiz-meta {
       display: flex;
@@ -543,11 +530,7 @@
       color: #6ee7b7;
     }
 
-    /* 30s Timer Bar */
-    .timer-wrap {
-      margin-bottom: 18px;
-    }
-
+    .timer-wrap { margin-bottom: 18px; }
     .timer-header {
       display: flex;
       align-items: center;
@@ -570,7 +553,6 @@
       color: #f87171;
       animation: timerPulse 0.6s ease-in-out infinite;
     }
-
     @keyframes timerPulse {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.12); opacity: 0.75; }
@@ -592,9 +574,7 @@
       background: linear-gradient(90deg, #10b981, #34d399);
       transition: width 0.25s linear, background 0.3s ease;
     }
-    .timer-fill.warn {
-      background: linear-gradient(90deg, #f59e0b, #fbbf24);
-    }
+    .timer-fill.warn { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
     .timer-fill.danger {
       background: linear-gradient(90deg, #dc2626, #f87171);
       box-shadow: 0 0 12px rgba(239, 68, 68, 0.75);
@@ -614,29 +594,33 @@
       align-items: stretch;
     }
     @media (max-width: 520px) {
-      .input-row {
-        flex-direction: column;
-      }
+      .input-row { flex-direction: column; }
     }
 
-    .answer-input {
+    .answer-input, .form-input, .form-select, .form-textarea {
       flex: 1;
-      padding: 14px 16px;
+      padding: 13px 15px;
       border-radius: var(--radius-md);
-      border: 2px solid rgba(251, 191, 36, 0.35);
+      border: 2px solid rgba(251, 191, 36, 0.32);
       background: rgba(2, 32, 24, 0.9);
       color: #ffffff;
-      font-size: 1rem;
+      font-family: inherit;
+      font-size: 0.96rem;
       font-weight: 600;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .answer-input::placeholder {
+    .answer-input::placeholder,
+    .form-input::placeholder,
+    .form-textarea::placeholder {
       color: #94a3b8;
     }
-    .answer-input:focus {
+    .answer-input:focus,
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
       border-color: var(--gold);
-      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2);
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.18);
     }
 
     .submit-btn {
@@ -657,9 +641,12 @@
       box-shadow: 0 8px 22px rgba(251, 191, 36, 0.5);
     }
 
-    /* "Did you mean...?" Suggestion Pill Button */
     .suggestion-wrap {
       margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
       min-height: 28px;
     }
 
@@ -677,13 +664,49 @@
       cursor: pointer;
       transition: background 0.18s, border-style 0.18s, transform 0.15s;
     }
-    .did-you-mean-btn strong {
-      color: var(--gold);
-    }
+    .did-you-mean-btn strong { color: var(--gold); }
     .did-you-mean-btn:hover {
       background: rgba(251, 191, 36, 0.28);
       border-style: solid;
       transform: translateY(-1px);
+    }
+
+    /* AI "Get it Checked!" Button */
+    .check-ai-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(56, 189, 248, 0.75);
+      background: rgba(12, 74, 110, 0.55);
+      color: #e0f2fe;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, transform 0.15s;
+    }
+    .check-ai-btn:hover:not(:disabled) {
+      background: rgba(2, 132, 199, 0.75);
+      border-color: #7dd3fc;
+      transform: translateY(-1px);
+    }
+    .check-ai-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #7dd3fc;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
     .feedback-msg {
@@ -692,6 +715,13 @@
       font-weight: 700;
       color: #fca5a5;
       min-height: 20px;
+      line-height: 1.4;
+    }
+    .feedback-msg.ai-ok {
+      color: #6ee7b7;
+    }
+    .feedback-msg.ai-info {
+      color: #bae6fd;
     }
 
     .quiz-footer-tools {
@@ -730,7 +760,7 @@
     }
 
     /* =====================================================================
-       REVEAL PANEL (BETWEEN QUESTIONS)
+       REVEAL PANEL
        ===================================================================== */
     .reveal-banner {
       border-radius: var(--radius-md);
@@ -754,7 +784,8 @@
     .reveal-answer-echo {
       margin-top: 8px;
       font-size: 0.9rem;
-      opacity: 0.92;
+      opacity: 0.94;
+      line-height: 1.4;
     }
 
     .ladder-title {
@@ -788,15 +819,8 @@
       transform: scale(1.05);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
-    .ladder-step .l-pts {
-      font-size: 1rem;
-      font-weight: 900;
-    }
-    .ladder-step .l-name {
-      font-size: 0.62rem;
-      font-weight: 800;
-      margin-top: 2px;
-    }
+    .ladder-step .l-pts { font-size: 1rem; font-weight: 900; }
+    .ladder-step .l-name { font-size: 0.62rem; font-weight: 800; margin-top: 2px; }
 
     .hidden-ic-box {
       display: flex;
@@ -914,6 +938,7 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .section-box-title {
@@ -944,10 +969,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .match-pick {
-      font-weight: 800;
-      color: #ffffff;
-    }
 
     .mini-badge {
       display: inline-block;
@@ -958,7 +979,6 @@
       white-space: nowrap;
     }
 
-    /* Accordion Cards */
     .accordion-item {
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 12px;
@@ -984,27 +1004,21 @@
       cursor: pointer;
       transition: background 0.18s;
     }
-    .accordion-trigger:hover {
-      background: rgba(255, 255, 255, 0.05);
-    }
+    .accordion-trigger:hover { background: rgba(255, 255, 255, 0.05); }
     .accordion-chevron {
       color: var(--gold);
       font-size: 0.9rem;
       transition: transform 0.2s ease;
       flex-shrink: 0;
     }
-    .accordion-item.open .accordion-chevron {
-      transform: rotate(180deg);
-    }
+    .accordion-item.open .accordion-chevron { transform: rotate(180deg); }
 
     .accordion-body {
       display: none;
       padding: 0 14px 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .accordion-item.open .accordion-body {
-      display: block;
-    }
+    .accordion-item.open .accordion-body { display: block; }
 
     .ic-reveal-card {
       margin: 12px 0 10px;
@@ -1021,22 +1035,10 @@
       letter-spacing: 0.08em;
       color: var(--gold);
     }
-    .ic-reveal-name {
-      font-size: 1rem;
-      font-weight: 900;
-      color: #ffffff;
-      margin-top: 2px;
-    }
-    .ic-reveal-fact {
-      font-size: 0.78rem;
-      color: #fef3c7;
-      margin-top: 3px;
-      line-height: 1.35;
-    }
+    .ic-reveal-name { font-size: 1rem; font-weight: 900; color: #ffffff; margin-top: 2px; }
+    .ic-reveal-fact { font-size: 0.78rem; color: #fef3c7; margin-top: 3px; line-height: 1.35; }
 
-    .tier-answers-group {
-      margin-top: 8px;
-    }
+    .tier-answers-group { margin-top: 8px; }
     .tier-group-label {
       font-size: 0.68rem;
       font-weight: 900;
@@ -1053,9 +1055,7 @@
       overflow-y: auto;
       padding-right: 4px;
     }
-    .answer-pills::-webkit-scrollbar {
-      width: 5px;
-    }
+    .answer-pills::-webkit-scrollbar { width: 5px; }
     .answer-pills::-webkit-scrollbar-thumb {
       background: rgba(251, 191, 36, 0.35);
       border-radius: 999px;
@@ -1075,6 +1075,11 @@
       color: #fef3c7;
       font-weight: 800;
     }
+    .ans-pill.ai-verified {
+      border-color: #38bdf8;
+      background: rgba(12, 74, 110, 0.55);
+      color: #e0f2fe;
+    }
 
     .results-actions {
       display: flex;
@@ -1090,7 +1095,87 @@
       max-width: none;
     }
 
-    /* Toast notification */
+    /* =====================================================================
+       SUGGEST A QUESTION CARD (HOME & LOCKED VIEWS)
+       ===================================================================== */
+    .suggest-card {
+      text-align: left;
+    }
+    .suggest-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .suggest-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .suggest-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .suggest-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 560px) {
+      .suggest-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .field-group label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a7f3d0;
+    }
+    .form-textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+    .suggest-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .saved-drawer {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(2, 32, 24, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+    }
+    .saved-json-pre {
+      margin-top: 8px;
+      max-height: 180px;
+      overflow: auto;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      color: #d1fae5;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 10px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 22px;
@@ -1125,26 +1210,22 @@
       <div class="pitch-line-45-bottom"></div>
       <div class="pitch-circle"></div>
     </div>
-    <!-- Goalposts SVG Left -->
     <svg class="pitch-motif motif-posts-left" viewBox="0 0 160 180" fill="none" stroke="currentColor" stroke-width="5">
       <line x1="30" y1="10" x2="30" y2="175" />
       <line x1="130" y1="10" x2="130" y2="175" />
       <line x1="30" y1="115" x2="130" y2="115" />
       <rect x="30" y="115" width="100" height="60" stroke-width="1.5" stroke-dasharray="6 6" />
     </svg>
-    <!-- Goalposts SVG Right -->
     <svg class="pitch-motif motif-posts-right" viewBox="0 0 160 180" fill="none" stroke="currentColor" stroke-width="5">
       <line x1="30" y1="10" x2="30" y2="175" />
       <line x1="130" y1="10" x2="130" y2="175" />
       <line x1="30" y1="115" x2="130" y2="115" />
     </svg>
-    <!-- Sliotar Motif -->
     <svg class="pitch-motif motif-sliotar" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
       <circle cx="50" cy="50" r="42" />
       <path d="M22 25 C45 45, 55 55, 78 75" stroke-dasharray="5 4" />
       <path d="M78 25 C55 45, 45 55, 22 75" stroke-dasharray="5 4" />
     </svg>
-    <!-- Gaelic Football Motif -->
     <svg class="pitch-motif motif-football" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5">
       <circle cx="50" cy="50" r="42" />
       <path d="M10 50 H90 M50 10 V90" />
@@ -1153,44 +1234,44 @@
   </div>
 
   <!-- Scrolling 32-County Mini-Jersey Ribbon -->
-  <div class="jersey-ribbon-wrap" aria-label="32 Irish County GAA Jerseys">
+  <nav class="jersey-ribbon-wrap" aria-label="32 Irish County GAA Jerseys">
     <div id="jersey-track" class="jersey-track"></div>
-  </div>
+  </nav>
 
   <main class="app-shell">
-    <!-- Top Bar -->
+    <!-- Top Header -->
     <header class="top-bar">
-      <button type="button" class="brand" onclick="goHome()">
+      <button type="button" class="brand" onclick="goHome()" aria-label="Puc'd Home">
         <div class="brand-icon" aria-hidden="true">☘</div>
         <div>
-          <div class="brand-title">Puc'd</div>
+          <div class="brand-title">Puc<span>'d</span></div>
           <div class="brand-sub">Daily GAA Rarity Quiz</div>
         </div>
       </button>
 
       <div class="top-actions">
-        <div id="score-pill" class="score-pill">
-          <span>🏆</span>
+        <div id="score-pill" class="score-pill" aria-live="polite">
+          <span aria-hidden="true">🏆</span>
           <span id="header-score">0</span>
           <span style="opacity:0.75;font-size:0.72rem;">pts</span>
         </div>
-        <button type="button" id="sound-btn" class="icon-btn" onclick="toggleSound()">
-          <span id="sound-icon">🔊</span>
+        <button type="button" id="sound-btn" class="icon-btn" onclick="toggleSound()" aria-pressed="true">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
           <span id="sound-label">SFX On</span>
         </button>
       </div>
     </header>
 
     <!-- ===================== 1. START SCREEN ===================== -->
-    <section id="screen-start" class="glass-card intro-center">
+    <section id="screen-start" class="glass-card intro-center" aria-label="Welcome to Puc'd">
       <div class="eyebrow">☘ 7 Daily Questions • 30s Per Question</div>
       <h1 class="hero-title">How Rare Is Your <span class="gold-text">GAA Knowledge</span>?</h1>
       <p class="hero-desc">
-        Name a valid answer for each of the 7 daily GAA questions before the 30-second clock hits zero.
+        Name a valid answer for each of the 7 daily GAA questions before the 30-second shot clock hits zero.
         The rarer your pick, the higher your score — chase the elusive <strong>100-point Intercounty</strong> answer on every question!
       </p>
 
-      <div class="tier-grid">
+      <div class="tier-grid" aria-label="Rarity score tiers">
         <div class="tier-chip tier-junior-b">
           <div class="pts">15</div>
           <div class="lbl">Junior B</div>
@@ -1215,12 +1296,12 @@
 
       <button type="button" id="start-btn" class="btn-primary" onclick="startGame()">
         <span>Throw In — Play Today's Quiz</span>
-        <span>→</span>
+        <span aria-hidden="true">→</span>
       </button>
 
       <div>
         <div class="reset-note">
-          <span>🕔</span>
+          <span aria-hidden="true">🕔</span>
           <span>Once per day • New 7 questions daily at 5:00 PM Irish Time</span>
         </div>
       </div>
@@ -1235,8 +1316,7 @@
     </section>
 
     <!-- ===================== 2. ACTIVE QUIZ SCREEN ===================== -->
-    <section id="screen-quiz" class="glass-card hidden">
-      <!-- Question Entry View -->
+    <section id="screen-quiz" class="glass-card hidden" aria-label="Active quiz">
       <div id="quiz-input-view">
         <div class="quiz-meta">
           <div id="q-progress-label" class="q-progress-label">Question 1 of 7</div>
@@ -1247,9 +1327,9 @@
         <div class="timer-wrap">
           <div class="timer-header">
             <span>⏱ Shot Clock (Unlimited guesses)</span>
-            <span id="timer-readout" class="timer-readout">30s</span>
+            <span id="timer-readout" class="timer-readout" aria-live="off">30s</span>
           </div>
-          <div class="timer-track">
+          <div class="timer-track" role="progressbar" aria-label="Question timer" aria-valuemin="0" aria-valuemax="30" aria-valuenow="30" id="timer-progressbar">
             <div id="timer-fill" class="timer-fill"></div>
           </div>
         </div>
@@ -1266,17 +1346,18 @@
               autocomplete="off"
               autocapitalize="words"
               spellcheck="false"
+              aria-label="Your answer"
             />
-            <button type="submit" class="submit-btn">Strike It ⚡</button>
+            <button type="submit" id="strike-btn" class="submit-btn">Strike It ⚡</button>
           </div>
         </form>
 
-        <!-- "Did you mean '<answer>'?" clickable button -->
+        <!-- "Did you mean...?" & AI "Get it Checked!" controls -->
         <div id="suggestion-wrap" class="suggestion-wrap"></div>
-        <div id="feedback-msg" class="feedback-msg"></div>
+        <div id="feedback-msg" class="feedback-msg" aria-live="polite"></div>
 
         <div class="quiz-footer-tools">
-          <button type="button" class="hint-btn" onclick="toggleHint()">💡 Show Hint</button>
+          <button type="button" id="hint-toggle-btn" class="hint-btn" aria-expanded="false" aria-controls="hint-box" onclick="toggleHint()">💡 Show Hint</button>
           <span style="font-size:0.75rem;color:var(--muted);">Typos forgiven • Fadas optional</span>
         </div>
         <div id="hint-box" class="hint-box hidden"></div>
@@ -1293,9 +1374,9 @@
         <div class="ladder-title">Rarity Ladder</div>
         <div id="rarity-ladder" class="rarity-ladder"></div>
 
-        <!-- Intercounty answer strictly hidden until full-time -->
+        <!-- Intercounty answer hidden until full-time -->
         <div id="hidden-ic-box" class="hidden-ic-box">
-          <div class="hidden-ic-icon">?</div>
+          <div class="hidden-ic-icon" aria-hidden="true">?</div>
           <div>
             <div class="hidden-ic-title">Intercounty Answer (100 pts)</div>
             <div id="hidden-ic-msg" class="hidden-ic-text">
@@ -1306,21 +1387,21 @@
 
         <button type="button" id="next-btn" class="btn-primary" style="max-width:none;" onclick="nextQuestion()">
           <span id="next-btn-text">Next Question</span>
-          <span>→</span>
+          <span aria-hidden="true">→</span>
         </button>
       </div>
     </section>
 
     <!-- ===================== 3. FINAL RESULTS / LOCKED SCREEN ===================== -->
-    <section id="screen-results" class="glass-card intro-center hidden">
+    <section id="screen-results" class="glass-card intro-center hidden" aria-label="Quiz results">
       <div class="eyebrow">🏁 Full-Time Whistle</div>
 
       <div class="countdown-banner">
         <div class="countdown-label">🔒 Today's quiz complete! Next 7 questions in:</div>
-        <div id="countdown-timer" class="countdown-clock">00:00:00</div>
+        <div id="countdown-timer" class="countdown-clock" aria-live="off">00:00:00</div>
       </div>
 
-      <div id="final-medal-icon" class="medal-badge-circle">🥇</div>
+      <div id="final-medal-icon" class="medal-badge-circle" aria-hidden="true">🥇</div>
       <h2 id="final-medal-title" class="final-medal-title">All-Ireland Champ</h2>
       <div class="final-score-line">
         Final Score: <strong id="final-total-score">0</strong> / 700
@@ -1357,52 +1438,117 @@
         </button>
       </div>
     </section>
+
+    <!-- ===================== 4. SUGGEST A QUESTION CARD (HOME & LOCKED) ===================== -->
+    <section id="suggest-card" class="glass-card suggest-card" aria-label="Suggest a GAA question">
+      <div class="suggest-header">
+        <div>
+          <h2 class="suggest-title">💡 Suggest a Question for Puc'd</h2>
+          <p class="suggest-sub">Have a great GAA trivia angle? Save it below to grow the daily question bank.</p>
+        </div>
+        <button type="button" id="toggle-saved-btn" class="hint-btn" aria-expanded="false" aria-controls="saved-drawer" onclick="toggleSavedSuggestions()">
+          View Saved (<span id="saved-count">0</span>)
+        </button>
+      </div>
+
+      <form id="suggest-form" onsubmit="handleSuggestionSubmit(event)">
+        <div class="field-group">
+          <label for="sug-question">Question *</label>
+          <input type="text" id="sug-question" class="form-input" placeholder="e.g. Name a player who won an All-Ireland Minor and Senior medal..." required />
+        </div>
+
+        <div class="suggest-form-grid">
+          <div class="field-group">
+            <label for="sug-category">Category</label>
+            <select id="sug-category" class="form-select">
+              <option value="Hurling">Hurling</option>
+              <option value="Football">Football</option>
+              <option value="Club GAA">Club GAA</option>
+              <option value="Stadiums">Stadiums</option>
+              <option value="Managers">Managers</option>
+              <option value="History">History</option>
+              <option value="Camogie">Camogie</option>
+              <option value="LGFA">LGFA</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="sug-ic">Intercounty (100 pt) Idea</label>
+            <input type="text" id="sug-ic" class="form-input" placeholder="One super-rare valid answer..." />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="sug-hint">Optional Hint</label>
+          <input type="text" id="sug-hint" class="form-input" placeholder="A helpful nudge without spoiling the 100-pt pick..." />
+        </div>
+
+        <div class="field-group">
+          <label for="sug-answers">Suggested Valid Answers (comma-separated)</label>
+          <textarea id="sug-answers" class="form-textarea" placeholder="e.g. Henry Shefflin, Joe Canning, Tony Kelly..."></textarea>
+        </div>
+
+        <div class="suggest-actions">
+          <button type="submit" class="btn-secondary" style="background:linear-gradient(135deg,#047857,#065f46);border-color:rgba(251,191,36,0.45);">
+            ➕ Save Question Suggestion
+          </button>
+          <span id="suggest-feedback" style="font-size:0.8rem;font-weight:700;color:#6ee7b7;" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <div id="saved-drawer" class="saved-drawer hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:0.74rem;font-weight:900;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);">Saved Suggestions JSON</span>
+          <button type="button" class="hint-btn" onclick="copySavedSuggestions()">📋 Copy JSON</button>
+        </div>
+        <pre id="saved-json-pre" class="saved-json-pre">[]</pre>
+      </div>
+    </section>
   </main>
 
-  <div id="toast" class="toast">Copied to clipboard!</div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied to clipboard!</div>
 
   <script>
     /* =====================================================================
-       1. ALL 32 IRISH COUNTIES (Mini-Jersey SVG Ribbon)
+       1. ALL 32 IRISH COUNTIES (Mini-Jersey SVG Marquee Ribbon)
        ===================================================================== */
     const COUNTIES_32 = [
-      { code: "ANT", name: "Antrim", p: "#facc15", s: "#ffffff" },
-      { code: "ARM", name: "Armagh", p: "#f97316", s: "#ffffff" },
-      { code: "CAR", name: "Carlow", p: "#dc2626", s: "#16a34a" },
-      { code: "CAV", name: "Cavan", p: "#2563eb", s: "#ffffff" },
-      { code: "CLA", name: "Clare", p: "#facc15", s: "#1d4ed8" },
-      { code: "COR", name: "Cork", p: "#dc2626", s: "#ffffff" },
-      { code: "DER", name: "Derry", p: "#dc2626", s: "#ffffff" },
-      { code: "DON", name: "Donegal", p: "#16a34a", s: "#facc15" },
-      { code: "DOW", name: "Down", p: "#dc2626", s: "#111827" },
-      { code: "DUB", name: "Dublin", p: "#38bdf8", s: "#1e3a8a" },
+      { code: "ANT", name: "Antrim",    p: "#facc15", s: "#ffffff" },
+      { code: "ARM", name: "Armagh",    p: "#f97316", s: "#ffffff" },
+      { code: "CAR", name: "Carlow",    p: "#dc2626", s: "#16a34a" },
+      { code: "CAV", name: "Cavan",     p: "#2563eb", s: "#ffffff" },
+      { code: "CLA", name: "Clare",     p: "#facc15", s: "#1d4ed8" },
+      { code: "COR", name: "Cork",      p: "#dc2626", s: "#ffffff" },
+      { code: "DER", name: "Derry",     p: "#dc2626", s: "#ffffff" },
+      { code: "DON", name: "Donegal",   p: "#16a34a", s: "#facc15" },
+      { code: "DOW", name: "Down",      p: "#dc2626", s: "#111827" },
+      { code: "DUB", name: "Dublin",    p: "#38bdf8", s: "#1e3a8a" },
       { code: "FER", name: "Fermanagh", p: "#15803d", s: "#ffffff" },
-      { code: "GAL", name: "Galway", p: "#7f1d1d", s: "#ffffff" },
-      { code: "KER", name: "Kerry", p: "#15803d", s: "#facc15" },
-      { code: "KID", name: "Kildare", p: "#f8fafc", s: "#94a3b8" },
-      { code: "KIL", name: "Kilkenny", p: "#111827", s: "#f59e0b" },
-      { code: "LAO", name: "Laois", p: "#1d4ed8", s: "#f8fafc" },
-      { code: "LEI", name: "Leitrim", p: "#16a34a", s: "#facc15" },
-      { code: "LIM", name: "Limerick", p: "#15803d", s: "#f8fafc" },
-      { code: "LON", name: "Longford", p: "#1d4ed8", s: "#facc15" },
-      { code: "LOU", name: "Louth", p: "#dc2626", s: "#f8fafc" },
-      { code: "MAY", name: "Mayo", p: "#16a34a", s: "#dc2626" },
-      { code: "MEA", name: "Meath", p: "#15803d", s: "#facc15" },
-      { code: "MON", name: "Monaghan", p: "#f8fafc", s: "#2563eb" },
-      { code: "OFF", name: "Offaly", p: "#16a34a", s: "#facc15" },
+      { code: "GAL", name: "Galway",    p: "#7f1d1d", s: "#ffffff" },
+      { code: "KER", name: "Kerry",     p: "#15803d", s: "#facc15" },
+      { code: "KID", name: "Kildare",   p: "#f8fafc", s: "#94a3b8" },
+      { code: "KIL", name: "Kilkenny",  p: "#111827", s: "#f59e0b" },
+      { code: "LAO", name: "Laois",     p: "#1d4ed8", s: "#f8fafc" },
+      { code: "LEI", name: "Leitrim",   p: "#16a34a", s: "#facc15" },
+      { code: "LIM", name: "Limerick",  p: "#15803d", s: "#f8fafc" },
+      { code: "LON", name: "Longford",  p: "#1d4ed8", s: "#facc15" },
+      { code: "LOU", name: "Louth",     p: "#dc2626", s: "#f8fafc" },
+      { code: "MAY", name: "Mayo",      p: "#16a34a", s: "#dc2626" },
+      { code: "MEA", name: "Meath",     p: "#15803d", s: "#facc15" },
+      { code: "MON", name: "Monaghan",  p: "#f8fafc", s: "#2563eb" },
+      { code: "OFF", name: "Offaly",    p: "#16a34a", s: "#facc15" },
       { code: "ROS", name: "Roscommon", p: "#facc15", s: "#1d4ed8" },
-      { code: "SLI", name: "Sligo", p: "#111827", s: "#f8fafc" },
+      { code: "SLI", name: "Sligo",     p: "#111827", s: "#f8fafc" },
       { code: "TIP", name: "Tipperary", p: "#1d4ed8", s: "#facc15" },
-      { code: "TYR", name: "Tyrone", p: "#f8fafc", s: "#dc2626" },
+      { code: "TYR", name: "Tyrone",    p: "#f8fafc", s: "#dc2626" },
       { code: "WAT", name: "Waterford", p: "#f8fafc", s: "#1d4ed8" },
       { code: "WES", name: "Westmeath", p: "#7f1d1d", s: "#f8fafc" },
-      { code: "WEX", name: "Wexford", p: "#7e22ce", s: "#facc15" },
-      { code: "WIC", name: "Wicklow", p: "#1d4ed8", s: "#facc15" }
+      { code: "WEX", name: "Wexford",   p: "#7e22ce", s: "#facc15" },
+      { code: "WIC", name: "Wicklow",   p: "#1d4ed8", s: "#facc15" }
     ];
 
     function buildJerseyRibbon() {
       const track = document.getElementById("jersey-track");
-      const items = [...COUNTIES_32, ...COUNTIES_32]; // duplicate for seamless loop
+      const items = [...COUNTIES_32, ...COUNTIES_32];
       track.innerHTML = items.map(c => `
         <div class="jersey-item" title="${c.name}">
           <svg viewBox="0 0 36 32" aria-hidden="true">
@@ -1429,8 +1575,9 @@
     };
 
     /* =====================================================================
-       3. 35 UNIQUE NON-REPEATING GAA QUESTIONS
-          Strictly ONE Intercounty (100 pt) answer per question!
+       3. CLEANED 35-QUESTION BANK (q01–q35)
+          - No duplicate "Cuala" entries in q07 (kept strictly in Junior B)
+          - Colliding single-surname aliases removed
        ===================================================================== */
     const QUESTION_BANK = [
       {
@@ -1449,17 +1596,17 @@
             { name: "TJ Reid", aliases: ["t.j. reid", "reid"] },
             { name: "Seamus Callanan", aliases: ["callanan"] },
             { name: "Aaron Gillane", aliases: ["gillane"] },
-            { name: "Kyle Hayes", aliases: ["hayes"] },
-            { name: "Brian Horgan", aliases: ["horgan"] },
+            { name: "Kyle Hayes", aliases: ["kyle hayes"] },
+            { name: "Brian Horgan", aliases: ["brian horgan"] },
             { name: "Patrick Horgan", aliases: ["hoggie", "patrick horgan"] },
-            { name: "Tony Kelly", aliases: ["kelly"] },
+            { name: "Tony Kelly", aliases: ["tony kelly"] },
             { name: "Eoin Kelly", aliases: ["eoin kelly"] }
           ],
           "Junior": [
-            { name: "John McGrath", aliases: ["mcgrath"] },
+            { name: "John McGrath", aliases: ["john mcgrath"] },
             { name: "Richie Power", aliases: ["power"] },
             { name: "Eddie Brennan", aliases: ["brennan"] },
-            { name: "Walter Walsh", aliases: ["walsh"] },
+            { name: "Walter Walsh", aliases: ["walter walsh"] },
             { name: "Peter Casey", aliases: ["casey"] },
             { name: "John O'Dwyer", aliases: ["bubbles", "john odwyer"] },
             { name: "Richie Hogan", aliases: ["hogan"] },
@@ -1467,22 +1614,22 @@
             { name: "Martin Comerford", aliases: ["comerford"] },
             { name: "Eoin Larkin", aliases: ["larkin"] },
             { name: "Seamus Flanagan", aliases: ["flanagan"] },
-            { name: "Graeme Mulcahy", aliases: ["mulcahy"] },
-            { name: "Conor Cooney", aliases: ["cooney"] },
+            { name: "Graeme Mulcahy", aliases: ["graeme mulcahy"] },
+            { name: "Conor Cooney", aliases: ["conor cooney"] },
             { name: "Aidan McCormack", aliases: ["mccormack"] },
             { name: "Robbie O'Flynn", aliases: ["oflynn"] },
-            { name: "Brian Hayes", aliases: ["hayes"] },
+            { name: "Brian Hayes", aliases: ["brian hayes"] },
             { name: "Shane Barrett", aliases: ["barrett"] },
-            { name: "Aidan McCarthy", aliases: ["mccarthy"] },
+            { name: "Aidan McCarthy", aliases: ["aidan mccarthy"] },
             { name: "Mark Rodgers", aliases: ["rodgers"] }
           ],
           "Intermediate": [
             { name: "David Burke", aliases: ["burke"] },
-            { name: "Damien Hayes", aliases: ["hayes"] },
+            { name: "Damien Hayes", aliases: ["damien hayes"] },
             { name: "Kevin Hennessy", aliases: ["hennessy"] },
-            { name: "Tomás Mulcahy", aliases: ["tomas mulcahy", "mulcahy"] },
+            { name: "Tomás Mulcahy", aliases: ["tomas mulcahy"] },
             { name: "Noel Lane", aliases: ["lane"] },
-            { name: "Colin Fennelly", aliases: ["fennelly"] },
+            { name: "Colin Fennelly", aliases: ["colin fennelly"] },
             { name: "Kieran Joyce", aliases: ["joyce"] },
             { name: "Charlie Carter", aliases: ["carter"] },
             { name: "Jimmy Cooney", aliases: ["jimmy cooney"] },
@@ -1628,11 +1775,11 @@
             { name: "Liam Sheedy", aliases: ["sheedy"] }
           ],
           "Intermediate": [
-            { name: "Pete McGrath", aliases: ["mcgrath"] },
+            { name: "Pete McGrath", aliases: ["pete mcgrath"] },
             { name: "John O'Mahony", aliases: ["john omahony"] },
             { name: "Donal O'Grady", aliases: ["ogrady"] },
             { name: "Pat Gilroy", aliases: ["gilroy"] },
-            { name: "Ollie Walsh", aliases: ["walsh"] },
+            { name: "Ollie Walsh", aliases: ["ollie walsh"] },
             { name: "John Mullane", aliases: ["mullane"] },
             { name: "Michael Ryan", aliases: ["ryan"] },
             { name: "Pádraig Harrington", aliases: ["harrington"] },
@@ -1641,7 +1788,7 @@
           "Senior": [
             { name: "Dr. Eamonn O'Sullivan", aliases: ["eamonn osullivan"] },
             { name: "Seán Murphy", aliases: ["sean murphy"] },
-            { name: "Jim Barry", aliases: ["barry"] },
+            { name: "Jim Barry", aliases: ["jim barry"] },
             { name: "Canon Michael O'Brien", aliases: ["canon obrien"] },
             { name: "Phil Grimes", aliases: ["grimes"] },
             { name: "Paddy O'Brien", aliases: ["paddy obrien"] },
@@ -1659,25 +1806,25 @@
         intercounty: { name: "John Conlon", fact: "Clare's powerhouse centre-back earned All-Star honours in the 2020s and anchored their 2024 triumph." },
         answers: {
           "Junior B": [
-            { name: "David Clifford", aliases: ["clifford"] },
+            { name: "David Clifford", aliases: ["david clifford"] },
             { name: "Aaron Gillane", aliases: ["gillane"] },
             { name: "Cian Lynch", aliases: ["lynch"] },
-            { name: "Kyle Hayes", aliases: ["hayes"] },
+            { name: "Kyle Hayes", aliases: ["kyle hayes"] },
             { name: "Con O'Callaghan", aliases: ["ocallaghan"] },
             { name: "TJ Reid", aliases: ["tj reid", "reid"] },
-            { name: "Tony Kelly", aliases: ["kelly"] },
+            { name: "Tony Kelly", aliases: ["tony kelly"] },
             { name: "Shane O'Donnell", aliases: ["shane odonnell"] },
             { name: "Seán O'Shea", aliases: ["sean oshea"] },
             { name: "Brian Fenton", aliases: ["fenton"] }
           ],
           "Junior": [
-            { name: "Paudie Clifford", aliases: ["paudie"] },
+            { name: "Paudie Clifford", aliases: ["paudie", "paudie clifford"] },
             { name: "Diarmaid Byrnes", aliases: ["byrnes"] },
             { name: "Gearóid Hegarty", aliases: ["hegarty"] },
             { name: "Nickie Quaid", aliases: ["quaid"] },
             { name: "Darragh Fitzgibbon", aliases: ["fitzgibbon"] },
             { name: "Rian O'Neill", aliases: ["rian oneill"] },
-            { name: "Shane Walsh", aliases: ["walsh"] },
+            { name: "Shane Walsh", aliases: ["shane walsh"] },
             { name: "Conor Glass", aliases: ["glass"] },
             { name: "Patrick Horgan", aliases: ["horgan", "hoggie"] },
             { name: "Seán Finn", aliases: ["finn"] },
@@ -1685,7 +1832,7 @@
             { name: "Barry Nash", aliases: ["nash"] },
             { name: "Eoin Murphy", aliases: ["murphy"] },
             { name: "Huw Lawlor", aliases: ["lawlor"] },
-            { name: "Tom Morrissey", aliases: ["morrissey"] }
+            { name: "Tom Morrissey", aliases: ["tom morrissey"] }
           ],
           "Intermediate": [
             { name: "Declan Hannon", aliases: ["hannon"] },
@@ -1696,7 +1843,7 @@
             { name: "Barry McCambridge", aliases: ["mccambridge"] },
             { name: "Aidan Forker", aliases: ["forker"] },
             { name: "Rory Grugan", aliases: ["grugan"] },
-            { name: "Ben Conroy", aliases: ["conroy"] },
+            { name: "Ben Conroy", aliases: ["ben conroy"] },
             { name: "Paul Conroy", aliases: ["paul conroy"] },
             { name: "Damien Comer", aliases: ["comer"] },
             { name: "Liam Silke", aliases: ["silke"] },
@@ -1706,7 +1853,7 @@
             { name: "Adam Hogan", aliases: ["hogan"] },
             { name: "Robert Downey", aliases: ["downey"] },
             { name: "Shane Barrett", aliases: ["barrett"] },
-            { name: "Brian Hayes", aliases: ["hayes"] }
+            { name: "Brian Hayes", aliases: ["brian hayes"] }
           ],
           "Senior": [
             { name: "Dan Morrissey", aliases: ["dan morrissey"] },
@@ -1719,7 +1866,7 @@
             { name: "Eoin Cody", aliases: ["cody"] },
             { name: "Cathal Mannion", aliases: ["mannion"] },
             { name: "Rory O'Connor", aliases: ["oconnor"] },
-            { name: "Liam Ryan", aliases: ["ryan"] },
+            { name: "Liam Ryan", aliases: ["liam ryan"] },
             { name: "Stephen Bennett", aliases: ["bennett"] },
             { name: "Jason Foley", aliases: ["foley"] },
             { name: "Tadhg Morley", aliases: ["morley"] },
@@ -1786,7 +1933,6 @@
             { name: "Ballinderry", aliases: [] },
             { name: "Lavey", aliases: [] },
             { name: "Castleblayney Faughs", aliases: ["faughs"] },
-            { name: "Cuala", aliases: [] },
             { name: "Kiltormer", aliases: [] },
             { name: "Sixmilebridge", aliases: ["the bridge"] },
             { name: "Cushendall", aliases: ["ruairi og"] },
@@ -1815,9 +1961,7 @@
             { name: "Gracefield", aliases: [] },
             { name: "Castlebar Mitchels", aliases: ["mitchels"] },
             { name: "Slaughtneil", aliases: [] },
-            { name: "Cuala", aliases: [] },
             { name: "Errigal Ciarán", aliases: ["errigal ciaran"] },
-            { name: "Cuala", aliases: [] },
             { name: "Kilcormac-Killoughey", aliases: [] },
             { name: "Dicksboro", aliases: [] }
           ],
@@ -1831,7 +1975,7 @@
         intercounty: { name: "Ray Cummins", fact: "Cork's Ray Cummins won All-Ireland Senior medals and All-Stars in both hurling and football!" },
         answers: {
           "Junior B": [
-            { name: "Teddy McCarthy", aliases: ["teddy mac", "mccarthy"] },
+            { name: "Teddy McCarthy", aliases: ["teddy mac", "teddy mccarthy"] },
             { name: "Jimmy Barry-Murphy", aliases: ["jbm"] },
             { name: "Con O'Callaghan", aliases: ["ocallaghan"] },
             { name: "Briege Corkery", aliases: ["corkery"] },
@@ -1839,9 +1983,9 @@
             { name: "Seán Óg Ó hAilpín", aliases: ["sean og", "o hailpin"] }
           ],
           "Junior": [
-            { name: "Eoin Cadogan", aliases: ["cadogan"] },
+            { name: "Eoin Cadogan", aliases: ["eoin cadogan"] },
             { name: "Aidan Walsh", aliases: ["walsh"] },
-            { name: "Alan Kerins", aliases: ["kerins"] },
+            { name: "Alan Kerins", aliases: ["alan kerins"] },
             { name: "Podge Collins", aliases: ["collins"] },
             { name: "Denis Bastick", aliases: ["bastick"] },
             { name: "Shane Ryan", aliases: ["ryan"] },
@@ -1878,7 +2022,7 @@
             { name: "Paddy Kelly", aliases: ["kelly"] },
             { name: "Aonghus Callanan", aliases: ["callanan"] },
             { name: "Eoin Larkin", aliases: ["larkin"] },
-            { name: "Diarmuid Connolly", aliases: ["connolly"] }
+            { name: "Diarmuid Connolly", aliases: ["diarmuid connolly"] }
           ],
           "Intercounty": [{ name: "Ray Cummins", aliases: ["cummins"] }]
         }
@@ -1891,7 +2035,7 @@
         answers: {
           "Junior B": [
             { name: "Declan Hannon", aliases: ["hannon"] },
-            { name: "Tony Kelly", aliases: ["kelly"] },
+            { name: "Tony Kelly", aliases: ["tony kelly"] },
             { name: "Henry Shefflin", aliases: ["shefflin"] },
             { name: "David Burke", aliases: ["burke"] },
             { name: "Seamus Callanan", aliases: ["callanan"] },
@@ -1899,16 +2043,16 @@
             { name: "Anthony Daly", aliases: ["daly"] }
           ],
           "Junior": [
-            { name: "Eoin Kelly", aliases: ["kelly"] },
+            { name: "Eoin Kelly", aliases: ["eoin kelly"] },
             { name: "Seán Óg Ó hAilpín", aliases: ["sean og"] },
             { name: "Eoin Larkin", aliases: ["larkin"] },
-            { name: "Lester Ryan", aliases: ["ryan"] },
+            { name: "Lester Ryan", aliases: ["lester ryan"] },
             { name: "Mark Landers", aliases: ["landers"] },
             { name: "Patrick Donnellan", aliases: ["donnellan"] },
             { name: "Brendan Maher", aliases: ["maher"] },
             { name: "Ben O'Connor", aliases: ["ben oconnor"] },
             { name: "Brian Lohan", aliases: ["lohan"] },
-            { name: "Colin Fennelly", aliases: ["fennelly"] },
+            { name: "Colin Fennelly", aliases: ["colin fennelly"] },
             { name: "Jackie Tyrrell", aliases: ["tyrrell"] }
           ],
           "Intermediate": [
@@ -1917,7 +2061,7 @@
             { name: "Conor Hayes", aliases: ["hayes"] },
             { name: "Shane O'Neill", aliases: ["oneill"] },
             { name: "Joey Holden", aliases: ["holden"] },
-            { name: "Cha Fitzpatrick", aliases: ["fitzpatrick"] },
+            { name: "Cha Fitzpatrick", aliases: ["cha fitzpatrick"] },
             { name: "Brian Hogan", aliases: ["hogan"] },
             { name: "TJ Reid", aliases: ["reid"] },
             { name: "Andy Comerford", aliases: ["comerford"] },
@@ -1940,7 +2084,7 @@
             { name: "Eamonn Grimes", aliases: ["grimes"] },
             { name: "Nickey Rackard", aliases: ["rackard"] },
             { name: "Liam Fennelly", aliases: ["liam fennelly"] },
-            { name: "Billy Fitzpatrick", aliases: ["fitzpatrick"] },
+            { name: "Billy Fitzpatrick", aliases: ["billy fitzpatrick"] },
             { name: "Noel Skehan", aliases: ["skehan"] }
           ],
           "Intercounty": [{ name: "Martin Storey", aliases: ["storey"] }]
@@ -1976,7 +2120,7 @@
           "Intermediate": [
             { name: "Seamus Moynihan", aliases: ["moynihan"] },
             { name: "Dara Ó Cinnéide", aliases: ["dara o cinneide"] },
-            { name: "Tommy Lyons", aliases: ["lyons"] },
+            { name: "Tommy Lyons", aliases: ["tommy lyons"] },
             { name: "John Redmond", aliases: ["redmond"] },
             { name: "Mick Lyons", aliases: ["mick lyons"] },
             { name: "Joe Cassells", aliases: ["cassells"] },
@@ -1991,7 +2135,7 @@
           "Senior": [
             { name: "Ambrose O'Donovan", aliases: ["odonovan"] },
             { name: "Páidí Ó Sé", aliases: ["paidi"] },
-            { name: "Og Moran", aliases: ["moran"] },
+            { name: "Og Moran", aliases: ["og moran"] },
             { name: "Denis 'Ogie' Moran", aliases: ["ogie moran"] },
             { name: "Mikey Sheehy", aliases: ["sheehy"] },
             { name: "Jimmy Keaveney", aliases: ["keaveney"] },
@@ -2104,8 +2248,8 @@
         answers: {
           "Junior B": [
             { name: "Stephen Cluxton", aliases: ["cluxton"] },
-            { name: "Nickie Quaid", aliases: ["quaid"] },
-            { name: "Eoin Murphy", aliases: ["murphy"] },
+            { name: "Nickie Quaid", aliases: ["nickie quaid"] },
+            { name: "Eoin Murphy", aliases: ["eoin murphy"] },
             { name: "Davy Fitzgerald", aliases: ["davy fitz"] },
             { name: "Brendan Cummins", aliases: ["cummins"] },
             { name: "Niall Morgan", aliases: ["morgan"] }
@@ -2123,8 +2267,8 @@
             { name: "Shaun Patton", aliases: ["patton"] }
           ],
           "Intermediate": [
-            { name: "Darren Gleeson", aliases: ["gleeson"] },
-            { name: "Brian Hogan", aliases: ["hogan"] },
+            { name: "Darren Gleeson", aliases: ["darren gleeson"] },
+            { name: "Brian Hogan", aliases: ["brian hogan"] },
             { name: "Rhys Shelly", aliases: ["shelly"] },
             { name: "Mark Fanning", aliases: ["fanning"] },
             { name: "PJ Ryan", aliases: ["pj ryan"] },
@@ -2172,7 +2316,7 @@
             { name: "Con O'Callaghan", aliases: ["ocallaghan"] },
             { name: "David Clifford", aliases: ["clifford"] },
             { name: "Colm Cooper", aliases: ["gooch", "cooper"] },
-            { name: "Bernard Brogan", aliases: ["brogan"] },
+            { name: "Bernard Brogan", aliases: ["bernard brogan"] },
             { name: "Paul Mannion", aliases: ["mannion"] },
             { name: "Michael Murphy", aliases: ["murphy"] },
             { name: "Kieran Donaghy", aliases: ["donaghy"] },
@@ -2281,7 +2425,7 @@
             { name: "Henry Shefflin", aliases: ["shefflin"] },
             { name: "Aaron Gillane", aliases: ["gillane"] },
             { name: "TJ Reid", aliases: ["tj reid"] },
-            { name: "Tony Kelly", aliases: ["kelly"] },
+            { name: "Tony Kelly", aliases: ["tony kelly"] },
             { name: "Shane O'Donnell", aliases: ["odonnell"] },
             { name: "Joe Canning", aliases: ["canning"] }
           ],
@@ -2291,15 +2435,15 @@
             { name: "Kyle Hayes", aliases: ["hayes"] },
             { name: "Seamus Callanan", aliases: ["callanan"] },
             { name: "Richie Hogan", aliases: ["hogan"] },
-            { name: "DJ Carey", aliases: ["carey"] },
+            { name: "DJ Carey", aliases: ["dj carey"] },
             { name: "Lar Corbett", aliases: ["corbett"] },
             { name: "Eoin Kelly", aliases: ["eoin kelly"] }
           ],
           "Intermediate": [
-            { name: "JJ Delaney", aliases: ["delaney"] },
-            { name: "Tommy Walsh", aliases: ["walsh"] },
+            { name: "JJ Delaney", aliases: ["jj delaney"] },
+            { name: "Tommy Walsh", aliases: ["tommy walsh"] },
             { name: "Dan Shanahan", aliases: ["shanahan"] },
-            { name: "Michael Fennelly", aliases: ["fennelly"] },
+            { name: "Michael Fennelly", aliases: ["michael fennelly"] },
             { name: "Eoin Larkin", aliases: ["larkin"] },
             { name: "Jerry O'Connor", aliases: ["jerry oconnor"] },
             { name: "Seán Óg Ó hAilpín", aliases: ["sean og"] },
@@ -2317,7 +2461,7 @@
             { name: "Eddie Keher", aliases: ["keher"] },
             { name: "Pat Henderson", aliases: ["henderson"] },
             { name: "Tony Doran", aliases: ["doran"] },
-            { name: "Pat Delaney", aliases: ["delaney"] },
+            { name: "Pat Delaney", aliases: ["pat delaney"] },
             { name: "Liam Fennelly", aliases: ["liam fennelly"] },
             { name: "Tommy Quaid", aliases: ["quaid"] },
             { name: "Gary Kirby", aliases: ["kirby"] },
@@ -2349,7 +2493,7 @@
             { name: "Kieran Donaghy", aliases: ["donaghy"] },
             { name: "Andy Moran", aliases: ["moran"] },
             { name: "Lee Keegan", aliases: ["keegan"] },
-            { name: "Bernard Brogan", aliases: ["brogan"] },
+            { name: "Bernard Brogan", aliases: ["bernard brogan"] },
             { name: "Seán Cavanagh", aliases: ["cavanagh"] },
             { name: "Kieran McGeeney", aliases: ["mcgeeney"] },
             { name: "Paul Conroy", aliases: ["conroy"] }
@@ -2361,7 +2505,7 @@
             { name: "Alan Brogan", aliases: ["alan brogan"] },
             { name: "Paul Galvin", aliases: ["galvin"] },
             { name: "Marc Ó Sé", aliases: ["marc o se"] },
-            { name: "Stephen O'Neill", aliases: ["oneill"] },
+            { name: "Stephen O'Neill", aliases: ["stephen oneill"] },
             { name: "Tomás Ó Sé", aliases: ["tomas o se"] },
             { name: "Peter Canavan", aliases: ["canavan"] },
             { name: "Seamus Moynihan", aliases: ["moynihan"] },
@@ -2453,17 +2597,17 @@
             { name: "Joe Canning", aliases: ["canning"] },
             { name: "Aaron Gillane", aliases: ["gillane"] },
             { name: "Henry Shefflin", aliases: ["shefflin"] },
-            { name: "Tony Kelly", aliases: ["kelly"] }
+            { name: "Tony Kelly", aliases: ["tony kelly"] }
           ],
           "Junior": [
-            { name: "Eoin Kelly", aliases: ["kelly"] },
+            { name: "Eoin Kelly", aliases: ["eoin kelly"] },
             { name: "Diarmaid Byrnes", aliases: ["byrnes"] },
             { name: "Jason Forde", aliases: ["forde"] },
             { name: "Shane Dowling", aliases: ["dowling"] },
             { name: "Lee Chin", aliases: ["chin"] },
             { name: "Donal Burke", aliases: ["burke"] },
             { name: "Stephen Bennett", aliases: ["bennett"] },
-            { name: "Aidan McCarthy", aliases: ["mccarthy"] },
+            { name: "Aidan McCarthy", aliases: ["aidan mccarthy"] },
             { name: "Evan Niland", aliases: ["niland"] }
           ],
           "Intermediate": [
@@ -2471,16 +2615,16 @@
             { name: "Paul Ryan", aliases: ["ryan"] },
             { name: "Ben O'Connor", aliases: ["ben oconnor"] },
             { name: "Seamus Callanan", aliases: ["callanan"] },
-            { name: "Conor Cooney", aliases: ["cooney"] },
+            { name: "Conor Cooney", aliases: ["conor cooney"] },
             { name: "Rory O'Connor", aliases: ["oconnor"] },
-            { name: "Paul Flynn", aliases: ["flynn"] },
-            { name: "Shane Dooley", aliases: ["dooley"] },
+            { name: "Paul Flynn", aliases: ["paul flynn"] },
+            { name: "Shane Dooley", aliases: ["shane dooley"] },
             { name: "Pauric Mahony", aliases: ["mahony"] },
             { name: "Joe Deane", aliases: ["deane"] },
             { name: "Eoin Larkin", aliases: ["larkin"] },
             { name: "Neil McManus", aliases: ["mcmanus"] },
             { name: "Martin Kavanagh", aliases: ["kavanagh"] },
-            { name: "Eoghan Cahill", aliases: ["cahill"] }
+            { name: "Eoghan Cahill", aliases: ["eoghan cahill"] }
           ],
           "Senior": [
             { name: "Anthony Nash", aliases: ["nash"] },
@@ -2490,11 +2634,11 @@
             { name: "Tomás Mulcahy", aliases: ["mulcahy"] },
             { name: "Gary Kirby", aliases: ["kirby"] },
             { name: "Johnny Dooley", aliases: ["johnny dooley"] },
-            { name: "Liam Cahill", aliases: ["cahill"] },
+            { name: "Liam Cahill", aliases: ["liam cahill"] },
             { name: "Tommy Dunne", aliases: ["dunne"] },
             { name: "Jamesie O'Connor", aliases: ["jamesie"] },
             { name: "Liam McGrath", aliases: ["mcgrath"] },
-            { name: "Charlie McCarthy", aliases: ["mccarthy"] },
+            { name: "Charlie McCarthy", aliases: ["charlie mccarthy"] },
             { name: "Tony Doran", aliases: ["doran"] },
             { name: "Joe Cooney", aliases: ["joe cooney"] },
             { name: "Billy Fitzpatrick", aliases: ["fitzpatrick"] }
@@ -2518,7 +2662,7 @@
           ],
           "Junior": [
             { name: "Bryan Sheehan", aliases: ["sheehan"] },
-            { name: "Shane Walsh", aliases: ["walsh"] },
+            { name: "Shane Walsh", aliases: ["shane walsh"] },
             { name: "Darren McCurry", aliases: ["mccurry"] },
             { name: "Conor McManus", aliases: ["mcmanus"] },
             { name: "Rian O'Neill", aliases: ["rian oneill"] },
@@ -2532,7 +2676,7 @@
             { name: "Oisín McConville", aliases: ["mcconville"] },
             { name: "Bernard Brogan", aliases: ["brogan"] },
             { name: "Daniel Goulding", aliases: ["goulding"] },
-            { name: "Donncha O'Connor", aliases: ["oconnor"] },
+            { name: "Donncha O'Connor", aliases: ["donncha oconnor"] },
             { name: "Brian Hurley", aliases: ["hurley"] },
             { name: "Steven Sherlock", aliases: ["sherlock"] },
             { name: "Rory Grugan", aliases: ["grugan"] },
@@ -2547,7 +2691,7 @@
           "Senior": [
             { name: "Maurice Fitzgerald", aliases: ["fitzgerald"] },
             { name: "Peter Canavan", aliases: ["canavan"] },
-            { name: "Stephen O'Neill", aliases: ["oneill"] },
+            { name: "Stephen O'Neill", aliases: ["stephen oneill"] },
             { name: "Charlie Redmond", aliases: ["redmond"] },
             { name: "Tommy Dowd", aliases: ["dowd"] },
             { name: "Trevor Giles", aliases: ["giles"] },
@@ -2658,7 +2802,6 @@
             { name: "St Oliver Plunkett's", aliases: ["plunketts"] },
             { name: "St Anne's", aliases: ["st annes"] },
             { name: "O'Tooles", aliases: ["otooles"] },
-            { name: "Kilmacud", aliases: [] },
             { name: "Naomh Olaf", aliases: [] }
           ],
           "Senior": [
@@ -2810,7 +2953,7 @@
             { name: "Ciarán Whelan", aliases: ["whelan"] },
             { name: "Lee Keegan", aliases: ["keegan"] },
             { name: "Oisín McConville", aliases: ["mcconville"] },
-            { name: "Paul Flynn", aliases: ["flynn"] },
+            { name: "Paul Flynn", aliases: ["paul flynn"] },
             { name: "Jacqui Hurley", aliases: ["hurley"] },
             { name: "Evanne Ní Chuilinn", aliases: ["evanne"] },
             { name: "Shane Dowling", aliases: ["dowling"] }
@@ -2821,12 +2964,12 @@
             { name: "Eddie Brennan", aliases: ["brennan"] },
             { name: "Ger Loughnane", aliases: ["loughnane"] },
             { name: "Babs Keating", aliases: ["keating"] },
-            { name: "Tommy Walsh", aliases: ["walsh"] },
+            { name: "Tommy Walsh", aliases: ["tommy walsh"] },
             { name: "Joe Canning", aliases: ["canning"] },
             { name: "Brian Corcoran", aliases: ["corcoran"] },
             { name: "Owen Mulligan", aliases: ["mulligan"] },
             { name: "Philly McMahon", aliases: ["mcmahon"] },
-            { name: "Bernard Flynn", aliases: ["flynn"] },
+            { name: "Bernard Flynn", aliases: ["bernard flynn"] },
             { name: "Kevin McStay", aliases: ["mcstay"] },
             { name: "Enda McGinley", aliases: ["mcginley"] },
             { name: "John Fogarty", aliases: ["fogarty"] }
@@ -2863,10 +3006,76 @@
     ];
 
     /* =====================================================================
-       4. DAILY 5:00 PM IRISH TIME (Europe/Dublin) RESET & STORAGE
+       4. DECOUPLED ANSWER PATCHES & DEDUPLICATION HELPER
        ===================================================================== */
-    const STORAGE_KEY_USED = "puc_score_used_qids_v2";
+    const STORAGE_KEY_VERIFIED_PATCHES = "pucd_verified_patches";
+    const STORAGE_KEY_SUGGESTIONS = "pucd_suggested_questions";
+    const STORAGE_KEY_COOLDOWN = "pucd_cooldown_map_v1";
     const STORAGE_KEY_DAILY = "puc_score_daily_state_v2";
+    const COOLDOWN_DAYS = 180;
+
+    // Manually patch additional answers/aliases without editing core QUESTION_BANK
+    const ANSWER_PATCHES = {
+      // Example:
+      // q01: { "Intermediate": [{ name: "Example Player", aliases: ["example"] }] }
+    };
+
+    function getVerifiedPatches() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_VERIFIED_PATCHES) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveVerifiedPatch(qId, tier, entry) {
+      const patches = getVerifiedPatches();
+      if (!patches[qId]) patches[qId] = {};
+      if (!patches[qId][tier]) patches[qId][tier] = [];
+      const key = normalize(entry.name);
+      if (!patches[qId][tier].some(e => normalize(e.name) === key)) {
+        patches[qId][tier].push({ ...entry, aiVerified: true });
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY_VERIFIED_PATCHES, JSON.stringify(patches));
+      } catch {}
+    }
+
+    function dedupeAndNormalizeBank(bank, staticPatches = {}, runtimePatches = {}) {
+      return bank.map(q => {
+        const seen = new Set();
+        const mergedAnswers = {};
+        const sPatch = staticPatches[q.id] || {};
+        const rPatch = runtimePatches[q.id] || {};
+
+        TIER_ORDER.forEach(tier => {
+          const baseList = (q.answers && q.answers[tier]) ? q.answers[tier] : [];
+          const patchList = sPatch[tier] || [];
+          const verifiedList = rPatch[tier] || [];
+          mergedAnswers[tier] = [];
+
+          [...baseList, ...patchList, ...verifiedList].forEach(entry => {
+            const key = normalize(entry.name);
+            if (key && !seen.has(key)) {
+              seen.add(key);
+              mergedAnswers[tier].push(entry);
+            }
+          });
+        });
+
+        return { ...q, answers: mergedAnswers };
+      });
+    }
+
+    let ACTIVE_QUESTIONS = dedupeAndNormalizeBank(QUESTION_BANK, ANSWER_PATCHES, getVerifiedPatches());
+
+    function refreshActiveQuestions() {
+      ACTIVE_QUESTIONS = dedupeAndNormalizeBank(QUESTION_BANK, ANSWER_PATCHES, getVerifiedPatches());
+    }
+
+    /* =====================================================================
+       5. DAILY 5:00 PM IRISH TIME (Europe/Dublin) & 180-DAY COOLDOWN
+       ===================================================================== */
     let countdownInterval = null;
     let questionTimerInterval = null;
     let timeLeft = 30;
@@ -2926,12 +3135,13 @@
       countdownInterval = setInterval(tick, 1000);
     }
 
-    function getUsedIds() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY_USED) || "[]"); } catch { return []; }
+    function getCooldownMap() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY_COOLDOWN) || "{}"); } catch { return {}; }
     }
-    function saveUsedIds(ids) {
-      try { localStorage.setItem(STORAGE_KEY_USED, JSON.stringify([...new Set(ids)])); } catch {}
+    function saveCooldownMap(map) {
+      try { localStorage.setItem(STORAGE_KEY_COOLDOWN, JSON.stringify(map)); } catch {}
     }
+
     function getDailyState() {
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY_DAILY) || "null");
@@ -2943,27 +3153,44 @@
     }
 
     function getOrCreateTodaysQuestions() {
+      refreshActiveQuestions();
       const existing = getDailyState();
       if (existing && Array.isArray(existing.questionIds) && existing.questionIds.length === 7) {
-        return existing.questionIds.map(id => QUESTION_BANK.find(q => q.id === id)).filter(Boolean);
+        return existing.questionIds.map(id => ACTIVE_QUESTIONS.find(q => q.id === id)).filter(Boolean);
       }
-      let used = getUsedIds();
-      let available = QUESTION_BANK.filter(q => !used.includes(q.id));
-      if (available.length < 7) { used = []; available = [...QUESTION_BANK]; }
+
+      const nowMs = Date.now();
+      const cooldownMs = COOLDOWN_DAYS * 24 * 60 * 60 * 1000;
+      const cooldownMap = getCooldownMap();
+
+      // Eligible if never played or outside 180-day cooldown
+      let eligible = ACTIVE_QUESTIONS.filter(q => {
+        const lastPlayed = cooldownMap[q.id];
+        return !lastPlayed || (nowMs - lastPlayed) >= cooldownMs;
+      });
+
+      // Fallback to least-recently-played if fewer than 7 remain eligible
+      if (eligible.length < 7) {
+        eligible = [...ACTIVE_QUESTIONS].sort((a, b) => (cooldownMap[a.id] || 0) - (cooldownMap[b.id] || 0));
+      }
 
       const dayId = getCurrentQuizDayId();
       let seed = dayId.split("").reduce((acc, ch) => acc + ch.charCodeAt(0) * 31, 0);
       const rand = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-      const picked = [...available].sort(() => rand() - 0.5).slice(0, 7);
-      const qIds = picked.map(q => q.id);
 
-      saveUsedIds([...used, ...qIds]);
+      const picked = eligible.length <= 7
+        ? eligible.slice(0, 7)
+        : [...eligible].sort(() => rand() - 0.5).slice(0, 7);
+
+      const qIds = picked.map(q => q.id);
+      qIds.forEach(id => { cooldownMap[id] = nowMs; });
+      saveCooldownMap(cooldownMap);
       saveDailyState({ dayId, completed: false, questionIds: qIds, history: [], totalScore: 0 });
       return picked;
     }
 
     /* =====================================================================
-       5. WEB AUDIO API SOUND EFFECTS
+       6. WEB AUDIO API SOUND EFFECTS
        ===================================================================== */
     let soundEnabled = true;
     let audioCtx = null;
@@ -3003,17 +3230,18 @@
       soundEnabled = !soundEnabled;
       document.getElementById("sound-icon").textContent = soundEnabled ? "🔊" : "🔇";
       document.getElementById("sound-label").textContent = soundEnabled ? "SFX On" : "SFX Off";
+      document.getElementById("sound-btn").setAttribute("aria-pressed", String(soundEnabled));
     }
 
     /* =====================================================================
-       6. NORMALIZATION & LENIENT LEVENSHTEIN MATCHER
+       7. NORMALIZATION & LENIENT LEVENSHTEIN MATCHER
        ===================================================================== */
     function normalize(str) {
       return String(str || "")
         .toLowerCase()
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "") // strip fadas/accents
-        .replace(/[^a-z0-9\s]/g, "")     // strip punctuation
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, "")
         .replace(/\s+/g, " ")
         .trim();
     }
@@ -3052,12 +3280,10 @@
               return { type: "match", tier, name: item.name, points: TIERS[tier].points };
             }
             const dist = levenshtein(input, cand);
-            // Very lenient direct match for tiny 1-char typo on longer words
             const lenMax = Math.max(input.length, cand.length);
             if (lenMax >= 6 && dist === 1) {
               return { type: "match", tier, name: item.name, points: TIERS[tier].points };
             }
-            // Track closest candidate for "Did you mean...?" pill button
             if (dist < bestDist) {
               bestDist = dist;
               bestSuggestion = { name: item.name, dist, lenMax };
@@ -3066,7 +3292,6 @@
         }
       }
 
-      // Offer "Did you mean" if reasonably close
       if (bestSuggestion) {
         const threshold = bestSuggestion.lenMax <= 5 ? 2 : Math.max(3, Math.floor(bestSuggestion.lenMax * 0.42));
         if (bestSuggestion.dist <= threshold) {
@@ -3077,7 +3302,124 @@
     }
 
     /* =====================================================================
-       7. GAME STATE & SCREEN FLOW
+       8. IN-APP AI FACT-CHECKER ("Get it Checked!") VIA GEMINI API
+       ===================================================================== */
+    async function verifyAnswerWithAI(disputedRaw, btnEl) {
+      const q = QUESTIONS[currentQIndex];
+      const fb = document.getElementById("feedback-msg");
+      const sugWrap = document.getElementById("suggestion-wrap");
+      const originalHtml = btnEl.innerHTML;
+
+      btnEl.disabled = true;
+      btnEl.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>Checking with AI...</span>`;
+      fb.className = "feedback-msg ai-info";
+      fb.textContent = `Verifying "${disputedRaw}" for this GAA question...`;
+
+      const systemPrompt =
+        "You are an expert Irish GAA fact-checker and quiz adjudicator for Puc'd. " +
+        "Decide strictly whether the user's disputed answer is factually correct for the given GAA question. " +
+        "If correct, assign the single most fitting rarity tier based on prominence/media coverage: " +
+        "'Junior B' (very famous/obvious), 'Junior' (well known), 'Intermediate' (moderately known), or 'Senior' (obscure/rare). " +
+        "Only assign 'Intercounty' if it exactly matches the existing hidden 100-pt answer or is extraordinarily obscure. " +
+        "Return JSON strictly matching the schema.";
+
+      const userPrompt =
+        `Question: "${q.question}"\n` +
+        `User's disputed answer: "${disputedRaw}"\n` +
+        `Is this factually correct and eligible? Reply with structured JSON.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              correct: { type: "BOOLEAN" },
+              canonicalName: { type: "STRING" },
+              tier: {
+                type: "STRING",
+                enum: ["Junior B", "Junior", "Intermediate", "Senior", "Intercounty"]
+              },
+              reason: { type: "STRING" }
+            },
+            required: ["correct", "canonicalName", "tier", "reason"]
+          }
+        }
+      };
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      let parsed = null;
+      const delays = [1000, 2000, 4000];
+
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error("Empty response");
+          parsed = JSON.parse(text);
+          break;
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+          }
+        }
+      }
+
+      btnEl.disabled = false;
+      btnEl.innerHTML = originalHtml;
+
+      if (!parsed) {
+        fb.className = "feedback-msg";
+        fb.textContent = "Couldn't reach the AI adjudicator right now. Keep guessing before time runs out!";
+        return;
+      }
+
+      if (parsed.correct) {
+        stopQuestionTimer();
+        sfxCorrect();
+        const assignedTier = TIER_ORDER.includes(parsed.tier) ? parsed.tier : "Intermediate";
+        const canonical = (parsed.canonicalName || disputedRaw).trim();
+        const points = TIERS[assignedTier].points;
+
+        // 1. Save persistently & update live ACTIVE_QUESTIONS
+        saveVerifiedPatch(q.id, assignedTier, { name: canonical, aliases: [disputedRaw] });
+        refreshActiveQuestions();
+        QUESTIONS[currentQIndex] = ACTIVE_QUESTIONS.find(item => item.id === q.id) || q;
+
+        // 2. Award points & update score immediately
+        totalScore += points;
+        updateHeaderScore();
+        history.push({
+          qId: q.id,
+          question: q.question,
+          pick: canonical,
+          tier: assignedTier,
+          points,
+          aiVerified: true
+        });
+
+        fb.className = "feedback-msg ai-ok";
+        sugWrap.innerHTML = "";
+        showReveal(assignedTier, canonical, points, false, `AI Verified: ${parsed.reason}`);
+      } else {
+        sfxWrong();
+        fb.className = "feedback-msg";
+        fb.textContent = `❌ Not accepted: ${parsed.reason}`;
+      }
+    }
+
+    /* =====================================================================
+       9. GAME STATE & SCREEN FLOW
        ===================================================================== */
     let QUESTIONS = [];
     let currentQIndex = 0;
@@ -3088,6 +3430,9 @@
       ["screen-start", "screen-quiz", "screen-results"].forEach(s => {
         document.getElementById(s).classList.toggle("hidden", s !== id);
       });
+      // Keep Suggest a Question card visible on home & results/locked views
+      const suggestCard = document.getElementById("suggest-card");
+      suggestCard.classList.toggle("hidden", id === "screen-quiz");
     }
 
     function stopQuestionTimer() {
@@ -3113,9 +3458,11 @@
     function updateTimerUI() {
       const fill = document.getElementById("timer-fill");
       const readout = document.getElementById("timer-readout");
+      const bar = document.getElementById("timer-progressbar");
       const pct = Math.max(0, (timeLeft / QUESTION_DURATION) * 100);
       fill.style.width = `${pct}%`;
       readout.textContent = `${Math.max(0, timeLeft)}s`;
+      bar.setAttribute("aria-valuenow", String(Math.max(0, timeLeft)));
 
       fill.classList.remove("warn", "danger");
       readout.classList.remove("warn", "danger");
@@ -3143,7 +3490,8 @@
       sfxClick();
       const state = getDailyState();
       if (state && state.completed) {
-        QUESTIONS = state.questionIds.map(id => QUESTION_BANK.find(q => q.id === id)).filter(Boolean);
+        refreshActiveQuestions();
+        QUESTIONS = state.questionIds.map(id => ACTIVE_QUESTIONS.find(q => q.id === id)).filter(Boolean);
         history = state.history || [];
         totalScore = state.totalScore || 0;
         showResults(true);
@@ -3172,10 +3520,13 @@
       document.getElementById("question-text").textContent = q.question;
       document.getElementById("answer-input").value = "";
       document.getElementById("suggestion-wrap").innerHTML = "";
-      document.getElementById("feedback-msg").textContent = "";
+      const fb = document.getElementById("feedback-msg");
+      fb.className = "feedback-msg";
+      fb.textContent = "";
       const hintBox = document.getElementById("hint-box");
       hintBox.textContent = q.hint;
       hintBox.classList.add("hidden");
+      document.getElementById("hint-toggle-btn").setAttribute("aria-expanded", "false");
 
       startQuestionTimer();
       setTimeout(() => document.getElementById("answer-input").focus(), 60);
@@ -3183,7 +3534,9 @@
 
     function toggleHint() {
       sfxClick();
-      document.getElementById("hint-box").classList.toggle("hidden");
+      const box = document.getElementById("hint-box");
+      const hidden = box.classList.toggle("hidden");
+      document.getElementById("hint-toggle-btn").setAttribute("aria-expanded", String(!hidden));
     }
 
     function applySuggestion(ansName) {
@@ -3191,7 +3544,9 @@
       const input = document.getElementById("answer-input");
       input.value = ansName;
       document.getElementById("suggestion-wrap").innerHTML = "";
-      document.getElementById("feedback-msg").textContent = "";
+      const fb = document.getElementById("feedback-msg");
+      fb.className = "feedback-msg";
+      fb.textContent = "";
       input.focus();
     }
 
@@ -3202,6 +3557,7 @@
       const sugWrap = document.getElementById("suggestion-wrap");
       const fb = document.getElementById("feedback-msg");
       sugWrap.innerHTML = "";
+      fb.className = "feedback-msg";
       fb.textContent = "";
 
       if (!raw) {
@@ -3219,20 +3575,28 @@
         updateHeaderScore();
         history.push({ qId: q.id, question: q.question, pick: res.name, tier: res.tier, points: res.points });
         showReveal(res.tier, res.name, res.points, false);
-      } else if (res.type === "suggestion") {
-        sfxWrong();
-        const safeName = res.suggestion.replace(/'/g, "\\'");
-        fb.textContent = "Not quite — check the spelling or tap below:";
-        sugWrap.innerHTML = `
-          <button type="button" class="did-you-mean-btn" onclick="applySuggestion('${safeName}')">
-            <span>Did you mean</span>
-            <strong>'${res.suggestion}'</strong>?
-          </button>
-        `;
       } else {
         sfxWrong();
-        fb.textContent = "Not on our list! Keep guessing before time runs out.";
-        inputEl.select();
+        // Build optional "Did you mean...?" pill
+        if (res.type === "suggestion") {
+          fb.textContent = "Not quite — check the spelling or have AI verify it:";
+          const dymBtn = document.createElement("button");
+          dymBtn.type = "button";
+          dymBtn.className = "did-you-mean-btn";
+          dymBtn.innerHTML = `<span>Did you mean</span> <strong>'${res.suggestion.replace(/</g, "&lt;")}'</strong>?`;
+          dymBtn.addEventListener("click", () => applySuggestion(res.suggestion));
+          sugWrap.appendChild(dymBtn);
+        } else {
+          fb.textContent = "Not on our list! Keep guessing or tap below if you think it's right:";
+        }
+
+        // Always add in-app AI "Get it Checked!" button on incorrect answers
+        const aiBtn = document.createElement("button");
+        aiBtn.type = "button";
+        aiBtn.className = "check-ai-btn";
+        aiBtn.innerHTML = `<span>🤖 Get it Checked!</span>`;
+        aiBtn.addEventListener("click", () => verifyAnswerWithAI(raw, aiBtn));
+        sugWrap.appendChild(aiBtn);
       }
     }
 
@@ -3243,7 +3607,7 @@
       showReveal("Miss", null, 0, true);
     }
 
-    function showReveal(tier, matchedName, points, timedOut) {
+    function showReveal(tier, matchedName, points, timedOut, extraNote = "") {
       document.getElementById("quiz-input-view").classList.add("hidden");
       document.getElementById("quiz-reveal-view").classList.remove("hidden");
 
@@ -3255,6 +3619,7 @@
       if (tier === "Miss") {
         banner.style.background = "rgba(127, 29, 29, 0.55)";
         banner.style.borderColor = "#f87171";
+        banner.style.color = "#fef2f2";
         ptsEl.textContent = "0 pts";
         nameEl.textContent = timedOut ? "Time's Up!" : "No Score";
         echoEl.textContent = "Unlucky — shake it off and go again on the next question!";
@@ -3265,10 +3630,9 @@
         banner.style.color = tm.color;
         ptsEl.textContent = `+${points}`;
         nameEl.textContent = `${tier} Answer!`;
-        echoEl.textContent = `Matched: ${matchedName}`;
+        echoEl.textContent = extraNote ? `Matched: ${matchedName} • ${extraNote}` : `Matched: ${matchedName}`;
       }
 
-      // Build rarity ladder
       document.getElementById("rarity-ladder").innerHTML = TIER_ORDER.map(t => {
         const tm = TIERS[t];
         const active = t === tier;
@@ -3280,7 +3644,6 @@
         `;
       }).join("");
 
-      // Strictly hide Intercounty answer unless player guessed it themselves
       const icBox = document.getElementById("hidden-ic-box");
       const icMsg = document.getElementById("hidden-ic-msg");
       if (tier === "Intercounty") {
@@ -3313,18 +3676,19 @@
     }
 
     /* =====================================================================
-       8. RESULTS, MEDALS, FULL ANSWER ACCORDION & SHARE
+       10. RESULTS, MEDALS, FULL ANSWER ACCORDION & SHARE
        ===================================================================== */
     function getMedalInfo(score) {
-      if (score >= 450) return { title: "All-Ireland Champ", symbol: "🏆", bg: "linear-gradient(135deg,#fbbf24,#d97706)" };
-      if (score >= 350) return { title: "Senior Medal",      symbol: "🥇", bg: "linear-gradient(135deg,#c084fc,#6b21a8)" };
-      if (score >= 250) return { title: "Intermediate Medal",symbol: "🥈", bg: "linear-gradient(135deg,#38bdf8,#0369a1)" };
-      if (score >= 150) return { title: "Junior Medal",      symbol: "🥉", bg: "linear-gradient(135deg,#34d399,#047857)" };
-      return                   { title: "Junior B Medal",    symbol: "🏅", bg: "linear-gradient(135deg,#94a3b8,#334155)" };
+      if (score >= 450) return { title: "All-Ireland Champ",  symbol: "🏆", bg: "linear-gradient(135deg,#fbbf24,#d97706)" };
+      if (score >= 350) return { title: "Senior Medal",       symbol: "🥇", bg: "linear-gradient(135deg,#c084fc,#6b21a8)" };
+      if (score >= 250) return { title: "Intermediate Medal", symbol: "🥈", bg: "linear-gradient(135deg,#38bdf8,#0369a1)" };
+      if (score >= 150) return { title: "Junior Medal",       symbol: "🥉", bg: "linear-gradient(135deg,#34d399,#047857)" };
+      return                   { title: "Junior B Medal",     symbol: "🏅", bg: "linear-gradient(135deg,#94a3b8,#334155)" };
     }
 
     function showResults(isReload = false) {
       stopQuestionTimer();
+      refreshActiveQuestions();
       if (!isReload) sfxFanfare();
       showScreen("screen-results");
       updateHeaderScore();
@@ -3338,27 +3702,30 @@
       document.getElementById("final-medal-title").textContent = medal.title;
       document.getElementById("final-total-score").textContent = totalScore;
 
-      // Match Report rows
+      // Match Report
       document.getElementById("results-breakdown").innerHTML = history.map((h, i) => {
         const badgeStyle = h.tier === "Miss"
           ? "background:#7f1d1d;color:#fecaca;"
           : `background:${TIERS[h.tier].bg};color:${TIERS[h.tier].color};border:1px solid ${TIERS[h.tier].border};`;
+        const aiTag = h.aiVerified ? " 🤖" : "";
         return `
           <div class="match-row">
-            <span class="match-q"><strong>Q${i + 1}.</strong> ${h.pick}</span>
+            <span class="match-q"><strong>Q${i + 1}.</strong> ${h.pick}${aiTag}</span>
             <span class="mini-badge" style="${badgeStyle}">${h.tier === "Miss" ? "0 pts" : `${h.tier} (+${h.points})`}</span>
           </div>
         `;
       }).join("");
 
       // Full Answer & Rarity Breakdown Accordion
-      document.getElementById("full-answer-breakdown").innerHTML = QUESTIONS.map((q, i) => {
+      document.getElementById("full-answer-breakdown").innerHTML = QUESTIONS.map((qRaw, i) => {
+        const q = ACTIVE_QUESTIONS.find(x => x.id === qRaw.id) || qRaw;
         const h = history[i] || {};
         const pickNorm = normalize(h.pick);
         const tierGroups = TIER_ORDER.filter(t => t !== "Intercounty").map(t => {
           const pills = (q.answers[t] || []).map(a => {
             const isUser = pickNorm && normalize(a.name) === pickNorm;
-            return `<span class="ans-pill ${isUser ? "user-pick" : ""}">${isUser ? "★ " : ""}${a.name}</span>`;
+            const aiClass = a.aiVerified ? "ai-verified" : "";
+            return `<span class="ans-pill ${isUser ? "user-pick" : ""} ${aiClass}">${isUser ? "★ " : ""}${a.name}${a.aiVerified ? " 🤖" : ""}</span>`;
           }).join("");
           return `
             <div class="tier-answers-group">
@@ -3370,11 +3737,11 @@
 
         return `
           <div class="accordion-item" id="acc-${i}">
-            <button type="button" class="accordion-trigger" onclick="toggleAccordion(${i})">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-body-${i}" onclick="toggleAccordion(${i})">
               <span><strong>Q${i + 1}:</strong> ${q.question}</span>
-              <span class="accordion-chevron">▼</span>
+              <span class="accordion-chevron" aria-hidden="true">▼</span>
             </button>
-            <div class="accordion-body">
+            <div class="accordion-body" id="acc-body-${i}">
               <div class="ic-reveal-card">
                 <div class="ic-reveal-label">⭐ Intercounty Answer (100 pts)</div>
                 <div class="ic-reveal-name">${q.intercounty.name}</div>
@@ -3389,7 +3756,9 @@
 
     function toggleAccordion(idx) {
       sfxClick();
-      document.getElementById(`acc-${idx}`).classList.toggle("open");
+      const item = document.getElementById(`acc-${idx}`);
+      const isOpen = item.classList.toggle("open");
+      item.querySelector(".accordion-trigger").setAttribute("aria-expanded", String(isOpen));
     }
 
     let allExpanded = false;
@@ -3398,6 +3767,7 @@
       allExpanded = !allExpanded;
       document.querySelectorAll(".accordion-item").forEach(el => {
         el.classList.toggle("open", allExpanded);
+        el.querySelector(".accordion-trigger").setAttribute("aria-expanded", String(allExpanded));
       });
       document.getElementById("toggle-all-btn").textContent = allExpanded ? "Collapse All" : "Expand All";
     }
@@ -3413,17 +3783,22 @@
         if (h.points === 15)  return "⬜";
         return "🟥";
       }).join("");
-      const text = `Puc & Score — GAA Rarity Quiz (${getCurrentQuizDayId()})\n${medal.symbol} ${medal.title}: ${totalScore}/700\n${emojis}`;
+      const text = `Puc'd — Daily GAA Rarity Quiz (${getCurrentQuizDayId()})\n${medal.symbol} ${medal.title}: ${totalScore}/700\n${emojis}`;
+      copyTextToClipboard(text, "Scorecard copied to clipboard! 📋");
+    }
 
+    function copyTextToClipboard(text, toastMsg) {
       const ta = document.createElement("textarea");
       ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
       try {
         document.execCommand("copy");
-        showToast("Scorecard copied to clipboard! 📋");
+        showToast(toastMsg);
       } catch {
-        showToast("Ready to share!");
+        showToast("Unable to copy — please copy manually.");
       }
       document.body.removeChild(ta);
     }
@@ -3432,17 +3807,76 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2500);
+      setTimeout(() => t.classList.remove("show"), 2600);
     }
 
     /* =====================================================================
-       9. INITIALIZATION
+       11. SUGGEST A QUESTION (localStorage + View Saved / Copy JSON)
+       ===================================================================== */
+    function getSavedSuggestions() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY_SUGGESTIONS) || "[]"); } catch { return []; }
+    }
+
+    function updateSavedSuggestionsUI() {
+      const list = getSavedSuggestions();
+      document.getElementById("saved-count").textContent = list.length;
+      document.getElementById("saved-json-pre").textContent = JSON.stringify(list, null, 2);
+    }
+
+    function handleSuggestionSubmit(e) {
+      e.preventDefault();
+      sfxClick();
+      const qText = document.getElementById("sug-question").value.trim();
+      const cat = document.getElementById("sug-category").value;
+      const ic = document.getElementById("sug-ic").value.trim();
+      const hint = document.getElementById("sug-hint").value.trim();
+      const answersRaw = document.getElementById("sug-answers").value.trim();
+      const fb = document.getElementById("suggest-feedback");
+
+      if (!qText) return;
+
+      const list = getSavedSuggestions();
+      list.push({
+        suggestedAt: new Date().toISOString(),
+        category: cat,
+        question: qText,
+        hint: hint || undefined,
+        intercountyIdea: ic || undefined,
+        suggestedAnswers: answersRaw ? answersRaw.split(",").map(s => s.trim()).filter(Boolean) : []
+      });
+
+      try { localStorage.setItem(STORAGE_KEY_SUGGESTIONS, JSON.stringify(list)); } catch {}
+      document.getElementById("suggest-form").reset();
+      updateSavedSuggestionsUI();
+      fb.textContent = "Saved! Tap 'View Saved' to copy JSON.";
+      showToast("Question suggestion saved! 💡");
+      setTimeout(() => { fb.textContent = ""; }, 4000);
+    }
+
+    function toggleSavedSuggestions() {
+      sfxClick();
+      const drawer = document.getElementById("saved-drawer");
+      const hidden = drawer.classList.toggle("hidden");
+      document.getElementById("toggle-saved-btn").setAttribute("aria-expanded", String(!hidden));
+      updateSavedSuggestionsUI();
+    }
+
+    function copySavedSuggestions() {
+      sfxClick();
+      const json = JSON.stringify(getSavedSuggestions(), null, 2);
+      copyTextToClipboard(json, "Suggestions JSON copied! 📋");
+    }
+
+    /* =====================================================================
+       12. INITIALIZATION
        ===================================================================== */
     window.addEventListener("DOMContentLoaded", () => {
       buildJerseyRibbon();
+      updateSavedSuggestionsUI();
       const state = getDailyState();
       if (state && state.completed) {
-        QUESTIONS = state.questionIds.map(id => QUESTION_BANK.find(q => q.id === id)).filter(Boolean);
+        refreshActiveQuestions();
+        QUESTIONS = state.questionIds.map(id => ACTIVE_QUESTIONS.find(q => q.id === id)).filter(Boolean);
         history = state.history || [];
         totalScore = state.totalScore || 0;
         showResults(true);
